@@ -4,9 +4,10 @@ import "./book.css";
 import "../treks/trek-detail.css";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import type { Trek as CatalogueTrek } from "@/data/treks/types";
 import { DIFFICULTY, altLabel, getTrek, placeholderUri, priceLabel, regionGroups, trekImageSrc } from "@/lib/treks";
+import { DEPOSIT_RATE, PRIVATE_GUIDE_PER_PERSON, formatUsd, quote, type PayMethod } from "@/lib/pricing";
 
 // ── Types ──
 interface Trek {
@@ -97,6 +98,27 @@ const DEFAULT_TREK: Trek = toBookingTrek(getTrek("ebc")!);
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+// What the visitor has entered, kept in sessionStorage while they are on
+// Stripe's checkout page so "back" / cancel doesn't wipe the form.
+const DRAFT_KEY = "pp-booking-draft";
+interface BookingDraft {
+  date: string | null;
+  groupSize: number;
+  selectedGear: string[];
+  privateGuide: boolean;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  nationality: string;
+  experience: string;
+  medical: string;
+  insurance: string;
+  specialReqs: string;
+  termsChecked: boolean;
+  payMethod: PayMethod;
+}
+
 function fmtMoney(n: number): string {
   return `$${n.toLocaleString()}`;
 }
@@ -145,23 +167,25 @@ function BookInner() {
   const [specialReqs, setSpecialReqs] = useState("");
   const [termsChecked, setTermsChecked] = useState(false);
 
-  // Step 5 payment
-  const [payMethod, setPayMethod] = useState<"stripe" | "square">("stripe");
-  const [cardName, setCardName] = useState("");
-  const [cardNumber, setCardNumber] = useState("");
-  const [cardExpiry, setCardExpiry] = useState("");
-  const [cardCVC, setCardCVC] = useState("");
-  const [processing, setProcessing] = useState(false);
+  // Step 5 payment — card or US bank account, paid on Stripe's hosted checkout
+  const [payMethod, setPayMethod] = useState<PayMethod>("card");
+  const [submitting, setSubmitting] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
 
-  // ── Derived totals (updateSummary equivalent) ──
-  const total = trek.price * groupSize;
-  const deposit = Math.round(total * 0.3);
-  const balance = total - deposit;
+  // ── Derived totals — same rules the server uses to charge (lib/pricing.ts) ──
+  const depositPct = Math.round(DEPOSIT_RATE * 100);
+  const quoteInput = { pricePerPerson: trek.price, groupSize, privateGuide };
+  const qCard = quote({ ...quoteInput, method: "card" });
+  const qBank = quote({ ...quoteInput, method: "bank" });
+  const q = payMethod === "bank" ? qBank : qCard;
+  const total = q.totalCents;
+  const deposit = q.depositDueCents;
+  const balance = q.balanceCents;
 
-  const totalLabel = total ? fmtMoney(total) : "Contact Us";
-  const depositLabel = deposit ? fmtMoney(deposit) : "—";
-  const totalDisplayLabel = total ? fmtMoney(total) : "—";
-  const balanceLabel = balance ? fmtMoney(balance) : "—";
+  const totalLabel = total ? formatUsd(total) : "Contact Us";
+  const depositLabel = deposit ? formatUsd(deposit) : "—";
+  const totalDisplayLabel = total ? formatUsd(total) : "—";
+  const balanceLabel = balance ? formatUsd(balance) : "—";
   const pppLabel = trek.price ? fmtMoney(trek.price) : "Contact Us";
 
   const summaryDateLabel = date
@@ -260,6 +284,10 @@ function BookInner() {
   }
 
   function validateStep4() {
+    if (!firstName.trim() || !lastName.trim() || !phone.trim() || !nationality.trim() || !experience) {
+      alert("Please complete all required fields marked *.");
+      return;
+    }
     if (!termsChecked) {
       alert("Please confirm you have read the preparation guide and will obtain travel insurance.");
       return;
@@ -272,22 +300,81 @@ function BookInner() {
   }
 
   // ── Payment ──
-  function formatCard(value: string) {
-    const v = value.replace(/\D/g, "");
-    setCardNumber(v.replace(/(.{4})/g, "$1 ").trim());
+  function saveDraft() {
+    const draft: BookingDraft = {
+      date, groupSize, selectedGear, privateGuide, firstName, lastName, email, phone,
+      nationality, experience, medical, insurance, specialReqs, termsChecked, payMethod,
+    };
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch {
+      /* storage unavailable — the form just won't be restored */
+    }
   }
-  function formatExpiry(value: string) {
-    let v = value.replace(/\D/g, "");
-    if (v.length >= 2) v = v.slice(0, 2) + " / " + v.slice(2);
-    setCardExpiry(v);
-  }
-  function processPayment() {
-    setProcessing(true);
-    // In production: Stripe.js createPaymentMethod() call goes here
-    setTimeout(() => {
-      setProcessing(false);
-      nextStep(6);
-    }, 2200);
+
+  // Coming back from Stripe's checkout page (cancel / back): restore what was typed.
+  useEffect(() => {
+    if (sp.get("resume") !== "1") return;
+    try {
+      const raw = sessionStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw) as Partial<BookingDraft>;
+      if (d.date) {
+        setDate(d.date);
+        setCalYear(Number(d.date.slice(0, 4)));
+        setCalMonth(Number(d.date.slice(5, 7)) - 1);
+      }
+      if (typeof d.groupSize === "number") setGroupSize(d.groupSize);
+      if (Array.isArray(d.selectedGear)) setSelectedGear(d.selectedGear);
+      if (typeof d.privateGuide === "boolean") setPrivateGuide(d.privateGuide);
+      setFirstName(d.firstName ?? "");
+      setLastName(d.lastName ?? "");
+      setEmail(d.email ?? "");
+      setPhone(d.phone ?? "");
+      setNationality(d.nationality ?? "");
+      setExperience(d.experience ?? "");
+      setMedical(d.medical ?? "");
+      setInsurance(d.insurance ?? "");
+      setSpecialReqs(d.specialReqs ?? "");
+      setTermsChecked(d.termsChecked === true);
+      if (d.payMethod === "card" || d.payMethod === "bank") setPayMethod(d.payMethod);
+      setCurrentStep(5);
+      sessionStorage.removeItem(DRAFT_KEY);
+    } catch {
+      /* unreadable draft — start fresh */
+    }
+  }, [sp]);
+
+  // Creates the Stripe Checkout Session on our server, then sends the visitor to it.
+  async function payDeposit() {
+    setPayError(null);
+    if (!date) {
+      alert("Please choose a start date first.");
+      nextStep(2);
+      return;
+    }
+    setSubmitting(true);
+    saveDraft();
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          trekId: trek.id,
+          startDate: date,
+          groupSize,
+          privateGuide,
+          method: payMethod,
+          contact: { firstName, lastName, email, phone, nationality, experience, insurance, specialRequests: specialReqs },
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+      if (!res.ok || !data.url) throw new Error(data.error || "We couldn't start checkout. Please try again.");
+      window.location.assign(data.url);
+    } catch (e) {
+      setPayError(e instanceof Error ? e.message : "We couldn't start checkout. Please try again.");
+      setSubmitting(false);
+    }
   }
 
   // Step indicator: completed when its index < currentStep - 1
@@ -305,7 +392,7 @@ function BookInner() {
             Book Your Himalayan Trek
           </h1>
           <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.95rem" }}>
-            30% deposit secures your spot · Full balance due 60 days before departure
+            {depositPct}% deposit secures your spot · Balance paid in cash on arrival in Kathmandu
           </p>
         </div>
       </div>
@@ -659,104 +746,98 @@ function BookInner() {
             <div className="step-card">
               <h2 className="step-title">Secure Your Spot</h2>
               <p className="step-subtitle">
-                A 30% deposit is required to confirm your booking. The remaining balance is due 60 days before your departure date.
+                A {depositPct}% deposit confirms your booking. The remaining balance is paid in cash at our Kathmandu office when you arrive.
               </p>
 
               <div className="deposit-info">
                 <div className="deposit-info-title">💳 Deposit Payment</div>
                 <div className="deposit-info-text">
-                  Your deposit of <strong id="depositAmountDisplay">{depositLabel}</strong> secures your group&apos;s place.
-                  Full amount: <span id="totalAmountDisplay">{totalDisplayLabel}</span>. Balance of{" "}
-                  <span id="balanceAmountDisplay">{balanceLabel}</span> due 60 days before departure. Cancellation: full refund 90+ days before, 50% refund 60–89 days.
+                  Your deposit secures your group&apos;s place. Trip price: <span id="totalAmountDisplay">{totalDisplayLabel}</span>. Balance of{" "}
+                  <span id="balanceAmountDisplay">{balanceLabel}</span> is paid in cash on arrival in Kathmandu. Cancellation: full refund 90+ days before, 50% refund 60–89 days.
                 </div>
               </div>
 
-              <div className="payment-methods">
-                <div className={`pay-method${payMethod === "stripe" ? " selected" : ""}`} onClick={() => setPayMethod("stripe")}>
-                  <div className="pay-method-icon">💳</div>
-                  <div className="pay-method-name">Credit / Debit Card</div>
-                  <div style={{ fontSize: "0.75rem", color: "var(--stone)" }}>Visa, Mastercard, Amex</div>
+              {trek.price ? (
+                <div className="payment-methods">
+                  <div
+                    className={`pay-method${payMethod === "card" ? " selected" : ""}`}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setPayMethod("card")}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setPayMethod("card");
+                      }
+                    }}
+                  >
+                    <div className="pay-method-icon">💳</div>
+                    <div className="pay-method-name">Credit / Debit Card</div>
+                    <div style={{ fontSize: "0.75rem", color: "var(--stone)" }}>Visa, Mastercard, Amex, Apple Pay, Google Pay</div>
+                    <div style={{ fontWeight: 700, marginTop: "0.4rem" }}>{formatUsd(qCard.depositDueCents)}</div>
+                  </div>
+                  <div
+                    className={`pay-method${payMethod === "bank" ? " selected" : ""}`}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setPayMethod("bank")}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setPayMethod("bank");
+                      }
+                    }}
+                  >
+                    <div className="pay-method-icon">🏦</div>
+                    <div className="pay-method-name">US Bank Account</div>
+                    <div style={{ fontSize: "0.75rem", color: "var(--stone)" }}>US bank accounts only · clears in a few business days</div>
+                    <div style={{ fontWeight: 700, marginTop: "0.4rem" }}>
+                      {formatUsd(qBank.depositDueCents)}{" "}
+                      <span style={{ color: "var(--amber-deep)", fontWeight: 600 }}>· save {formatUsd(qBank.bankSavingsCents)}</span>
+                    </div>
+                  </div>
                 </div>
-                <div className={`pay-method${payMethod === "square" ? " selected" : ""}`} onClick={() => setPayMethod("square")}>
-                  <div className="pay-method-icon">⬛</div>
-                  <div className="pay-method-name">Square</div>
-                  <div style={{ fontSize: "0.75rem", color: "var(--stone)" }}>All major cards</div>
+              ) : (
+                <div className="info-box info-box-amber" style={{ marginBottom: "1.25rem" }}>
+                  <div className="info-box-title">💬 Custom treks are quoted individually</div>
+                  Contact us and we&apos;ll put together a quote — there&apos;s nothing to pay online yet.
                 </div>
+              )}
+
+              <div className="info-box info-box-green" style={{ marginBottom: "1.25rem" }}>
+                <div className="info-box-title">🔒 Secure Payment via Stripe</div>
+                You&apos;ll finish on Stripe&apos;s secure checkout page. Your card or bank details never touch Peak Pursuit.
               </div>
 
-              {/* Stripe Payment Form */}
-              <div id="stripeForm">
-                <div className="form-group">
-                  <label className="form-label">Name on Card *</label>
-                  <input type="text" className="stripe-field" placeholder="Alex Johnson" id="cardName" value={cardName} onChange={(e) => setCardName(e.target.value)} />
+              {payError && (
+                <div className="info-box info-box-amber" role="alert" style={{ marginBottom: "1.25rem" }}>
+                  {payError}
                 </div>
-                <div className="form-group">
-                  <label className="form-label">Card Number *</label>
-                  {/* In production, replace this with Stripe Elements */}
-                  <input type="text" className="stripe-field" placeholder="4242 4242 4242 4242" id="cardNumber" maxLength={19} value={cardNumber} onChange={(e) => formatCard(e.target.value)} />
-                </div>
-                <div className="card-row">
-                  <div className="form-group">
-                    <label className="form-label">Expiry Date *</label>
-                    <input type="text" className="stripe-field" placeholder="MM / YY" id="cardExpiry" maxLength={7} value={cardExpiry} onChange={(e) => formatExpiry(e.target.value)} />
-                  </div>
-                  <div className="form-group">
-                    <label className="form-label">CVC *</label>
-                    <input type="text" className="stripe-field" placeholder="•••" id="cardCVC" maxLength={4} value={cardCVC} onChange={(e) => setCardCVC(e.target.value)} />
-                  </div>
-                </div>
-                <div className="info-box info-box-green" style={{ marginBottom: "1.25rem" }}>
-                  <div className="info-box-title">🔒 Secure Payment via Stripe</div>
-                  Your card details are encrypted and processed securely by Stripe. Peak Pursuit never sees your card number.
-                </div>
+              )}
 
-                <div id="stripeElementsContainer" style={{ background: "#F8FAFC", border: "2px solid var(--border-dark)", borderRadius: "var(--radius-sm)", padding: "1rem", marginBottom: "1rem", color: "var(--stone)", fontSize: "0.85rem", textAlign: "center" }}>
-                  🔌 Stripe payment element will load here in production.<br />
-                  <small>Add your Stripe publishable key in the admin portal to activate live payments.</small>
-                </div>
-
-                <button
-                  className="btn btn-primary"
-                  style={{ width: "100%", justifyContent: "center", fontSize: "1.05rem", padding: "1.1rem" }}
-                  onClick={processPayment}
-                  id="payBtn"
-                  type="button"
-                  disabled={processing}
-                >
-                  {processing ? (
-                    "⏳ Processing..."
-                  ) : (
-                    <>🔒 Pay Deposit — <span id="payDepositBtn">{deposit ? fmtMoney(deposit) : "Contact Us"}</span></>
-                  )}
-                </button>
-                <div className="stripe-powered">
-                  <span className="lock-icon">🔒</span>
-                  Secured by Stripe · 256-bit SSL encryption · PCI DSS compliant
-                </div>
+              <button
+                className="btn btn-primary"
+                style={{ width: "100%", justifyContent: "center", fontSize: "1.05rem", padding: "1.1rem" }}
+                onClick={payDeposit}
+                id="payBtn"
+                type="button"
+                disabled={submitting || !trek.price}
+              >
+                {submitting ? (
+                  "⏳ Redirecting to secure checkout..."
+                ) : trek.price ? (
+                  <>🔒 Pay Deposit — <span id="payDepositBtn">{formatUsd(q.depositDueCents)}</span></>
+                ) : (
+                  "Contact us for a quote"
+                )}
+              </button>
+              <div className="stripe-powered">
+                <span className="lock-icon">🔒</span>
+                Secured by Stripe · 256-bit SSL encryption · PCI DSS compliant
               </div>
             </div>
             <div style={{ display: "flex", justifyContent: "flex-start" }}>
               <button className="btn btn-dark" onClick={() => nextStep(4)} type="button">← Back</button>
-            </div>
-          </div>
-
-          {/* ── SUCCESS ── */}
-          <div className={`booking-step${currentStep === 6 ? " active" : ""}`} id="stepSuccess">
-            <div className="success-screen">
-              <div className="success-icon">🏔️</div>
-              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "2rem", color: "var(--navy)", marginBottom: "0.75rem" }}>Booking Confirmed!</h2>
-              <p style={{ color: "var(--stone)", fontSize: "1.05rem", lineHeight: 1.7, maxWidth: "480px", margin: "0 auto 2rem" }}>
-                Namaste! Your trek is confirmed. Check your email for your booking summary, preparation guide, and next steps. Your guide will be in touch within 24 hours via WhatsApp.
-              </p>
-              <div className="info-box info-box-green" style={{ textAlign: "left", maxWidth: "480px", margin: "0 auto 2rem" }}>
-                <div className="info-box-title">📧 What Happens Next</div>
-                1. Booking confirmation email sent immediately<br />
-                2. Guide assignment email within 48 hours (with guide photo &amp; bio)<br />
-                3. Pre-trek preparation email 2 weeks before departure<br />
-                4. Final logistics email 1 week before departure
-              </div>
-              <Link href="/prepare" className="btn btn-primary btn-lg" style={{ marginRight: "1rem" }}>Read Preparation Guide</Link>
-              <Link href="/" className="btn btn-dark btn-lg">Back to Home</Link>
             </div>
           </div>
         </div>
@@ -808,14 +889,26 @@ function BookInner() {
                 <span className="summary-label">Price per person</span>
                 <span className="summary-val" id="summaryPPP">{pppLabel}</span>
               </div>
+              {privateGuide && (
+                <div className="summary-row">
+                  <span className="summary-label">Private guide</span>
+                  <span className="summary-val">+{fmtMoney(PRIVATE_GUIDE_PER_PERSON)} / person</span>
+                </div>
+              )}
               <div className="summary-total-row">
                 <span className="summary-total-label">Total</span>
                 <span className="summary-total-val" id="summaryTotal">{totalLabel}</span>
               </div>
               <div className="summary-deposit-row">
-                <span className="summary-deposit-label">Deposit due now (30%)</span>
+                <span className="summary-deposit-label">Deposit due now ({depositPct}%)</span>
                 <span className="summary-deposit-val" id="summaryDeposit">{depositLabel}</span>
               </div>
+              {balance > 0 && (
+                <div className="summary-deposit-row">
+                  <span className="summary-deposit-label">Cash on arrival</span>
+                  <span className="summary-deposit-val">{balanceLabel}</span>
+                </div>
+              )}
               <div className="security-badges">
                 <div className="security-badge"><span>🔒</span> Secure Stripe</div>
                 <div className="security-badge"><span>↩️</span> Free cancellation 90d</div>

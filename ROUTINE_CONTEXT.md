@@ -35,7 +35,10 @@ _One block per ticket the routine is working. Include ID, goal, status, and touc
 - **Notes:** <key decisions, gotchas>
 -->
 
-_None yet._
+### stripe-checkout — US Stripe deposit checkout (card + ACH)
+- **Status:** in review (uncommitted, working tree on main)
+- **Files:** lib/pricing.ts, lib/stripe.ts, app/api/checkout/route.ts, app/api/stripe/webhook/route.ts, app/(site)/book/page.tsx, app/(site)/book/success/page.tsx, .env.example, README.md, package.json + lock (stripe ^23)
+- **Notes:** Hosted Stripe Checkout; server recomputes price from the catalogue. 50% deposit online, rest cash in Kathmandu. Bank (ACH) = 3% off the deposit (constants in lib/pricing.ts, placeholders). Webhook only logs — no persistence yet. Stripe SDK v23 uses `allowed_payment_method_types` (not `payment_method_types`). Untested against real Stripe (no keys yet) and page UI not viewed in a browser.
 
 ---
 
@@ -45,7 +48,10 @@ _Most recent run at top. Format: date — command — pass/fail — one-line sum
 
 <!-- 2026-07-08 — npm run build — PASS — clean production build -->
 
-_No runs recorded yet._
+- 2026-10-23 — npx tsc --noEmit — PASS — clean
+- 2026-10-23 — npm run build — PASS — clean (run in a scratch copy: in the sandbox VM the build hangs on the mounted folder)
+- 2026-10-23 — npm run lint — N/A — no ESLint config/dependency; `next lint` only prompts to set one up
+- 2026-10-23 — local API checks — PASS — /api/checkout validation (400s), webhook signature accept/reject
 
 ---
 
@@ -73,7 +79,8 @@ _Anything preventing progress: missing access, waiting on a person/decision, ext
 
 <!-- - <date> — <what's blocked> — waiting on <who/what> -->
 
-_None._
+- 2026-10-23 — live checkout test — needs Stripe test keys (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET) in .env.local
+- 2026-10-23 — booking records — no database yet, so paid bookings only exist in Stripe (webhook logs only)
 
 ---
 
@@ -82,4 +89,5 @@ _None._
 _One line per routine run: date — what it did — outcome._
 
 <!-- - 2026-07-08 — initial context file created -->
+- 2026-10-23 — added Stripe deposit checkout (card + ACH), webhook, success page; verify results above
 - 2026-07-08 — context file created
