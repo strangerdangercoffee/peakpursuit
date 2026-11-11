@@ -1,46 +1,77 @@
-# About page (draft)
+# About page: content components
 
-Copy for the website's About page. Items in [square brackets] need to be confirmed or
-filled in before publishing. See the brand guide's writing checklist before editing.
+> **Not final copy.** This is a list of the pieces the About page should include, with the
+> facts we've gathered so far and some rough sample wording to show the tone. The real page
+> still needs to be written, laid out and checked with Raj. Items in [square brackets] are
+> missing or need confirming. Follow the brand guide's writing checklist when writing it.
 
 ---
 
-## About Peak Pursuit
+## Component 1: Opening
 
-We started Peak Pursuit in 2026, but Raj has been on these trails for more than 20 years.
-He began as a porter, carrying loads for other companies, and worked his way up to lead
-guide. Peak Pursuit is the company he wanted to work for all those years.
+**Purpose:** Say who we are and set up the story: a new company, an experienced founder.
 
-## Why we started
+**Facts to include**
+- Peak Pursuit was established in 2026.
+- Nepali-owned and operated, based in Kathmandu.
+- Raj has more than 20 years of experience in the Himalaya.
 
-Raj has seen the trekking business from the bottom up. He knows how hard porters work and
-how often they're underpaid for it. At Peak Pursuit we pay our porters a fair wage.
-[Add the other commitments you can stand behind, for example: weight limits on loads,
-proper boots and warm gear, insurance, and medical care if someone gets sick on the trail.]
+**Sample wording (rough)**
+> We started Peak Pursuit in 2026, but Raj has been on these trails for more than 20 years.
 
-We think you should know who is carrying your bags, and that they're treated fairly.
+---
 
-## How we run your trek
+## Component 2: Why we started
 
-Every trek is planned around you, down to your walking pace and how much rest you need at
-altitude. We take care of all the logistics, including permits, lodging, transportation,
-guides, porters and acclimatisation days.
+**Purpose:** Explain the different approach. This is our strongest differentiator, so it
+needs real specifics.
 
-On the trek, we pay attention to the small things. Your masala tea will be waiting when you
-wake up, made the way you like it. If you need a slower day, we change the plan.
+**Facts to include**
+- Raj started as a porter, so he knows the business from the bottom up.
+- He started Peak Pursuit to run a trekking company differently.
+- We pay our porters a fair wage.
+- [Other commitments we can stand behind, e.g. weight limits on loads, proper boots and warm
+  gear, insurance, medical care on the trail. Keep only what's true.]
 
-## Meet Raj
+**Sample wording (rough)**
+> Raj knows how hard porters work and how often they're underpaid. At Peak Pursuit we pay
+> our porters a fair wage.
 
-Rajendra "Raj" [surname] is our founder and lead guide. He speaks Nepali, Hindi, English and
-French, and over the years he has trained other guides in the region. Walk with him for a
-day and you'll see how many teahouse owners know him by name, and how often other guides and
-porters stop to say hi.
+---
 
-Because he started as a porter himself, looking after our own team is the part of the
-business he's proudest of.
+## Component 3: How we run your trek
 
-## Plan your trek
+**Purpose:** Show what it's like to travel with us: planned around you, nothing to organise,
+small things looked after.
 
-Tell us where you'd like to go and roughly when. Raj will get back to you to start planning.
+**Facts to include**
+- Every trek is planned around the guest, including walking pace and rest at altitude.
+- We handle all logistics: permits, lodging, transportation, guides, porters and
+  acclimatisation days.
+- Small touches, e.g. masala tea waiting in the morning, made the way you like it; changing
+  the plan if you need a slower day. [Add real examples from past trips.]
 
-[Button: Plan your trek]
+---
+
+## Component 4: Meet Raj
+
+**Purpose:** Introduce the founder as a real person guests will trek with.
+
+**Facts to include**
+- Rajendra "Raj" [surname], founder and lead guide.
+- Started as a porter and worked his way up to lead guide.
+- Has trained other guides.
+- Speaks Nepali, Hindi, English and French.
+- Well known on the trail: teahouse owners know him by name; other guides and porters stop to say hi.
+- Looking after the team matters to him because he was a porter himself.
+- [Photo of Raj on the trail.]
+
+---
+
+## Component 5: Call to action
+
+**Purpose:** Make it easy to start planning.
+
+**Include**
+- A short invitation to get in touch about where and roughly when they'd like to go.
+- A "Plan your trek" button linking to the booking or contact page.

@@ -72,7 +72,7 @@ Use these as written, or trim them. Keep facts accurate; don't add claims we can
 
 > Rajendra "Raj" founded Peak Pursuit in 2026 and is still its lead guide. He has more than 20 years of experience in the Himalaya. He started out as a porter, worked his way up to lead guide and has trained other guides along the way. He speaks Nepali, Hindi, English and French. Walk with him for a day and you'll see how many teahouse owners know him by name, and how often other guides and porters stop to say hi. Because he started as a porter himself, looking after our own team is the part of the business he's proudest of.
 
-The full About page draft is in [`about-page.md`](./about-page.md).
+The building blocks for the About page (facts and components, not final copy) are in [`about-page.md`](./about-page.md).
 
 ### Tagline
 
@@ -283,7 +283,7 @@ The website's existing CSS variable names map onto the brand palette:
 
 - [x] Tagline pair chosen: *Himalayan Guiding, With Care* + *We've Got Your Back, All the Way Up.*
 - [ ] Confirm Raj's full name for the founder bio.
-- [ ] Fill in the porter and team commitments in `about-page.md` (marked in brackets).
+- [ ] Fill in the missing items in `about-page.md` (marked in brackets), then write the final About page.
 - [ ] Update the website to match: the hero says "Est. 2018", and the About section describes a Sherpa guide with 12+ years who speaks Sherpa. The facts here are 2026, 20+ years, and Nepali, Hindi, English and French.
 - [ ] Confirm the homepage hero video is licensed for commercial use, or replace it with our own footage.
 - [ ] Update the guide portal (`/admin`) text logo to the new `<Logo />` component.
