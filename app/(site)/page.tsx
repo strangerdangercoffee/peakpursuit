@@ -3,6 +3,7 @@
 import "./home.css";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import Logo from "@/components/Logo";
 
 const VIDEO_ID = "YOUR_YOUTUBE_VIDEO_ID";
 
@@ -23,27 +24,30 @@ export default function HomePage() {
       {/* ══ HERO ══ */}
       <section className="hero" id="hero">
         <div className={`hero-bg${heroLoaded ? " loaded" : ""}`} id="heroBg" />
+        <video
+          className="hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/images/hero-trek-poster.jpg"
+          aria-hidden="true"
+        >
+          <source src="/images/hero-trek.webm" type="video/webm" />
+          <source src="/images/hero-trek.mp4" type="video/mp4" />
+        </video>
         <div className="hero-overlay" />
 
         <div className="hero-content">
-          <div className="hero-prayer-flags">
-            <span style={{ background: "#3B82F6" }} />
-            <span style={{ background: "#F8FAFC", border: "1px solid rgba(255,255,255,0.3)" }} />
-            <span style={{ background: "#EF4444" }} />
-            <span style={{ background: "#22C55E" }} />
-            <span style={{ background: "#EAB308" }} />
-            <span style={{ background: "#3B82F6" }} />
-            <span style={{ background: "#F8FAFC", border: "1px solid rgba(255,255,255,0.3)" }} />
-          </div>
-          <div className="hero-eyebrow">Khumbu Himalaya · Nepal · Est. 2018</div>
-          <h1 className="hero-title">
-            Peak<br />
-            <span className="hero-title-accent">Pursuit</span>
+          <div className="hero-eyebrow">Nepali-owned · Kathmandu · Est. 2026</div>
+          <h1 className="hero-logo">
+            <Logo variant="signature" tone="light" size="clamp(3.5rem, 9vw, 7rem)" />
           </h1>
-          <p className="hero-subtitle">Journey Beyond the Clouds</p>
+          <p className="hero-subtitle">We&apos;ve Got Your Back, All the Way Up.</p>
           <p className="hero-tagline">
-            Expert-guided treks across the Everest region with a local Sherpa guide who
-            has summited the world&apos;s highest peaks and will get you there safely.
+            Private and small-group treks in the Himalaya, planned around you. We handle the
+            permits and logistics, so you can enjoy the walk.
           </p>
           <div className="hero-buttons">
             <Link href="/treks" className="btn btn-primary btn-lg">
@@ -84,25 +88,25 @@ export default function HomePage() {
             <div className="about-img-wrap reveal">
               <img src="/images/hike_3rd_person.jpeg" alt="Trekking to Everest Base Camp" />
               <div className="about-badge">
-                <div className="about-badge-num">12+</div>
-                <div className="about-badge-text">Years in the Khumbu</div>
+                <div className="about-badge-num">20+</div>
+                <div className="about-badge-text">Years in the Himalaya</div>
               </div>
             </div>
             <div className="reveal" style={{ animationDelay: "0.2s" }}>
               <div className="eyebrow">Your Guide</div>
               <h2 className="display-md" style={{ margin: "0.75rem 0 1.25rem", color: "var(--navy)" }}>
-                Born in the Shadow of Everest
+                From Porter to Lead Guide
               </h2>
               <p style={{ color: "var(--stone)", lineHeight: 1.8, marginBottom: "1.25rem", fontSize: "0.95rem" }}>
-                Peak Pursuit was founded by a lifelong Sherpa guide who grew up in the Khumbu
-                Valley with Everest as his backyard. Having led over 500 expeditions and with a
-                decade-plus of guiding experience, he combines deep mountain knowledge with an
-                infectious warmth that makes every trek unforgettable.
+                Rajendra &quot;Raj&quot; founded Peak Pursuit in 2026 and is still its lead guide. He has
+                more than 20 years of experience in the Himalaya. He started out as a porter, worked his
+                way up to lead guide and has trained other guides along the way.
               </p>
               <p style={{ color: "var(--stone)", lineHeight: 1.8, marginBottom: "2rem", fontSize: "0.95rem" }}>
-                Fluent in Nepali, Sherpa, English, and Hindi, and certified by Nepal Mountaineering
-                Association, he doesn&apos;t just show you the mountains — he shares the stories,
-                culture, and spirit of the Himalayas that most trekkers never get to experience.
+                He speaks Nepali, Hindi, English and French. Walk with him for a day and you&apos;ll see
+                how many teahouse owners know him by name, and how often other guides and porters stop to
+                say hi. Because he started as a porter himself, looking after our own team is the part of
+                the business he&apos;s proudest of.
               </p>
               <div className="about-features">
                 <div className="about-feature">
@@ -130,8 +134,8 @@ export default function HomePage() {
                   <div>
                     <div className="about-feature-title">Local Expert Knowledge</div>
                     <div className="about-feature-text">
-                      Born and raised in the Khumbu region. Knows every hidden teahouse, shortcut,
-                      and secret viewpoint that guidebooks don&apos;t mention.
+                      More than 20 years on these trails. He knows the teahouses, the shortcuts and
+                      the people along the way.
                     </div>
                   </div>
                 </div>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import Logo from "@/components/Logo";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -18,8 +19,8 @@ export default function Nav() {
 
   return (
     <nav className={`nav${scrolled ? " scrolled" : ""}`} id="mainNav">
-      <Link href="/" className="nav-logo" onClick={close}>
-        Peak<span>Pursuit</span>
+      <Link href="/" className="nav-logo" onClick={close} aria-label="Peak Pursuit home">
+        <Logo variant="simple" tone="light" size={24} />
       </Link>
       <ul className={`nav-links${open ? " open" : ""}`} id="navLinks">
         <li>

@@ -3,9 +3,9 @@ import "./globals.css";
 import RevealObserver from "@/components/RevealObserver";
 
 export const metadata: Metadata = {
-  title: "Peak Pursuit — Everest Region Trekking",
+  title: "Peak Pursuit | Himalayan Guiding, With Care",
   description:
-    "Experience the Himalayas with expert Nepali guides. Book Everest Base Camp, Three High Passes, Ama Dablam, and more with Peak Pursuit.",
+    "Peak Pursuit is a Nepali-owned and operated trekking company in Kathmandu. Private and small-group treks in the Himalaya, planned around you, with all the logistics handled.",
 };
 
 export default function RootLayout({

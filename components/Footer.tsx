@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "@/components/Logo";
 
 export default function Footer() {
   return (
@@ -7,12 +8,11 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <span className="footer-logo">
-              Peak<span>Pursuit</span>
+              <Logo variant="signature" tone="light" size={44} />
             </span>
             <p className="footer-desc">
-              Expert-guided trekking and mountaineering expeditions in Nepal&apos;s
-              Khumbu Himalaya. Born in the shadow of Everest, guiding you to the top
-              of the world.
+              Himalayan Guiding, With Care. A Nepali-owned and operated trekking company
+              in Kathmandu, running private and small-group treks planned around you.
             </p>
             <div className="footer-social">
               <a href="#" aria-label="Instagram">

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -9,28 +9,28 @@
    ============================================================ */
 
 :root {
-  --midnight:   #071526;
-  --navy:       #0D2137;
-  --blue-deep:  #1A3F6F;
-  --blue-sky:   #2563A8;
-  --blue-light: #4A90D9;
-  --amber:      #E8722B;
-  --amber-deep: #C45A16;
-  --amber-light:#F59547;
-  --gold:       #D4A820;
-  --gold-light: #F0C840;
-  --snow:       #F8FAFC;
-  --cream:      #FDF6ED;
-  --stone:      #64748B;
-  --stone-dark: #374151;
-  --earth:      #8B6914;
+  --midnight:   #164A7A;  /* deep denim (was #071526) */
+  --navy:       #1E5C96;  /* Denim (was #0D2137) */
+  --blue-deep:  #1E5C96;  /* Denim */
+  --blue-sky:   #3A8BD0;
+  --blue-light: #6CB4EE;  /* Himalayan Sky */
+  --amber:      #B26A00;  /* marigold, deep enough for white text */
+  --amber-deep: #8A5200;  /* Deep Marigold */
+  --amber-light:#FFC85C;  /* Marigold */
+  --gold:       #F2A922;
+  --gold-light: #FFC85C;
+  --snow:       #F8FBFE;
+  --cream:      #EEF6FD;  /* Glacier tint (was cream) */
+  --stone:      #4F6B85;
+  --stone-dark: #1F4268;  /* dark denim body text */
+  --earth:      #8A5200;
   --white:      #FFFFFF;
   --border:     rgba(255,255,255,0.12);
   --border-dark:rgba(0,0,0,0.10);
 
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-accent:  'Cormorant Garamond', Georgia, serif;
-  --font-body:    'Inter', -apple-system, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-accent:  'Fraunces', Georgia, serif;
+  --font-body:    'Source Sans 3', -apple-system, sans-serif;
 
   --radius-sm: 6px;
   --radius:    12px;
@@ -92,7 +92,7 @@
     transition: var(--transition);
   }
   .nav.scrolled {
-    background: rgba(7, 21, 38, 0.96);
+    background: rgba(22, 74, 122, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
@@ -108,7 +108,6 @@
     align-items: center;
     gap: 0.5rem;
   }
-  .nav-logo span { color: var(--amber); }
   .nav-links {
     display: flex;
     align-items: center;
@@ -389,7 +388,6 @@
   .footer { background: var(--midnight); color: rgba(255,255,255,0.7); padding: 5rem 2rem 2rem; }
   .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem; margin-bottom: 3rem; }
   .footer-logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--white); margin-bottom: 1rem; display: block; }
-  .footer-logo span { color: var(--amber); }
   .footer-desc { font-size: 0.88rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .footer-heading { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--amber); margin-bottom: 1.25rem; }
   .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
@@ -492,3 +490,27 @@
 ::-webkit-scrollbar-track { background: #F1F5F9; }
 ::-webkit-scrollbar-thumb { background: var(--blue-deep); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
+
+/* ============================================================
+   BRAND — Sky + Marigold logo & primary actions
+   ============================================================ */
+@layer components {
+  .pp-logo { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-weight: 700; line-height: 1; }
+  .pp-logo-name { letter-spacing: 0.01em; white-space: nowrap; }
+  .pp-logo-signature { flex-direction: column; align-items: flex-start; gap: 0.45rem; }
+  .pp-logo-word { display: inline-flex; align-items: baseline; gap: 0.08em; letter-spacing: 0.02em; }
+  .pp-logo-word { font-size: 1em; }
+  .pp-logo-sub { font-size: max(10px, 0.24em); letter-spacing: 0.45em; padding-left: 0.45em; }
+  .pp-logo-name { font-size: 1em; }
+
+  /* Main calls to action: bright Marigold with Denim text */
+  .nav-cta { background: var(--amber-light) !important; color: #10355A !important; }
+  .nav-cta:hover { background: var(--gold) !important; }
+  .btn-primary { background: var(--amber-light); border-color: var(--amber-light); color: #10355A; }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold); color: #10355A; }
+
+  /* Marigold accents that sit on Denim backgrounds use the bright Marigold */
+  .footer-heading { color: var(--amber-light); }
+  .footer .btn-outline-amber { color: var(--amber-light); border-color: var(--amber-light); }
+  .footer .btn-outline-amber:hover { background: var(--amber-light); color: #10355A; }
+}
