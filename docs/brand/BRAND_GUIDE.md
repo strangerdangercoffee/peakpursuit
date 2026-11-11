@@ -110,8 +110,8 @@ Send printers, sign makers and embroiderers the SVG.
 | **Simple on Denim** | `peak-pursuit-simple-on-denim` | The same uses, on Denim |
 | **Simple, white** | `peak-pursuit-simple-white` | The same uses, over dark photos |
 | **Symbol** | `peak-pursuit-symbol` | Stickers, patches, watermarks, small spaces |
-| **Symbol, one colour** | `peak-pursuit-symbol-one-colour-denim` / `-white` / `-black` | Embroidery, stamps, engraving, single-colour printing (the flags are cut out) |
-| **App icon** | `peak-pursuit-app-icon.svg` | Source for the icons below (also at `app/icon.svg`) |
+| **Symbol, one colour** | `peak-pursuit-symbol-one-colour-denim` / `-white` / `-black` | Embroidery, stamps, engraving, single-colour printing. The flags are cut out, so whatever is underneath (fabric, paper, wood) shows through as the flags |
+| **App icon** | `peak-pursuit-app-icon.svg` | White mountain with all five prayer flags on a Sky tile. Source for the icons below (also the website's favicon at `app/icon.svg`) |
 
 **Icons and social** (ready to upload):
 
