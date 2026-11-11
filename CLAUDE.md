@@ -17,3 +17,7 @@ for the full route map and structure.
 - `npx tsc --noEmit` — type check
 
 There is no unit-test suite; "tests pass" means build, lint, and typecheck are clean.
+
+## Brand
+
+Follow `docs/brand/BRAND_GUIDE.md` for any UI or copy work (Sky + Marigold palette, Fraunces + Source Sans 3, `components/Logo.tsx`).

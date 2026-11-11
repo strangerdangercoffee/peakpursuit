@@ -4,6 +4,10 @@ Himalayan trekking company website (Nepal, Tibet, Bhutan), built with **Next.js 
 
 This is a rewrite of the original static multi-page HTML site. Structure and functionality are preserved; styling now runs through the Tailwind pipeline (design tokens live in the Tailwind theme, shared component classes in `app/globals.css`). All data and interactions are in-memory and client-side, matching the original.
 
+## Brand
+
+Logo, colours, fonts and usage rules: [`docs/brand/BRAND_GUIDE.md`](docs/brand/BRAND_GUIDE.md). Logo files are in `docs/brand/assets/`; the site's logo component is `components/Logo.tsx`.
+
 ## Getting started
 
 ```bash
