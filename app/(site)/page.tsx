@@ -2,6 +2,7 @@
 
 import "./home.css";
 import Link from "next/link";
+import Icon, { Stars, type IconName } from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 
 const VIDEO_ID = "YOUR_YOUTUBE_VIDEO_ID";
@@ -191,14 +192,14 @@ export default function HomePage() {
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "1rem", marginBottom: "2rem" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", color: "rgba(255,255,255,0.8)", fontSize: "0.9rem" }}>
-                  <span style={{ color: "var(--gold)", fontSize: "1.1rem" }}>★</span>
+                  <span style={{ color: "var(--gold)" }}><Icon name="star" size="1.1rem" filled /></span>
                   <span>
                     &quot;The most genuine, caring guide I&apos;ve ever had — and I&apos;ve trekked in 12 countries.&quot;{" "}
                     <em style={{ color: "rgba(255,255,255,0.5)" }}>— Sarah K., USA</em>
                   </span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", color: "rgba(255,255,255,0.8)", fontSize: "0.9rem" }}>
-                  <span style={{ color: "var(--gold)", fontSize: "1.1rem" }}>★</span>
+                  <span style={{ color: "var(--gold)" }}><Icon name="star" size="1.1rem" filled /></span>
                   <span>
                     &quot;He pushed me safely to places I never thought I could reach.&quot;{" "}
                     <em style={{ color: "rgba(255,255,255,0.5)" }}>— Marco B., Italy</em>
@@ -362,15 +363,15 @@ export default function HomePage() {
             </p>
           </div>
           <div className="gear-preview-grid reveal">
-            <GearPreview icon="🥾" name="Trekking Boots" price="$4 / day" />
-            <GearPreview icon="🎒" name="Trekking Pack" price="$3 / day" />
-            <GearPreview icon="🛌" name="Sleeping Bag" price="$2.50 / day" />
-            <GearPreview icon="🧥" name="Down Jacket" price="$3 / day" />
-            <GearPreview icon="🕶️" name="Glacier Glasses" price="$1.50 / day" />
-            <GearPreview icon="🧊" name="Crampons" price="$2 / day" />
-            <GearPreview icon="🪝" name="Ice Axe" price="$2 / day" />
+            <GearPreview icon="boots" name="Trekking Boots" price="$4 / day" />
+            <GearPreview icon="pack" name="Trekking Pack" price="$3 / day" />
+            <GearPreview icon="sleeping" name="Sleeping Bag" price="$2.50 / day" />
+            <GearPreview icon="jacket" name="Down Jacket" price="$3 / day" />
+            <GearPreview icon="glasses" name="Glacier Glasses" price="$1.50 / day" />
+            <GearPreview icon="crampons" name="Crampons" price="$2 / day" />
+            <GearPreview icon="iceaxe" name="Ice Axe" price="$2 / day" />
             <Link href="/gear" className="gear-preview-item" style={{ cursor: "pointer" }}>
-              <div className="gear-preview-icon">➕</div>
+              <div className="gear-preview-icon"><Icon name="plus" /></div>
               <div className="gear-preview-name">20+ Items</div>
               <div className="gear-preview-price" style={{ color: "var(--amber)" }}>View All</div>
             </Link>
@@ -403,7 +404,7 @@ export default function HomePage() {
 
           <div className="grid-3" style={{ gap: "1.5rem" }}>
             <div className="testimonial-card reveal">
-              <div className="testimonial-stars">★★★★★</div>
+              <div className="testimonial-stars"><Stars /></div>
               <p className="testimonial-text">
                 &quot;The most genuine, caring guide I&apos;ve ever had — and I&apos;ve trekked in 12
                 countries. He pushed me safely to EBC when I wanted to quit at Namche. Changed my life.&quot;
@@ -417,7 +418,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="testimonial-card reveal" style={{ animationDelay: "0.15s" }}>
-              <div className="testimonial-stars">★★★★★</div>
+              <div className="testimonial-stars"><Stars /></div>
               <p className="testimonial-text">
                 &quot;Three High Passes with him was the hardest and most rewarding thing I&apos;ve ever
                 done. His knowledge of the terrain and altitude management was extraordinary.&quot;
@@ -431,7 +432,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="testimonial-card reveal" style={{ animationDelay: "0.3s" }}>
-              <div className="testimonial-stars">★★★★★</div>
+              <div className="testimonial-stars"><Stars /></div>
               <p className="testimonial-text">
                 &quot;He sang Sherpa folk songs at camp, cooked yak cheese noodles at 5,000m, and still
                 had energy to point out the exact constellation above Everest. Pure magic.&quot;
@@ -522,10 +523,10 @@ function TrekCard({
   );
 }
 
-function GearPreview({ icon, name, price }: { icon: string; name: string; price: string }) {
+function GearPreview({ icon, name, price }: { icon: IconName; name: string; price: string }) {
   return (
     <div className="gear-preview-item">
-      <div className="gear-preview-icon">{icon}</div>
+      <div className="gear-preview-icon"><Icon name={icon} /></div>
       <div className="gear-preview-name">{name}</div>
       <div className="gear-preview-price">{price}</div>
     </div>

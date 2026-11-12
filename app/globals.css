@@ -439,7 +439,15 @@
 
   /* ── Prayer Flag Decoration ── */
   .prayer-flags { display: flex; gap: 2px; padding: 0.5rem 0; }
-  .prayer-flag { width: 20px; height: 14px; border-radius: 2px; }
+  .prayer-flag { width: 20px; height: 14px; border-radius: 2px; animation: float 3s ease-in-out infinite; }
+  .prayer-flag:nth-child(2) { animation-delay: 0.3s; }
+  .prayer-flag:nth-child(3) { animation-delay: 0.6s; }
+  .prayer-flag:nth-child(4) { animation-delay: 0.9s; }
+  .prayer-flag:nth-child(5) { animation-delay: 1.2s; }
+  .prayer-flag:nth-child(6) { animation-delay: 1.5s; }
+  .prayer-flag:nth-child(7) { animation-delay: 1.8s; }
+  .prayer-flag:nth-child(8) { animation-delay: 2.1s; }
+  .prayer-flag:nth-child(9) { animation-delay: 2.4s; }
   .pf-blue   { background: #3B82F6; }
   .pf-white  { background: #F8FAFC; border: 1px solid #E2E8F0; }
   .pf-red    { background: #EF4444; }
@@ -452,7 +460,7 @@
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   @keyframes slideInLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
-  @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+  @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
   @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
 }
 
@@ -492,3 +500,38 @@
 ::-webkit-scrollbar-track { background: #F1F5F9; }
 ::-webkit-scrollbar-thumb { background: var(--blue-deep); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
+
+/* ── Icons ── */
+.icon-svg { display: inline-block; vertical-align: -0.14em; flex-shrink: 0; }
+.stars { display: inline-flex; gap: 0.2rem; }
+.meta-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+.gear-card-top, .gear-select-card .icon, .pay-method-icon, .how-step-icon, .gear-category-icon { color: var(--amber); }
+.gear-card-top .icon-svg { width: 3.5rem; height: 3.5rem; }
+.gear-select-card .icon, .pay-method-icon, .how-step-icon, .gear-category-icon { display: flex; justify-content: center; }
+.success-icon { color: #059669; }
+.info-box-title .icon-svg, .deposit-info-title .icon-svg { margin-right: 0.3rem; }
+.day-num .icon-svg { width: 1.1rem; height: 1.1rem; }
+
+/* ── Visual polish: calmer shadows, hairline borders, steadier motion ── */
+:root {
+  --shadow-sm: 0 1px 2px rgba(7,21,38,0.06);
+  --shadow-md: 0 4px 14px rgba(7,21,38,0.10);
+  --shadow-lg: 0 10px 30px rgba(7,21,38,0.14);
+  --shadow-xl: 0 20px 48px rgba(7,21,38,0.20);
+}
+.section { padding: 6rem 2rem; }
+.section-header { margin-bottom: 3rem; }
+.card { border: 1px solid var(--border-dark); box-shadow: none; }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.btn { letter-spacing: 0.01em; }
+.btn-primary:hover, .btn-secondary:hover, .btn-dark:hover, .btn-outline-amber:hover { transform: translateY(-1px); }
+.btn-primary:hover { box-shadow: 0 6px 16px rgba(232,114,43,0.3); }
+.testimonial-card { padding: 1.75rem; }
+.nav.scrolled { box-shadow: none; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 768px) {
+  .section { padding: 4rem 1.25rem; }
+}

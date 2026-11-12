@@ -29,6 +29,8 @@
 .hero-prayer-flags span:nth-child(3) { animation-delay: 0.6s; }
 .hero-prayer-flags span:nth-child(4) { animation-delay: 0.9s; }
 .hero-prayer-flags span:nth-child(5) { animation-delay: 1.2s; }
+.hero-prayer-flags span:nth-child(6) { animation-delay: 1.5s; }
+.hero-prayer-flags span:nth-child(7) { animation-delay: 1.8s; }
 .hero-eyebrow { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber-light); margin-bottom: 1rem; }
 .hero-title { font-size: clamp(3.5rem, 8vw, 7rem); font-family: var(--font-display); font-weight: 900; letter-spacing: -0.02em; line-height: 1; margin-bottom: 0.3rem; text-shadow: 0 4px 20px rgba(0,0,0,0.4); }
 .hero-title-accent { color: var(--amber-light); }
@@ -87,7 +89,7 @@
 .gear-preview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .gear-preview-item { background: var(--white); border: 2px solid var(--border-dark); border-radius: var(--radius); padding: 1.25rem 1rem; text-align: center; transition: all var(--transition); }
 .gear-preview-item:hover { border-color: var(--amber); transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.gear-preview-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.gear-preview-icon { font-size: 2rem; margin-bottom: 0.5rem; color: var(--amber); display: flex; justify-content: center; }
 .gear-preview-name { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.25rem; }
 .gear-preview-price { font-size: 0.78rem; color: var(--amber); font-weight: 600; }
 

@@ -2,12 +2,13 @@
 
 import "./gear.css";
 import Link from "next/link";
+import Icon, { Stars, type IconName } from "@/components/Icon";
 import { useMemo, useState } from "react";
 
 type GearSpec = { key: string; val: string };
 
 type GearItem = {
-  icon: string;
+  icon: IconName;
   name: string;
   desc: string;
   specs: GearSpec[];
@@ -20,7 +21,7 @@ type GearItem = {
 type GearCategory = {
   id: string;
   category: string;
-  icon: string;
+  icon: IconName;
   title: string;
   count: string;
   items: GearItem[];
@@ -39,7 +40,7 @@ const FILTERS: { key: FilterKey; label: string }[] = [
 
 const CLOTHING: GearItem[] = [
   {
-    icon: "🧥",
+    icon: "jacket",
     name: "Expedition Down Jacket",
     desc: "800-fill-power down jacket rated to -20°C. Essential above 4,000m. Packs small. Brands: The North Face, Arc'teryx, Mountain Hardwear.",
     specs: [
@@ -52,7 +53,7 @@ const CLOTHING: GearItem[] = [
     cartName: "Down Jacket",
   },
   {
-    icon: "🌧️",
+    icon: "shell",
     name: "Waterproof Shell Jacket",
     desc: "Gore-Tex or equivalent 3-layer waterproof breathable shell. Essential for wind and rain. Packable design.",
     specs: [
@@ -65,7 +66,7 @@ const CLOTHING: GearItem[] = [
     cartName: "Shell Jacket",
   },
   {
-    icon: "🧤",
+    icon: "gloves",
     name: "Expedition Gloves (Set)",
     desc: "Outer waterproof shell + inner fleece liner system. Keeps hands warm and dexterous for trekking poles and camera use.",
     specs: [
@@ -77,7 +78,7 @@ const CLOTHING: GearItem[] = [
     cartName: "Expedition Gloves",
   },
   {
-    icon: "🎽",
+    icon: "baselayer",
     name: "Fleece Mid-Layer",
     desc: "Polartec 200-weight fleece for warmth-to-weight ratio. Ideal mid-layer between base layer and down jacket.",
     specs: [
@@ -92,7 +93,7 @@ const CLOTHING: GearItem[] = [
 
 const FOOTWEAR: GearItem[] = [
   {
-    icon: "🥾",
+    icon: "boots",
     name: "Waterproof Trekking Boots",
     desc: "Insulated waterproof mid-high trekking boots. Compatible with standard crampons. Broken in and ready to wear. Brands: Salomon, Scarpa, La Sportiva.",
     specs: [
@@ -105,7 +106,7 @@ const FOOTWEAR: GearItem[] = [
     cartName: "Trekking Boots",
   },
   {
-    icon: "🏔️",
+    icon: "mountain",
     name: "Double Mountaineering Boots",
     desc: "Required for peak climbing (6,000m+). Plastic outer shell with removable insulating inner boot. Rated to -40°C. Crampon-ready step-in rand.",
     specs: [
@@ -118,7 +119,7 @@ const FOOTWEAR: GearItem[] = [
     cartName: "Double Boots",
   },
   {
-    icon: "🧦",
+    icon: "socks",
     name: "Waterproof Gaiters (High)",
     desc: "High waterproof gaiters for snow and wet terrain. Attaches to crampon bail ring. Essential for pass crossings in spring/winter.",
     specs: [
@@ -133,7 +134,7 @@ const FOOTWEAR: GearItem[] = [
 
 const PACK: GearItem[] = [
   {
-    icon: "🛌",
+    icon: "sleeping",
     name: "Sleeping Bag (-15°C)",
     desc: "Down or synthetic sleeping bag rated to -15°C comfort. Sufficient for teahouse cold nights above 5,000m. Comes with stuff sack.",
     specs: [
@@ -145,7 +146,7 @@ const PACK: GearItem[] = [
     cartName: "Sleeping Bag (-15°C)",
   },
   {
-    icon: "❄️",
+    icon: "snowflake",
     name: "Sleeping Bag (-25°C Expedition)",
     desc: "Required for high camp nights on peak climbs (Island Peak, Mera, Lobuche). Heavy-duty 4-season expedition bag.",
     specs: [
@@ -157,7 +158,7 @@ const PACK: GearItem[] = [
     cartName: "Expedition Sleeping Bag",
   },
   {
-    icon: "🎒",
+    icon: "pack",
     name: "Daypack (30L) with Rain Cover",
     desc: "Lightweight 30L trekking daypack with integrated rain cover, hydration bladder sleeve, and trekking pole attachment points.",
     specs: [
@@ -169,7 +170,7 @@ const PACK: GearItem[] = [
     cartName: "Daypack 30L",
   },
   {
-    icon: "💼",
+    icon: "duffel",
     name: "Porter Duffel Bag (60L)",
     desc: "Durable duffel for your main kit carried by the porter (max 15kg). Waterproof and lockable.",
     specs: [
@@ -184,7 +185,7 @@ const PACK: GearItem[] = [
 
 const TECHNICAL: GearItem[] = [
   {
-    icon: "🧊",
+    icon: "crampons",
     name: "Crampons (12-Point)",
     desc: "Steel 12-point crampons for glacier and ice travel. Step-in or strap binding options. Fits most trekking boots (compatible with your rental boots).",
     specs: [
@@ -196,7 +197,7 @@ const TECHNICAL: GearItem[] = [
     cartName: "Crampons",
   },
   {
-    icon: "🪝",
+    icon: "iceaxe",
     name: "Ice Axe (50–65cm)",
     desc: "Classic walking-length ice axe for self-arrest on steep snow slopes. Essential for any technical mountain travel.",
     specs: [
@@ -208,7 +209,7 @@ const TECHNICAL: GearItem[] = [
     cartName: "Ice Axe",
   },
   {
-    icon: "⛑️",
+    icon: "climber",
     name: "Climbing Harness",
     desc: "Adjustable sit harness for fixed rope travel and rappelling on technical peaks. UIAA certified.",
     specs: [
@@ -220,7 +221,7 @@ const TECHNICAL: GearItem[] = [
     cartName: "Climbing Harness",
   },
   {
-    icon: "🪖",
+    icon: "helmet",
     name: "Climbing Helmet",
     desc: "CE/UIAA certified climbing helmet for rockfall and ice protection on technical peaks. Lightweight foam shell with ventilation.",
     specs: [
@@ -232,7 +233,7 @@ const TECHNICAL: GearItem[] = [
     cartName: "Climbing Helmet",
   },
   {
-    icon: "🧗",
+    icon: "climber",
     name: "Jumar / Ascender",
     desc: "Hand-held rope clamp for ascending fixed ropes on peak climbs. Right or left hand versions. Required for Island Peak, Lobuche.",
     specs: [{ key: "For", val: "Fixed rope travel" }],
@@ -241,7 +242,7 @@ const TECHNICAL: GearItem[] = [
     cartName: "Jumar / Ascender",
   },
   {
-    icon: "🔗",
+    icon: "carabiner",
     name: "Carabiner Set (4× Locking)",
     desc: "4 locking HMS carabiners for clipping into fixed ropes, building anchors, and general mountaineering use.",
     specs: [
@@ -253,7 +254,7 @@ const TECHNICAL: GearItem[] = [
     cartName: "Carabiner Set",
   },
   {
-    icon: "🌡️",
+    icon: "thermometer",
     name: "Portable Pulse Oximeter",
     desc: "Fingertip pulse oximeter to monitor blood oxygen saturation (SpO₂) at altitude. A critical safety tool above 4,000m. Your guide carries one — rent a second for personal monitoring.",
     specs: [{ key: "Reads", val: "SpO₂ + Heart Rate" }],
@@ -265,7 +266,7 @@ const TECHNICAL: GearItem[] = [
 
 const ACCESSORIES: GearItem[] = [
   {
-    icon: "🕶️",
+    icon: "glasses",
     name: "Glacier Sunglasses",
     desc: "Category 4 UV400 glacier glasses with side shields. Mandatory above 4,000m on snow — UV radiation is 2–3× stronger than at sea level. Snow blindness is a real risk.",
     specs: [
@@ -277,7 +278,7 @@ const ACCESSORIES: GearItem[] = [
     cartName: "Glacier Glasses",
   },
   {
-    icon: "🪄",
+    icon: "poles",
     name: "Trekking Poles (Pair)",
     desc: "Lightweight collapsible carbon or aluminum trekking poles. Shock absorbing. Reduces knee strain by 20–30% on descents. Highly recommended for all trekkers.",
     specs: [
@@ -289,7 +290,7 @@ const ACCESSORIES: GearItem[] = [
     cartName: "Trekking Poles",
   },
   {
-    icon: "🔦",
+    icon: "headlamp",
     name: "Headlamp (400+ lumens)",
     desc: "High-lumen headlamp for pre-dawn Kalapathar summit and teahouse evenings. Waterproof. Includes spare batteries.",
     specs: [
@@ -301,7 +302,7 @@ const ACCESSORIES: GearItem[] = [
     cartName: "Headlamp",
   },
   {
-    icon: "🔋",
+    icon: "battery",
     name: "Solar Power Bank (20,000mAh)",
     desc: "High-capacity solar charging power bank. Charging points are scarce above Namche (typically NPR 200/hour). Keep your devices alive for emergency communication.",
     specs: [
@@ -313,7 +314,7 @@ const ACCESSORIES: GearItem[] = [
     cartName: "Solar Power Bank",
   },
   {
-    icon: "📻",
+    icon: "radio",
     name: "Walkie-Talkie (pair)",
     desc: "Two-way radios for group communication on large treks where members may separate (technical peaks, Three High Passes). Range 5km line-of-sight.",
     specs: [
@@ -330,7 +331,7 @@ const CATEGORIES: GearCategory[] = [
   {
     id: "cat-clothing",
     category: "clothing",
-    icon: "🧥",
+    icon: "jacket",
     title: "Clothing & Insulation",
     count: "4 items",
     items: CLOTHING,
@@ -338,7 +339,7 @@ const CATEGORIES: GearCategory[] = [
   {
     id: "cat-footwear",
     category: "footwear",
-    icon: "🥾",
+    icon: "boots",
     title: "Footwear & Gaiters",
     count: "3 items",
     items: FOOTWEAR,
@@ -346,7 +347,7 @@ const CATEGORIES: GearCategory[] = [
   {
     id: "cat-pack",
     category: "pack",
-    icon: "🎒",
+    icon: "pack",
     title: "Packs, Bags & Sleep Systems",
     count: "4 items",
     items: PACK,
@@ -354,7 +355,7 @@ const CATEGORIES: GearCategory[] = [
   {
     id: "cat-technical",
     category: "technical",
-    icon: "⛏️",
+    icon: "iceaxe",
     title: "Technical Mountaineering Gear",
     count: "7 items · Required for peak climbing & pass crossings",
     items: TECHNICAL,
@@ -362,7 +363,7 @@ const CATEGORIES: GearCategory[] = [
   {
     id: "cat-accessories",
     category: "accessories",
-    icon: "🔦",
+    icon: "headlamp",
     title: "Accessories & Navigation",
     count: "5 items",
     items: ACCESSORIES,
@@ -419,7 +420,7 @@ export default function GearPage() {
           <div className="how-it-works reveal">
             <div className="how-step">
               <div className="how-step-num">1</div>
-              <div className="how-step-icon">🛒</div>
+              <div className="how-step-icon"><Icon name="cart" /></div>
               <div className="how-step-title">Select Your Gear</div>
               <div className="how-step-desc">
                 Choose items during booking or add them here. We&apos;ll have everything ready for
@@ -428,7 +429,7 @@ export default function GearPage() {
             </div>
             <div className="how-step">
               <div className="how-step-num">2</div>
-              <div className="how-step-icon">✈️</div>
+              <div className="how-step-icon"><Icon name="plane" /></div>
               <div className="how-step-title">Pick Up in Kathmandu</div>
               <div className="how-step-desc">
                 Your guide brings rental gear to your Thamel hotel the evening before the Lukla
@@ -437,7 +438,7 @@ export default function GearPage() {
             </div>
             <div className="how-step">
               <div className="how-step-num">3</div>
-              <div className="how-step-icon">🏔️</div>
+              <div className="how-step-icon"><Icon name="mountain" /></div>
               <div className="how-step-title">Trek with Confidence</div>
               <div className="how-step-desc">
                 All gear is professional grade, properly maintained, and sanitized. If anything
@@ -446,7 +447,7 @@ export default function GearPage() {
             </div>
             <div className="how-step">
               <div className="how-step-num">4</div>
-              <div className="how-step-icon">🔄</div>
+              <div className="how-step-icon"><Icon name="undo" /></div>
               <div className="how-step-title">Return After Your Trek</div>
               <div className="how-step-desc">
                 Return all gear to your guide on your last day in Kathmandu. Simple, no hassle, no
@@ -492,7 +493,7 @@ export default function GearPage() {
               style={{ display: filter === "all" || filter === cat.category ? "block" : "none" }}
             >
               <div className="gear-category-header">
-                <span className="gear-category-icon">{cat.icon}</span>
+                <span className="gear-category-icon"><Icon name={cat.icon} /></span>
                 <h3 className="gear-category-title">{cat.title}</h3>
                 <span className="gear-category-count">{cat.count}</span>
               </div>
@@ -511,7 +512,7 @@ export default function GearPage() {
                   const added = cartItems.includes(item.cartName);
                   return (
                     <div className="gear-card-full" key={item.cartName}>
-                      <div className="gear-card-top">{item.icon}</div>
+                      <div className="gear-card-top"><Icon name={item.icon} /></div>
                       <div className="gear-card-body">
                         <div className="gear-card-name">{item.name}</div>
                         <div className="gear-card-desc">{item.desc}</div>
@@ -535,7 +536,7 @@ export default function GearPage() {
                             className={`gear-add-btn${added ? " added" : ""}`}
                             onClick={() => toggleCart(item.cartName)}
                           >
-                            {added ? "✓ Added" : "+ Add to Booking"}
+                            {added ? "Added" : "Add to Booking"}
                           </button>
                         </div>
                       </div>

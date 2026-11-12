@@ -1,5 +1,6 @@
 import "../book.css";
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import type Stripe from "stripe";
 import { formatUsd } from "@/lib/pricing";
 import { getStripe, stripeConfigured } from "@/lib/stripe";
@@ -39,13 +40,13 @@ export default async function BookingSuccess({ searchParams }: { searchParams: {
   return (
     <div className="booking-page">
       <div className="success-screen">
-        <div className="success-icon">🏔️</div>
+        <div className="success-icon"><Icon name="mountain" size="2.5rem" /></div>
         <h1 style={{ fontFamily: "var(--font-display)", fontSize: "2rem", color: "var(--navy)", marginBottom: "0.75rem" }}>{heading}</h1>
         <p style={{ color: "var(--stone)", fontSize: "1.05rem", lineHeight: 1.7, maxWidth: "480px", margin: "0 auto 2rem" }}>{lead}</p>
 
         {session && state !== "unknown" && (
           <div className="info-box info-box-green" style={{ textAlign: "left", maxWidth: "480px", margin: "0 auto 2rem" }}>
-            <div className="info-box-title">🧾 Your Booking</div>
+            <div className="info-box-title"><Icon name="receipt" /> Your Booking</div>
             {m.trek_title}
             <br />
             Departs {m.start_date} · {m.group_size} {m.group_size === "1" ? "trekker" : "trekkers"}
@@ -56,7 +57,7 @@ export default async function BookingSuccess({ searchParams }: { searchParams: {
         )}
 
         <div className="info-box info-box-green" style={{ textAlign: "left", maxWidth: "480px", margin: "0 auto 2rem" }}>
-          <div className="info-box-title">📧 What Happens Next</div>
+          <div className="info-box-title"><Icon name="mail" /> What Happens Next</div>
           1. Booking confirmation email sent immediately<br />
           2. Guide assignment email within 48 hours (with guide photo &amp; bio)<br />
           3. Pre-trek preparation email 2 weeks before departure<br />

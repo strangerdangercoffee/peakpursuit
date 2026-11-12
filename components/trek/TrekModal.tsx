@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 import type { Trek } from "@/data/treks/types";
 import { DIFFICULTY, altLabel, getRegion, num, pad2, priceLabel } from "@/lib/treks";
@@ -102,7 +103,7 @@ function TrekDetail({ trek: t, onClose }: { trek: Trek; onClose: () => void }) {
           </h2>
         </div>
         <button className="modal-close" aria-label="Close" data-close="1" onClick={onClose}>
-          ✕
+          <Icon name="close" />
         </button>
       </div>
 

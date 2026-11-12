@@ -98,7 +98,7 @@ function BespokeCard() {
         <div className="trek-img-overlay" />
         <div className="trek-img-badges">
           <span className="difficulty-badge" style={{ background: "linear-gradient(135deg,#1E40AF,#E8722B)", color: "white" }}>
-            <span className="diff-icon">✦</span> Custom
+            Custom
           </span>
           <span className="trek-price-badge">Ask for Quote</span>
         </div>

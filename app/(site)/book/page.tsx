@@ -3,6 +3,7 @@
 import "./book.css";
 import "../treks/trek-detail.css";
 import Link from "next/link";
+import Icon, { Stars, type IconName } from "@/components/Icon";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import type { Trek as CatalogueTrek } from "@/data/treks/types";
@@ -23,7 +24,7 @@ interface Trek {
 interface GearItem {
   id: string;
   name: string;
-  icon: string;
+  icon: IconName;
   priceLabel: string;
   temp: number;
   perDay: number;
@@ -57,20 +58,20 @@ function toBookingTrek(t: CatalogueTrek): Trek {
 
 const CUSTOM_TREK: Trek = {
   id: "custom", name: "Custom / Bespoke Trek", days: "Flexible", alt: "Custom",
-  price: 0, img: "/images/landing.JPG", diff: "Custom ✦",
+  price: 0, img: "/images/landing.JPG", diff: "Custom",
 };
 
 // Gear catalogue
 const GEAR_ITEMS: GearItem[] = [
-  { id: "sleeping-bag", name: "Sleeping Bag", icon: "🛌", priceLabel: "$2.50/day", temp: -15, perDay: 2.5 },
-  { id: "down-jacket", name: "Down Jacket", icon: "🧥", priceLabel: "$3/day", temp: 0, perDay: 3 },
-  { id: "boots", name: "Trekking Boots", icon: "🥾", priceLabel: "$4/day", temp: 0, perDay: 4 },
-  { id: "pack", name: "Trekking Pack", icon: "🎒", priceLabel: "$3/day", temp: 0, perDay: 3 },
-  { id: "poles", name: "Trekking Poles", icon: "🪄", priceLabel: "$1.50/day", temp: 0, perDay: 1.5 },
-  { id: "glasses", name: "Glacier Glasses", icon: "🕶️", priceLabel: "$1.50/day", temp: 0, perDay: 1.5 },
-  { id: "crampons", name: "Crampons", icon: "🧊", priceLabel: "$2/day", temp: 0, perDay: 2 },
-  { id: "ice-axe", name: "Ice Axe", icon: "🪝", priceLabel: "$2/day", temp: 0, perDay: 2 },
-  { id: "harness", name: "Climbing Harness", icon: "⛑️", priceLabel: "$1.50/day", temp: 0, perDay: 1.5 },
+  { id: "sleeping-bag", name: "Sleeping Bag", icon: "sleeping", priceLabel: "$2.50/day", temp: -15, perDay: 2.5 },
+  { id: "down-jacket", name: "Down Jacket", icon: "jacket", priceLabel: "$3/day", temp: 0, perDay: 3 },
+  { id: "boots", name: "Trekking Boots", icon: "boots", priceLabel: "$4/day", temp: 0, perDay: 4 },
+  { id: "pack", name: "Trekking Pack", icon: "pack", priceLabel: "$3/day", temp: 0, perDay: 3 },
+  { id: "poles", name: "Trekking Poles", icon: "poles", priceLabel: "$1.50/day", temp: 0, perDay: 1.5 },
+  { id: "glasses", name: "Glacier Glasses", icon: "glasses", priceLabel: "$1.50/day", temp: 0, perDay: 1.5 },
+  { id: "crampons", name: "Crampons", icon: "crampons", priceLabel: "$2/day", temp: 0, perDay: 2 },
+  { id: "ice-axe", name: "Ice Axe", icon: "iceaxe", priceLabel: "$2/day", temp: 0, perDay: 2 },
+  { id: "harness", name: "Climbing Harness", icon: "climber", priceLabel: "$1.50/day", temp: 0, perDay: 1.5 },
 ];
 
 // Gear display names used in the summary line
@@ -474,8 +475,8 @@ function BookInner() {
                             <span className={`difficulty-badge ${d.cls}`} style={{ fontSize: "0.7rem", padding: "0.2rem 0.6rem" }}>
                               <span className="diff-icon">{d.icon}</span> {d.label}
                             </span>
-                            <span>📅 {t.days} Days</span>
-                            <span>📍 {altLabel(t.maxAlt)}</span>
+                            <span className="meta-item"><Icon name="calendar" /> {t.days} Days</span>
+                            <span className="meta-item"><Icon name="pin" /> {altLabel(t.maxAlt)}</span>
                           </div>
                           {t.operator === "partner" && (
                             <div className="trek-option-note">Run together with a licensed local partner</div>
@@ -504,8 +505,8 @@ function BookInner() {
                     <div style={{ flex: 1 }}>
                       <div className="trek-option-name">Bespoke / Custom Trek</div>
                       <div className="trek-option-meta">
-                        <span>📅 Flexible</span>
-                        <span>💬 Contact us for a quote</span>
+                        <span className="meta-item"><Icon name="calendar" /> Flexible</span>
+                        <span className="meta-item"><Icon name="chat" /> Contact us for a quote</span>
                       </div>
                     </div>
                     <div className="trek-option-price" style={{ color: "var(--stone)" }}>Get Quote</div>
@@ -571,7 +572,7 @@ function BookInner() {
               {date ? (
                 <div style={{ marginTop: "1.5rem" }} id="selectedDateInfo">
                   <div className="info-box info-box-green">
-                    <div className="info-box-title">✅ Available — Great Choice!</div>
+                    <div className="info-box-title"><Icon name="checkcircle" /> Available: great choice</div>
                     <span id="selectedDateText">
                       {MONTHS[parseInt(date.slice(5, 7), 10) - 1]} {parseInt(date.slice(8, 10), 10)}, {date.slice(0, 4)} — Looks great! This date has excellent weather and trail conditions.
                     </span>
@@ -580,7 +581,7 @@ function BookInner() {
               ) : null}
 
               <div className="info-box info-box-amber" style={{ marginTop: "1rem" }}>
-                <div className="info-box-title">🏔️ Best Times to Trek the Khumbu</div>
+                <div className="info-box-title"><Icon name="mountain" /> Best Times to Trek the Khumbu</div>
                 <strong>Autumn (Oct–Nov):</strong> Crystal-clear skies, stable weather, crisp air — the most popular season.<br />
                 <strong>Spring (Mar–May):</strong> Rhododendrons blooming, slightly warmer, also excellent — Everest climbing season.<br />
                 <strong>Winter (Dec–Feb):</strong> Fewer trekkers, cold (-20°C possible), some high passes closed. EBC still possible.<br />
@@ -638,7 +639,7 @@ function BookInner() {
                     className={`gear-select-card${selectedGear.includes(g.id) ? " selected" : ""}`}
                     onClick={() => toggleGear(g.id)}
                   >
-                    <div className="icon">{g.icon}</div>
+                    <div className="icon"><Icon name={g.icon} /></div>
                     <div className="name">
                       {g.id === "sleeping-bag"
                         ? "Sleeping Bag (-15°C)"
@@ -750,7 +751,7 @@ function BookInner() {
               </p>
 
               <div className="deposit-info">
-                <div className="deposit-info-title">💳 Deposit Payment</div>
+                <div className="deposit-info-title"><Icon name="card" /> Deposit Payment</div>
                 <div className="deposit-info-text">
                   Your deposit secures your group&apos;s place. Trip price: <span id="totalAmountDisplay">{totalDisplayLabel}</span>. Balance of{" "}
                   <span id="balanceAmountDisplay">{balanceLabel}</span> is paid in cash on arrival in Kathmandu. Cancellation: full refund 90+ days before, 50% refund 60–89 days.
@@ -771,7 +772,7 @@ function BookInner() {
                       }
                     }}
                   >
-                    <div className="pay-method-icon">💳</div>
+                    <div className="pay-method-icon"><Icon name="card" /></div>
                     <div className="pay-method-name">Credit / Debit Card</div>
                     <div style={{ fontSize: "0.75rem", color: "var(--stone)" }}>Visa, Mastercard, Amex, Apple Pay, Google Pay</div>
                     <div style={{ fontWeight: 700, marginTop: "0.4rem" }}>{formatUsd(qCard.depositDueCents)}</div>
@@ -788,7 +789,7 @@ function BookInner() {
                       }
                     }}
                   >
-                    <div className="pay-method-icon">🏦</div>
+                    <div className="pay-method-icon"><Icon name="bank" /></div>
                     <div className="pay-method-name">US Bank Account</div>
                     <div style={{ fontSize: "0.75rem", color: "var(--stone)" }}>US bank accounts only · clears in a few business days</div>
                     <div style={{ fontWeight: 700, marginTop: "0.4rem" }}>
@@ -799,13 +800,13 @@ function BookInner() {
                 </div>
               ) : (
                 <div className="info-box info-box-amber" style={{ marginBottom: "1.25rem" }}>
-                  <div className="info-box-title">💬 Custom treks are quoted individually</div>
+                  <div className="info-box-title"><Icon name="chat" /> Custom treks are quoted individually</div>
                   Contact us and we&apos;ll put together a quote — there&apos;s nothing to pay online yet.
                 </div>
               )}
 
               <div className="info-box info-box-green" style={{ marginBottom: "1.25rem" }}>
-                <div className="info-box-title">🔒 Secure Payment via Stripe</div>
+                <div className="info-box-title"><Icon name="lock" /> Secure Payment via Stripe</div>
                 You&apos;ll finish on Stripe&apos;s secure checkout page. Your card or bank details never touch Peak Pursuit.
               </div>
 
@@ -824,15 +825,15 @@ function BookInner() {
                 disabled={submitting || !trek.price}
               >
                 {submitting ? (
-                  "⏳ Redirecting to secure checkout..."
+                  "Redirecting to secure checkout..."
                 ) : trek.price ? (
-                  <>🔒 Pay Deposit — <span id="payDepositBtn">{formatUsd(q.depositDueCents)}</span></>
+                  <><Icon name="lock" /> Pay Deposit — <span id="payDepositBtn">{formatUsd(q.depositDueCents)}</span></>
                 ) : (
                   "Contact us for a quote"
                 )}
               </button>
               <div className="stripe-powered">
-                <span className="lock-icon">🔒</span>
+                <span className="lock-icon"><Icon name="lock" /></span>
                 Secured by Stripe · 256-bit SSL encryption · PCI DSS compliant
               </div>
             </div>
@@ -910,19 +911,19 @@ function BookInner() {
                 </div>
               )}
               <div className="security-badges">
-                <div className="security-badge"><span>🔒</span> Secure Stripe</div>
-                <div className="security-badge"><span>↩️</span> Free cancellation 90d</div>
-                <div className="security-badge"><span>✓</span> Permit included</div>
+                <div className="security-badge"><span><Icon name="lock" /></span> Secure Stripe</div>
+                <div className="security-badge"><span><Icon name="undo" /></span> Free cancellation 90d</div>
+                <div className="security-badge"><span><Icon name="check" /></span> Permit included</div>
               </div>
             </div>
           </div>
           <div style={{ marginTop: "1rem", background: "var(--white)", borderRadius: "var(--radius)", padding: "1.25rem", boxShadow: "var(--shadow-sm)", border: "1px solid var(--border-dark)" }}>
             <div style={{ fontWeight: 700, fontSize: "0.85rem", marginBottom: "0.75rem", color: "var(--navy)" }}>Need Help?</div>
             <a href="https://wa.me/9779841000000" style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.87rem", color: "var(--stone-dark)", padding: "0.5rem 0", borderBottom: "1px solid var(--border-dark)" }}>
-              <span>💬</span> WhatsApp our guide
+              <span><Icon name="chat" /></span> WhatsApp our guide
             </a>
             <a href="mailto:namaste@peakpursuit.com" style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.87rem", color: "var(--stone-dark)", padding: "0.5rem 0" }}>
-              <span>📧</span> namaste@peakpursuit.com
+              <span><Icon name="mail" /></span> namaste@peakpursuit.com
             </a>
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import "./prepare.css";
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import { useEffect, useState } from "react";
 
 type TabId = "standard" | "technical" | "cultural";
@@ -544,21 +545,21 @@ export default function PreparePage() {
                 <p className="section-card-lead">Your adventure starts the moment you land. Here&apos;s what to expect in Kathmandu and how to use your pre-trek time wisely.</p>
 
                 <div className="day-card">
-                  <div className="day-num">✈️</div>
+                  <div className="day-num"><Icon name="plane" /></div>
                   <div>
                     <div className="day-title">At the Airport</div>
                     <div className="day-detail">Your Peak Pursuit guide or driver meets you in the arrivals hall with a sign. Do NOT take unofficial taxi offers. The drive to Thamel is 20–40 minutes. ATMs are available at the airport — withdraw NPR (Nepali Rupees) and USD.</div>
                   </div>
                 </div>
                 <div className="day-card">
-                  <div className="day-num">💊</div>
+                  <div className="day-num"><Icon name="pill" /></div>
                   <div>
                     <div className="day-title">Day 1 in Kathmandu</div>
                     <div className="day-detail">Gear check with your guide. Visit pharmacy for Diamox if needed. Currency exchange at hotel rate (or Thamel money changers). Brief walk around Thamel — the adventure hub with dozens of gear shops. Early dinner and rest.</div>
                   </div>
                 </div>
                 <div className="day-card">
-                  <div className="day-num">🕌</div>
+                  <div className="day-num"><Icon name="temple" /></div>
                   <div>
                     <div className="day-title">Optional: Sightseeing Day</div>
                     <div className="day-detail">If you have extra time, visit Pashupatinath Temple, Boudhanath Stupa (the world&apos;s largest Buddhist stupa), or Swayambhunath (Monkey Temple). Your guide can arrange a half-day tour. Acclimatize at Kathmandu&apos;s 1,400m before ascending to Lukla.</div>

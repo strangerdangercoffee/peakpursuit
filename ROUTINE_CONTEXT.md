@@ -7,8 +7,8 @@
 
 ## Project facts
 
-- **Stack:** Next.js 14 (App Router), TypeScript, Tailwind CSS. All data is in-memory / client-side.
-- **Repo root:** this folder. Public pages under `app/(site)/`, guide portal at `app/admin/`.
+- **Stack:** Next.js 14 (App Router), TypeScript, Tailwind CSS. Postgres for ops data (`lib/db`; PGlite in `.data/` locally).
+- **Repo root:** this folder. Public pages under `app/(site)/`, operations portal at `app/admin/` + `app/api/admin/`.
 - **Ticket convention:** _none established yet — record the tracker ID or a short slug here once known._
 
 ### Verify commands (run these to confirm health)
@@ -35,8 +35,18 @@ _One block per ticket the routine is working. Include ID, goal, status, and touc
 - **Notes:** <key decisions, gotchas>
 -->
 
-### stripe-checkout — US Stripe deposit checkout (card + ACH)
+### site-cleanup — remove emojis, animate all hero flags, visual polish
+- **Status:** in review (uncommitted)
+- **Files:** components/Icon.tsx (new brand SVG set), app/(site)/** pages, app/globals.css (polish block at end), home.css, app/admin/page.tsx, TrekModal
+- **Notes:** tsc + build clean. `npm run lint` prompts for ESLint config (no .eslintrc exists), so lint was not run. Difficulty glyphs (● ■ ◆) and ✓/✗ text marks intentionally kept.
+
+### guide-portal — assign guides/porters to treks, WhatsApp (Nepali) notifications
 - **Status:** in review (uncommitted, working tree on main)
+- **Files:** app/admin/** (rewritten), app/api/admin/**, app/api/whatsapp/webhook, lib/db/*, lib/ops/*, lib/whatsapp/*, lib/auth.ts, app/api/stripe/webhook (now schedules bookings), next.config.mjs, .env.example, .gitignore, README.md, package.json + lock (pg, @electric-sql/pglite)
+- **Notes:** Messages are Meta-approved templates; Meta has no Nepali language code, default tag `hi`. Simulated (logged) when WHATSAPP_TOKEN unset. Templates reviewed for Nepali by a second pass; have a native-speaking guide read one of each before submitting. Not yet tested against real Meta (needs WABA + approved templates) — tested with a mocked Graph API.
+
+### stripe-checkout — US Stripe deposit checkout (card + ACH)
+- **Status:** committed (7a510e9)
 - **Files:** lib/pricing.ts, lib/stripe.ts, app/api/checkout/route.ts, app/api/stripe/webhook/route.ts, app/(site)/book/page.tsx, app/(site)/book/success/page.tsx, .env.example, README.md, package.json + lock (stripe ^23)
 - **Notes:** Hosted Stripe Checkout; server recomputes price from the catalogue. 50% deposit online, rest cash in Kathmandu. Bank (ACH) = 3% off the deposit (constants in lib/pricing.ts, placeholders). Webhook only logs — no persistence yet. Stripe SDK v23 uses `allowed_payment_method_types` (not `payment_method_types`). Untested against real Stripe (no keys yet) and page UI not viewed in a browser.
 
@@ -48,6 +58,10 @@ _Most recent run at top. Format: date — command — pass/fail — one-line sum
 
 <!-- 2026-07-08 — npm run build — PASS — clean production build -->
 
+- 2026-10-27 — npx tsc --noEmit — PASS — clean
+- 2026-10-27 — npm run build — PASS — clean (built in a cloud copy; Mac VM has no npm registry access)
+- 2026-10-27 — Playwright end-to-end of /admin — PASS — sign-in, roster, schedule, assign, edit, role change, remove, cancel, messages, settings; desktop + 390px mobile
+- 2026-10-27 — webhooks — PASS — signed WhatsApp button reply recorded as decline; bad signature 401; signed Stripe checkout.session.completed creates one scheduled trek (idempotent)
 - 2026-10-23 — npx tsc --noEmit — PASS — clean
 - 2026-10-23 — npm run build — PASS — clean (run in a scratch copy: in the sandbox VM the build hangs on the mounted folder)
 - 2026-10-23 — npm run lint — N/A — no ESLint config/dependency; `next lint` only prompts to set one up
@@ -80,7 +94,8 @@ _Anything preventing progress: missing access, waiting on a person/decision, ext
 <!-- - <date> — <what's blocked> — waiting on <who/what> -->
 
 - 2026-10-23 — live checkout test — needs Stripe test keys (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET) in .env.local
-- 2026-10-23 — booking records — no database yet, so paid bookings only exist in Stripe (webhook logs only)
+- 2026-10-27 — live WhatsApp — needs Meta WhatsApp Business Account, verified number, token, and approved templates
+- 2026-10-27 — production DB — needs a hosted Postgres DATABASE_URL before deploying (PGlite is single-process)
 
 ---
 
@@ -89,5 +104,6 @@ _Anything preventing progress: missing access, waiting on a person/decision, ext
 _One line per routine run: date — what it did — outcome._
 
 <!-- - 2026-07-08 — initial context file created -->
+- 2026-10-27 — built operations portal: DB, guide/porter roster, trek scheduling + multi-assignment, Nepali WhatsApp templates + webhook, bookings → schedule
 - 2026-10-23 — added Stripe deposit checkout (card + ACH), webhook, success page; verify results above
 - 2026-07-08 — context file created
