@@ -12,12 +12,16 @@
   "keywords": ["trekking", "nepal", "everest"],
   "license": "UNLICENSED",
   "dependencies": {
+    "@electric-sql/pglite": "0.5.9",
     "next": "14.2.5",
+    "pg": "^8.23.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "stripe": "^23.0.1"
   },
   "devDependencies": {
     "@types/node": "^20",
+    "@types/pg": "^8.23.0",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "autoprefixer": "^10.4.19",

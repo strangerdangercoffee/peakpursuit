@@ -6,8 +6,9 @@
 
 ## Stack
 
-Next.js 14 (App Router), TypeScript, Tailwind CSS. All data is in-memory / client-side.
-Public pages live under `app/(site)/`; the guide portal is at `app/admin/`. See `README.md`
+Next.js 14 (App Router), TypeScript, Tailwind CSS. Trek catalogue is static data; the operations
+portal (`app/admin/`, `app/api/admin/`) stores data in Postgres via `lib/db` (embedded PGlite in
+`.data/` when `DATABASE_URL` is unset). Public pages live under `app/(site)/`. See `README.md`
 for the full route map and structure.
 
 ## Verify commands
