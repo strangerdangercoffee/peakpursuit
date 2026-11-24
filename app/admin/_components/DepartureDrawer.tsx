@@ -93,7 +93,7 @@ export default function DepartureDrawer({ id, onClose }: { id: number; onClose: 
                 <h3>Team</h3>
                 {!cancelled && (
                   <button className="btn btn-primary btn-sm" onClick={() => setPicking((p) => !p)}>
-                    {picking ? "Close" : "+ Add guides or porters"}
+                    {picking ? "Close" : "+ Add guides"}
                   </button>
                 )}
               </div>
@@ -160,7 +160,7 @@ function TeamRow({ m, departure, busy, notify, act }: { m: TeamMember; departure
   const clash = busy.filter((b) => b.staffId === m.staffId);
   const cancelled = departure.status === "cancelled";
   const base = `departures/${departure.id}/team/${m.assignmentId}`;
-  const positions: Position[] = m.role === "porter" ? ["porter"] : ["lead", "guide"];
+  const positions: Position[] = ["lead", "guide"];
 
   return (
     <li className="team-row">
@@ -183,10 +183,10 @@ function TeamRow({ m, departure, busy, notify, act }: { m: TeamMember; departure
           className="mini-select"
           aria-label={`Role for ${m.name}`}
           value={m.position}
-          disabled={cancelled || positions.length < 2}
+          disabled={cancelled}
           onChange={(e) => act(() => api(base, { method: "PATCH", body: { position: e.target.value, notify } }), `${m.name} is now ${POSITION_LABEL[e.target.value as Position].toLowerCase()}.`)}
         >
-          {(m.role === "porter" ? ["porter"] : ["lead", "guide"]).map((p) => (
+          {positions.map((p) => (
             <option key={p} value={p}>
               {POSITION_LABEL[p as Position]}
             </option>
@@ -242,8 +242,7 @@ function StaffPicker({ departure, busy, notify, onAssign }: { departure: Departu
   const onTeam = new Set(departure.team.map((m) => m.staffId));
   const available = (staff ?? []).filter((s) => s.active && !onTeam.has(s.id));
   const groups: [string, Staff[]][] = [
-    ["Guides", available.filter((s) => s.role === "guide")],
-    ["Porters", available.filter((s) => s.role === "porter")],
+    ["Guides", available],
   ];
 
   const toggle = (id: number) =>
@@ -259,9 +258,9 @@ function StaffPicker({ departure, busy, notify, onAssign }: { departure: Departu
     return (
       <div className="picker">
         <div className="pp-empty pp-empty-sm">
-          Nobody on the team list yet. Add your guides and porters under{" "}
+          Nobody on the team list yet. Add your guides under{" "}
           <a href="#team" className="linklike">
-            Guides &amp; porters
+            Guides
           </a>{" "}
           first.
         </div>
@@ -280,7 +279,7 @@ function StaffPicker({ departure, busy, notify, onAssign }: { departure: Departu
             return (
               <label key={s.id} className={`picker-item${clash.length ? " has-clash" : ""}`}>
                 <input type="checkbox" checked={picked.has(s.id)} onChange={() => toggle(s.id)} />
-                <span className={`avatar avatar-${s.role === "porter" ? "porter" : "guide"}`}>{initials(s.name)}</span>
+                <span className={`avatar avatar-guide`}>{initials(s.name)}</span>
                 <span className="picker-text">
                   <span className="picker-name">{s.name}</span>
                   {clash.length ? (
@@ -316,6 +315,17 @@ function StaffPicker({ departure, busy, notify, onAssign }: { departure: Departu
   );
 }
 
+/** "Commission 20%: $540 on $2,700" for the details form. */
+function commissionLine(source: "ours" | "partner", price: string, fallbackBase: number | null): string {
+  const rate = source === "ours" ? 0.2 : 0.1;
+  const typed = price.trim() === "" ? NaN : Number(price);
+  const base = Number.isFinite(typed) ? typed : fallbackBase;
+  const pct = `${rate * 100}%`;
+  if (base == null) return `Commission ${pct} — add a trip price to see the amount.`;
+  const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+  return `Commission ${pct}: ${usd(base * rate)} on ${usd(base)}${Number.isFinite(typed) ? "" : " (estimated from the published price)"}.`;
+}
+
 // ── Editable details ──────────────────────────────────────────────────────
 
 function DetailsForm({ d, notify, act }: { d: Departure; notify: boolean; act: Act }) {
@@ -332,6 +342,8 @@ function DetailsForm({ d, notify, act }: { d: Departure; notify: boolean; act: A
       internalNotes: d.internalNotes,
       contactEmail: d.contactEmail,
       contactPhone: d.contactPhone,
+      clientSource: d.clientSource,
+      tripPriceUsd: d.tripPriceUsd == null ? "" : String(d.tripPriceUsd),
     }),
     [d],
   );
@@ -343,7 +355,7 @@ function DetailsForm({ d, notify, act }: { d: Departure; notify: boolean; act: A
   }, []);
 
   const dirty = (Object.keys(initial) as (keyof typeof initial)[]).filter((k) => f[k] !== initial[k]);
-  const teamFacing = dirty.filter((k) => !["internalNotes", "contactEmail", "contactPhone"].includes(k));
+  const teamFacing = dirty.filter((k) => !["internalNotes", "contactEmail", "contactPhone", "clientSource", "tripPriceUsd"].includes(k));
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((x) => ({ ...x, [k]: v }));
 
   async function save(e: React.FormEvent) {
@@ -400,6 +412,22 @@ function DetailsForm({ d, notify, act }: { d: Departure; notify: boolean; act: A
       <label className="field">
         <span>Notes for the team</span>
         <textarea className="form-textarea" rows={2} value={f.teamNotes} onChange={(e) => set("teamNotes", e.target.value)} placeholder="Sent on WhatsApp." />
+      </label>
+      <div className="field">
+        <span>Who found this client?</span>
+        <div className="seg seg-sm">
+          <button type="button" className={f.clientSource === "ours" ? "active" : ""} onClick={() => set("clientSource", "ours")}>
+            We found them · 20%
+          </button>
+          <button type="button" className={f.clientSource === "partner" ? "active" : ""} onClick={() => set("clientSource", "partner")}>
+            Partner&apos;s client · 10%
+          </button>
+        </div>
+      </div>
+      <label className="field">
+        <span>Trip price (USD, total)</span>
+        <input type="number" className="form-input" min={0} step={1} value={f.tripPriceUsd} onChange={(e) => set("tripPriceUsd", e.target.value)} placeholder="Leave blank to use the published price × group size" />
+        <small>{commissionLine(f.clientSource, f.tripPriceUsd, d.commission.base)}</small>
       </label>
       <details className="field-more" open={Boolean(d.internalNotes || d.contactEmail)}>
         <summary>Client contact & internal notes (office only)</summary>

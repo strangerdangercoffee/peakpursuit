@@ -1,4 +1,4 @@
-// Server-only operations logic: scheduled treks ("departures"), the guides and porters
+// Server-only operations logic: scheduled treks ("departures"), the guides
 // assigned to them, and the WhatsApp messages that keep the team informed.
 //
 // Rule of thumb: every change is written in a transaction first, then the WhatsApp
@@ -8,25 +8,25 @@ import { db, iso, type Queryable } from "@/lib/db";
 import { getTrek } from "@/lib/treks";
 import { sendTemplate } from "@/lib/whatsapp/client";
 import {
-  EN_POSITION,
-  NE_CHANGE,
-  NE_NONE,
-  NE_ONLY_YOU,
-  NE_POSITION,
-  NE_TBC,
-  NE_WAS_UNSET,
+  CHANGE,
+  NONE,
+  ONLY_YOU,
+  POSITION_WORD,
+  TBC,
   TEMPLATES,
+  WAS_UNSET,
   cleanParam,
+  dateRange,
   dayCount,
   fill,
-  neDateRange,
-  neGroup,
-  neTeamMember,
-  prettyPhone,
+  groupLabel,
+  teamMemberLabel,
   type TemplateKey,
 } from "@/lib/whatsapp/templates";
 import type {
   Busy,
+  ClientSource,
+  Commission,
   DeliveryReport,
   Departure,
   DepartureStatus,
@@ -63,8 +63,19 @@ const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice
 type Row = Record<string, unknown>;
 
 const DEP_COLS = `d.id, d.trek_id, d.trek_title, d.start_date, d.end_date, d.client_name, d.group_size, d.meeting,
-  d.team_notes, d.internal_notes, d.contact_email, d.contact_phone, d.status, d.source, d.deposit_status,
+  d.team_notes, d.internal_notes, d.contact_email, d.contact_phone, d.status, d.source, d.client_source, d.trip_price_usd, d.deposit_status,
   d.created_at, d.updated_at`;
+
+/** Commission rates: 20% on clients we find, 10% on clients the Nepali partner brings. */
+export const COMMISSION_RATE: Record<ClientSource, number> = { ours: 0.2, partner: 0.1 };
+
+function commissionFor(trekId: string, groupSize: number, source: ClientSource, tripPrice: number | null): Commission {
+  const rate = COMMISSION_RATE[source] ?? COMMISSION_RATE.ours;
+  const published = getTrek(trekId)?.price;
+  const estimated = tripPrice == null && typeof published === "number";
+  const base = tripPrice ?? (estimated ? published! * groupSize : null);
+  return { rate, base, estimated, amount: base == null ? null : Math.round(base * rate) };
+}
 
 function mapDeparture(r: Row, team: TeamMember[] = []): Departure {
   return {
@@ -82,6 +93,9 @@ function mapDeparture(r: Row, team: TeamMember[] = []): Departure {
     contactPhone: String(r.contact_phone),
     status: r.status as DepartureStatus,
     source: r.source as Departure["source"],
+    clientSource: r.client_source as ClientSource,
+    tripPriceUsd: r.trip_price_usd == null ? null : Number(r.trip_price_usd),
+    commission: commissionFor(String(r.trek_id), Number(r.group_size), r.client_source as ClientSource, r.trip_price_usd == null ? null : Number(r.trip_price_usd)),
     depositStatus: (r.deposit_status as Departure["depositStatus"]) ?? null,
     createdAt: iso(r.created_at)!,
     updatedAt: iso(r.updated_at)!,
@@ -93,7 +107,7 @@ const TEAM_SQL = `SELECT a.id AS assignment_id, a.departure_id, a.position, a.re
     s.id AS staff_id, s.name, s.role, s.phone, s.whatsapp_opt_in
   FROM assignments a JOIN staff s ON s.id = a.staff_id
   WHERE a.active AND a.departure_id = ANY($1::int[])
-  ORDER BY CASE a.position WHEN 'lead' THEN 0 WHEN 'guide' THEN 1 ELSE 2 END, s.name`;
+  ORDER BY CASE a.position WHEN 'lead' THEN 0 ELSE 1 END, s.name`;
 
 function mapMember(r: Row): TeamMember {
   return {
@@ -139,11 +153,11 @@ export function normalizePhone(input: string): string {
   return s;
 }
 
-// ── Staff (guides & porters) ──────────────────────────────────────────────
+// ── Staff (guides) ──────────────────────────────────────────────
 
 export async function listStaff(): Promise<Staff[]> {
   const d = await db();
-  const rows = await d.query(`SELECT id, name, role, phone, whatsapp_opt_in, notes, active FROM staff ORDER BY active DESC, role, name`);
+  const rows = await d.query(`SELECT id, name, role, phone, whatsapp_opt_in, notes, active FROM staff WHERE role = 'guide' ORDER BY active DESC, name`);
   const busy = await d.query(
     `SELECT a.staff_id, d.id, d.trek_title, d.start_date, d.end_date
        FROM assignments a JOIN departures d ON d.id = a.departure_id
@@ -172,7 +186,7 @@ function parseStaff(body: Row, partial: boolean) {
     if (!out.name) throw bad("Name is required.");
   }
   if (!partial || body.role !== undefined) {
-    if (body.role !== "guide" && body.role !== "porter") throw bad("Role must be guide or porter.");
+    if (body.role !== "guide") throw bad("Only guides can be added to the team.");
     out.role = body.role;
   }
   if (!partial || body.phone !== undefined) out.phone = normalizePhone(str(body.phone, 40));
@@ -267,6 +281,8 @@ interface DepartureFields {
   internal_notes: string;
   contact_email: string;
   contact_phone: string;
+  client_source: ClientSource;
+  trip_price_usd: number | null;
 }
 
 /** Validates a create (full) or edit (partial) payload against the current values. */
@@ -284,8 +300,10 @@ function parseDeparture(body: Row, current?: Departure): DepartureFields {
         internal_notes: current.internalNotes,
         contact_email: current.contactEmail,
         contact_phone: current.contactPhone,
+        client_source: current.clientSource,
+        trip_price_usd: current.tripPriceUsd,
       }
-    : { trek_id: "", trek_title: "", start_date: "", end_date: "", client_name: "", group_size: 1, meeting: "", team_notes: "", internal_notes: "", contact_email: "", contact_phone: "" };
+    : { trek_id: "", trek_title: "", start_date: "", end_date: "", client_name: "", group_size: 1, meeting: "", team_notes: "", internal_notes: "", contact_email: "", contact_phone: "", client_source: "ours", trip_price_usd: null };
   const f = { ...base };
 
   if (body.trekId !== undefined || !current) {
@@ -320,6 +338,18 @@ function parseDeparture(body: Row, current?: Departure): DepartureFields {
   if (body.internalNotes !== undefined) f.internal_notes = str(body.internalNotes, 2000);
   if (body.contactEmail !== undefined) f.contact_email = str(body.contactEmail, 200);
   if (body.contactPhone !== undefined) f.contact_phone = str(body.contactPhone, 40);
+  if (body.clientSource !== undefined) {
+    if (body.clientSource !== "ours" && body.clientSource !== "partner") throw bad("Choose who found this client.");
+    f.client_source = body.clientSource;
+  }
+  if (body.tripPriceUsd !== undefined) {
+    if (body.tripPriceUsd === null || body.tripPriceUsd === "") f.trip_price_usd = null;
+    else {
+      const n = Number(body.tripPriceUsd);
+      if (!Number.isFinite(n) || n < 0 || n > 10_000_000) throw bad("Trip price must be a positive amount in USD.");
+      f.trip_price_usd = Math.round(n);
+    }
+  }
   return f;
 }
 
@@ -333,9 +363,9 @@ export async function createDeparture(body: Row, notify: boolean): Promise<{ id:
   const { id, outbox } = await d.tx(async (q) => {
     const [r] = await q.query<{ id: number }>(
       `INSERT INTO departures (trek_id, trek_title, start_date, end_date, client_name, group_size, meeting, team_notes,
-         internal_notes, contact_email, contact_phone)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING id`,
-      [f.trek_id, f.trek_title, f.start_date, f.end_date, f.client_name, f.group_size, f.meeting, f.team_notes, f.internal_notes, f.contact_email, f.contact_phone],
+         internal_notes, contact_email, contact_phone, client_source, trip_price_usd)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING id`,
+      [f.trek_id, f.trek_title, f.start_date, f.end_date, f.client_name, f.group_size, f.meeting, f.team_notes, f.internal_notes, f.contact_email, f.contact_phone, f.client_source, f.trip_price_usd],
     );
     const id = Number(r.id);
     const outbox = staffIds.length ? await assignInTx(q, id, staffIds) : [];
@@ -345,30 +375,18 @@ export async function createDeparture(body: Row, notify: boolean): Promise<{ id:
 }
 
 /** Fields guides care about, compared before/after an edit to build the update message. */
-function describeChanges(before: Departure, after: DepartureFields) {
-  const ne: string[] = [];
-  const en: string[] = [];
-  if (before.trekId !== after.trek_id) {
-    ne.push(NE_CHANGE.trek(before.trekTitle));
-    en.push(`Trek changed (was: ${before.trekTitle})`);
-  }
+function describeChanges(before: Departure, after: DepartureFields): string[] {
+  const out: string[] = [];
+  if (before.trekId !== after.trek_id) out.push(CHANGE.trek(before.trekTitle));
   if (before.startDate !== after.start_date || before.endDate !== after.end_date) {
-    ne.push(NE_CHANGE.dates(neDateRange(before.startDate, before.endDate, false)));
-    en.push(`Dates changed (was: ${enDateRange(before.startDate, before.endDate, false)})`);
+    out.push(CHANGE.dates(dateRange(before.startDate, before.endDate, false)));
   }
-  if (before.meeting !== after.meeting) {
-    ne.push(NE_CHANGE.meeting(before.meeting || NE_WAS_UNSET));
-    en.push(`Meeting place or time changed (was: ${before.meeting || "not yet set"})`);
-  }
+  if (before.meeting !== after.meeting) out.push(CHANGE.meeting(before.meeting || WAS_UNSET));
   if (before.groupSize !== after.group_size || before.clientName !== after.client_name) {
-    ne.push(NE_CHANGE.group(neGroup(before.clientName, before.groupSize)));
-    en.push(`Group changed (was: ${enGroup(before.clientName, before.groupSize)})`);
+    out.push(CHANGE.group(groupLabel(before.clientName, before.groupSize)));
   }
-  if (before.teamNotes !== after.team_notes) {
-    ne.push(NE_CHANGE.notes(after.team_notes || NE_NONE));
-    en.push(`New notes: ${after.team_notes || "none"}`);
-  }
-  return { ne, en };
+  if (before.teamNotes !== after.team_notes) out.push(CHANGE.notes(after.team_notes || NONE));
+  return out;
 }
 
 export async function updateDeparture(id: number, body: Row, notify: boolean): Promise<{ changed: string[]; report: DeliveryReport }> {
@@ -378,17 +396,17 @@ export async function updateDeparture(id: number, body: Row, notify: boolean): P
     const f = parseDeparture(body, before);
     await q.query(
       `UPDATE departures SET trek_id = $2, trek_title = $3, start_date = $4, end_date = $5, client_name = $6, group_size = $7,
-         meeting = $8, team_notes = $9, internal_notes = $10, contact_email = $11, contact_phone = $12, updated_at = now()
+         meeting = $8, team_notes = $9, internal_notes = $10, contact_email = $11, contact_phone = $12, client_source = $13, trip_price_usd = $14, updated_at = now()
        WHERE id = $1`,
-      [id, f.trek_id, f.trek_title, f.start_date, f.end_date, f.client_name, f.group_size, f.meeting, f.team_notes, f.internal_notes, f.contact_email, f.contact_phone],
+      [id, f.trek_id, f.trek_title, f.start_date, f.end_date, f.client_name, f.group_size, f.meeting, f.team_notes, f.internal_notes, f.contact_email, f.contact_phone, f.client_source, f.trip_price_usd],
     );
     const changes = describeChanges(before, f);
-    if (!changes.ne.length || before.status !== "scheduled" || !before.team.length) return { outbox: [] as Outgoing[], changed: changes.en };
+    if (!changes.length || before.status !== "scheduled" || !before.team.length) return { outbox: [] as Outgoing[], changed: changes };
     // The team has to re-confirm after a change that affects them.
     if (notify) await q.query(`UPDATE assignments SET response = 'pending', response_at = NULL WHERE departure_id = $1 AND active`, [id]);
     const after = await loadDeparture(q, id);
-    const outbox: Outgoing[] = after.team.map((m) => ({ kind: "updated", departure: after, member: m, changesNe: changes.ne, changesEn: changes.en }));
-    return { outbox, changed: changes.en };
+    const outbox: Outgoing[] = after.team.map((m) => ({ kind: "updated", departure: after, member: m, changes }));
+    return { outbox, changed: changes };
   });
   return { changed, report: await deliver(notify ? outbox : []) };
 }
@@ -421,11 +439,11 @@ async function assignInTx(q: Queryable, departureId: number, staffIds: number[])
   const already = new Set(dep.team.map((m) => m.staffId));
   let hasLead = dep.team.some((m) => m.position === "lead");
   const added: number[] = [];
-  // Guides first so the first guide added becomes the lead.
-  for (const s of [...staff].sort((a, b) => (a.role === b.role ? 0 : a.role === "guide" ? -1 : 1))) {
+  // The first guide added becomes the lead.
+  for (const s of staff) {
     const sid = Number(s.id);
     if (already.has(sid)) continue;
-    const position: Position = s.role === "porter" ? "porter" : hasLead ? "guide" : "lead";
+    const position: Position = hasLead ? "guide" : "lead";
     if (position === "lead") hasLead = true;
     await q.query(
       `INSERT INTO assignments (departure_id, staff_id, position) VALUES ($1, $2, $3)
@@ -443,7 +461,7 @@ async function assignInTx(q: Queryable, departureId: number, staffIds: number[])
 
 export async function addAssignments(departureId: number, body: Row, notify: boolean): Promise<DeliveryReport> {
   const ids = parseIds(body.staffIds);
-  if (!ids.length) throw bad("Pick at least one guide or porter.");
+  if (!ids.length) throw bad("Pick at least one guide.");
   const outbox = await (await db()).tx((q) => assignInTx(q, departureId, ids));
   return deliver(notify ? outbox : []);
 }
@@ -460,14 +478,11 @@ async function loadAssignment(q: Queryable, departureId: number, assignmentId: n
 
 export async function setPosition(departureId: number, assignmentId: number, body: Row, notify: boolean): Promise<DeliveryReport> {
   const position = body.position as Position;
-  if (!["lead", "guide", "porter"].includes(position)) throw bad("Unknown role.");
+  if (!["lead", "guide"].includes(position)) throw bad("Unknown role.");
   const outbox = await (await db()).tx(async (q) => {
     const dep = await loadDeparture(q, departureId, true);
     if (dep.status !== "scheduled") throw bad("This trek is cancelled. Restore it before changing the team.");
     const a = await loadAssignment(q, departureId, assignmentId);
-    if ((a.role === "porter") !== (position === "porter")) {
-      throw bad(a.role === "porter" ? "Porters can only be assigned as porters." : "Guides can be lead guide or guide.");
-    }
     if (a.position === position) return [];
     const touched = [assignmentId];
     if (position === "lead") {
@@ -485,8 +500,7 @@ export async function setPosition(departureId: number, assignmentId: number, bod
         kind: "updated",
         departure: after,
         member: m,
-        changesNe: [NE_CHANGE.position(NE_POSITION[m.position])],
-        changesEn: [`Your role is now: ${EN_POSITION[m.position]}`],
+        changes: [CHANGE.position(POSITION_WORD[m.position])],
       }));
   });
   return deliver(notify ? outbox : []);
@@ -523,66 +537,40 @@ interface Outgoing {
   kind: TemplateKey;
   departure: Departure;
   member: TeamMember;
-  changesNe?: string[];
-  changesEn?: string[];
+  changes?: string[];
 }
 
-function enDateRange(start: string, end: string, withDays = true): string {
-  const fmt = (s: string, withYear: boolean) =>
-    new Date(`${s}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", ...(withYear ? { year: "numeric" } : {}), timeZone: "UTC" });
-  const n = dayCount(start, end);
-  const range = start === end ? fmt(start, true) : `${fmt(start, start.slice(0, 4) !== end.slice(0, 4))} – ${fmt(end, true)}`;
-  return withDays ? `${range} (${n} ${n === 1 ? "day" : "days"})` : range;
-}
-const enGroup = (client: string, size: number) => `${client.trim() ? `${client.trim()} — ` : ""}${size} ${size === 1 ? "person" : "people"}`;
-
-/** Template parameters in Nepali (sent) and English (admin log only). */
-function buildParams(o: Outgoing): { ne: string[]; en: string[] } {
+/** Template parameters (the same English text is sent and logged). */
+function buildParams(o: Outgoing): string[] {
   const { departure: dep, member: m } = o;
-  const datesNe = neDateRange(dep.startDate, dep.endDate);
-  const datesEn = enDateRange(dep.startDate, dep.endDate);
-  const meetingNe = dep.meeting || NE_TBC;
-  const meetingEn = dep.meeting || "to be confirmed";
-  const groupNe = neGroup(dep.clientName, dep.groupSize);
-  const groupEn = enGroup(dep.clientName, dep.groupSize);
+  const dates = dateRange(dep.startDate, dep.endDate);
+  const meeting = dep.meeting || TBC;
+  const group = groupLabel(dep.clientName, dep.groupSize);
   const others = dep.team.filter((t) => t.staffId !== m.staffId);
 
-  let ne: string[];
-  let en: string[];
+  let params: string[];
   switch (o.kind) {
     case "assigned":
-      ne = [
+      params = [
         m.name,
-        NE_POSITION[m.position],
+        POSITION_WORD[m.position],
         dep.trekTitle,
-        datesNe,
-        groupNe,
-        meetingNe,
-        others.length ? others.map((t) => neTeamMember(t.name, t.position, t.phone)).join(", ") : NE_ONLY_YOU,
-        dep.teamNotes || NE_NONE,
-      ];
-      en = [
-        m.name,
-        EN_POSITION[m.position],
-        dep.trekTitle,
-        datesEn,
-        groupEn,
-        meetingEn,
-        others.length ? others.map((t) => `${t.name} (${EN_POSITION[t.position]}, ${prettyPhone(t.phone)})`).join(", ") : "just you",
-        dep.teamNotes || "none",
+        dates,
+        group,
+        meeting,
+        others.length ? others.map((t) => teamMemberLabel(t.name, t.position, t.phone)).join(", ") : ONLY_YOU,
+        dep.teamNotes || NONE,
       ];
       break;
     case "updated":
-      ne = [m.name, dep.trekTitle, (o.changesNe ?? []).join("; "), datesNe, meetingNe, groupNe];
-      en = [m.name, dep.trekTitle, (o.changesEn ?? []).join("; "), datesEn, meetingEn, groupEn];
+      params = [m.name, dep.trekTitle, (o.changes ?? []).join("; "), dates, meeting, group];
       break;
     case "cancelled":
     case "removed":
-      ne = [m.name, dep.trekTitle, neDateRange(dep.startDate, dep.endDate, false)];
-      en = [m.name, dep.trekTitle, enDateRange(dep.startDate, dep.endDate, false)];
+      params = [m.name, dep.trekTitle, dateRange(dep.startDate, dep.endDate, false)];
       break;
   }
-  return { ne: ne.map((p) => cleanParam(p)), en };
+  return params.map((p) => cleanParam(p));
 }
 
 const emptyReport = (): DeliveryReport => ({ sent: 0, simulated: 0, failed: 0, skipped: 0 });
@@ -599,13 +587,13 @@ async function deliver(outbox: Outgoing[]): Promise<DeliveryReport> {
   );
   for (const o of outbox) {
     const t = TEMPLATES[o.kind];
-    const { ne, en } = buildParams(o);
+    const params = buildParams(o);
     const [row] = await d.query<{ id: number }>(
-      `INSERT INTO messages (direction, staff_id, departure_id, kind, template, params, body, body_en, phone, status)
-       VALUES ('out', $1, $2, $3, $4, $5::jsonb, $6, $7, $8, 'queued') RETURNING id`,
-      [o.member.staffId, o.departure.id, o.kind, t.name, JSON.stringify(ne), fill(t.ne, ne), fill(t.en, en), o.member.phone],
+      `INSERT INTO messages (direction, staff_id, departure_id, kind, template, params, body, phone, status)
+       VALUES ('out', $1, $2, $3, $4, $5::jsonb, $6, $7, 'queued') RETURNING id`,
+      [o.member.staffId, o.departure.id, o.kind, t.name, JSON.stringify(params), fill(t.body, params), o.member.phone],
     );
-    const status = await attemptSend(Number(row.id), o.kind, o.member.phone, ne, optIn.get(o.member.staffId) ?? false);
+    const status = await attemptSend(Number(row.id), o.kind, o.member.phone, params, optIn.get(o.member.staffId) ?? false);
     report[status === "sent" ? "sent" : status]++;
   }
   return report;
@@ -747,7 +735,7 @@ export async function handleWhatsappWebhook(payload: WaWebhook): Promise<void> {
         }
       }
 
-      // Messages from guides/porters: button taps and free text.
+      // Messages from guides: button taps and free text.
       for (const msg of v.messages ?? []) {
         const [staff] = await d.query(`SELECT id FROM staff WHERE phone = $1`, [msg.from.replace(/\D/g, "")]);
         const staffId = staff ? Number(staff.id) : null;

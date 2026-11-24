@@ -48,7 +48,7 @@ lib/pricing.ts          Deposit / bank-discount rules shared by the booking page
 lib/stripe.ts           Server-only Stripe client helpers
 lib/db/                 Postgres access (pg, or embedded PGlite when DATABASE_URL is unset) + migrations
 lib/ops/                Scheduling, assignments, notifications (service.ts) and shared types
-lib/whatsapp/           Nepali message templates (templates.ts) and the Meta Cloud API client
+lib/whatsapp/           English message templates (templates.ts) and the Meta Cloud API client
 lib/auth.ts             Admin password sign-in + session cookie
 public/images/          Site imagery
 legacy/                 Original static HTML (kept for reference)
@@ -71,10 +71,10 @@ Setup: copy `.env.example` to `.env.local` and add Stripe **test** keys. In a se
 
 Sign in with `ADMIN_PASSWORD`. Four sections:
 
-- **Scheduled treks** — upcoming / past / cancelled treks (website bookings appear automatically). Open one to assign guides and porters (several per trek; the first guide becomes lead guide), edit dates, meeting point, group or notes, cancel or restore it, and see its WhatsApp history. Overlapping assignments are flagged.
-- **Guides & porters** — the roster: name, role, WhatsApp number (Nepali mobiles get +977 automatically), WhatsApp opt-in, active flag.
-- **WhatsApp messages** — every message sent and every reply, readable in English or in the Nepali that was sent; failed or unsent ones can be resent.
-- **WhatsApp setup** — connection checklist, webhook instructions, and the four Nepali templates with their Meta approval status (submit them from here).
+- **Scheduled treks** — upcoming / past / cancelled treks (website bookings appear automatically). Open one to assign guides (several per trek; the first guide becomes lead guide), edit dates, meeting point, group or notes, cancel or restore it, and see its WhatsApp history. Overlapping assignments are flagged.
+- **Guides** — the roster: name, WhatsApp number (Nepali mobiles get +977 automatically), WhatsApp opt-in, active flag.
+- **WhatsApp messages** — every message sent and every reply, readable in full; failed or unsent ones can be resent.
+- **WhatsApp setup** — connection checklist, webhook instructions, and the four English templates with their Meta approval status (submit them from here).
 
 What triggers a message (unless "Message the team" is unticked in the trek drawer):
 
@@ -99,6 +99,6 @@ Guides answer with the buttons "म जान सक्छु" / "म जान 
 4. Point the Meta webhook at `https://<site>/api/whatsapp/webhook` with your `WHATSAPP_VERIFY_TOKEN`, and subscribe to `messages`.
 5. Make sure each guide has agreed to receive messages (opt-in box on their profile).
 
-Meta's template language list has no Nepali code, so templates are filed under `hi` (same Devanagari script) by default — `WHATSAPP_TEMPLATE_LANGUAGE` overrides it. Editing an approved template's wording means bumping its `_v1` name in `lib/whatsapp/templates.ts` and resubmitting.
+Templates are filed under `en` by default — `WHATSAPP_TEMPLATE_LANGUAGE` overrides it. Editing an approved template's wording means bumping its `_v2` name in `lib/whatsapp/templates.ts` and resubmitting.
 
-**Porters** use the same flow as guides (role = Porter on their profile). A future porter-only portal or per-person logins can build on the `staff` table.
+**Commission** — each scheduled trek records who found the client: 20% on clients we find, 10% on clients the Nepali partner brings. Enter the total trip price (USD) on the trek; if blank, the amount is estimated from the published price × group size. Website bookings count as ours.

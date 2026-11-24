@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Staff, StaffRole } from "@/lib/ops/types";
+import type { Staff } from "@/lib/ops/types";
 import { api, fmtRange, initials, prettyPhone, ROLE_LABEL } from "../_lib/api";
 import { usePortal } from "./context";
 import { Modal } from "./SchedulePanel";
 
-type Filter = "all" | StaffRole | "inactive";
+type Filter = "all" | "inactive";
 
 export default function TeamPanel() {
   const { version, openDeparture } = usePortal();
@@ -22,14 +22,14 @@ export default function TeamPanel() {
     );
   }, [version]);
 
-  const shown = (staff ?? []).filter((s) => (filter === "inactive" ? !s.active : s.active && (filter === "all" || s.role === filter)));
-  const count = (f: Filter) => (staff ?? []).filter((s) => (f === "inactive" ? !s.active : s.active && (f === "all" || s.role === f))).length;
+  const shown = (staff ?? []).filter((s) => (filter === "inactive" ? !s.active : s.active));
+  const count = (f: Filter) => (staff ?? []).filter((s) => (f === "inactive" ? !s.active : s.active)).length;
 
   return (
     <section>
       <div className="panel-head">
         <div>
-          <h1 className="panel-title">Guides &amp; porters</h1>
+          <h1 className="panel-title">Guides</h1>
           <p className="panel-sub">Everyone who can be assigned to a trek. Their WhatsApp number is where trek messages go.</p>
         </div>
         <button className="btn btn-primary btn-sm" onClick={() => setEditing("new")}>
@@ -40,9 +40,7 @@ export default function TeamPanel() {
       <div className="seg" role="tablist">
         {(
           [
-            ["all", "Everyone"],
-            ["guide", "Guides"],
-            ["porter", "Porters"],
+            ["all", "Active"],
             ["inactive", "Inactive"],
           ] as [Filter, string][]
         ).map(([f, label]) => (
@@ -74,7 +72,7 @@ export default function TeamPanel() {
         {shown.map((s) => (
           <article key={s.id} className="staff-card">
             <div className="staff-top">
-              <span className={`avatar avatar-lg avatar-${s.role === "porter" ? "porter" : "guide"}`}>{initials(s.name)}</span>
+              <span className={`avatar avatar-lg avatar-guide`}>{initials(s.name)}</span>
               <div className="staff-id">
                 <div className="staff-name">{s.name}</div>
                 <div className="staff-role">{ROLE_LABEL[s.role]}</div>
@@ -113,7 +111,6 @@ export default function TeamPanel() {
 function StaffForm({ staff, onClose }: { staff: Staff | null; onClose: () => void }) {
   const { changed, toast } = usePortal();
   const [name, setName] = useState(staff?.name ?? "");
-  const [role, setRole] = useState<StaffRole>(staff?.role ?? "guide");
   const [phone, setPhone] = useState(staff ? `+${staff.phone}` : "+977 ");
   const [optIn, setOptIn] = useState(staff?.whatsappOptIn ?? true);
   const [notes, setNotes] = useState(staff?.notes ?? "");
@@ -125,7 +122,7 @@ function StaffForm({ staff, onClose }: { staff: Staff | null; onClose: () => voi
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const body = { name, role, phone, whatsappOptIn: optIn, notes, active };
+    const body = { name, role: "guide", phone, whatsappOptIn: optIn, notes, active };
     try {
       if (staff) await api(`staff/${staff.id}`, { method: "PATCH", body });
       else await api("staff", { body });
@@ -139,24 +136,14 @@ function StaffForm({ staff, onClose }: { staff: Staff | null; onClose: () => voi
   }
 
   return (
-    <Modal title={staff ? `Edit ${staff.name}` : "Add a guide or porter"} onClose={onClose}>
+    <Modal title={staff ? `Edit ${staff.name}` : "Add a guide"} onClose={onClose}>
       <form className="pp-form" onSubmit={save}>
         {error && <div className="pp-alert pp-alert-error">{error}</div>}
         <label className="field">
           <span>Name</span>
           <input className="form-input" value={name} onChange={(e) => setName(e.target.value)} required autoFocus placeholder="e.g. Pemba Sherpa" />
-          <small>Used in their WhatsApp messages (“नमस्ते Pemba Sherpa, …”).</small>
+          <small>Used in their WhatsApp messages (“Namaste Pemba Sherpa, …”).</small>
         </label>
-        <div className="field">
-          <span>Role</span>
-          <div className="seg seg-sm">
-            {(["guide", "porter"] as StaffRole[]).map((r) => (
-              <button type="button" key={r} className={role === r ? "active" : ""} onClick={() => setRole(r)}>
-                {ROLE_LABEL[r]}
-              </button>
-            ))}
-          </div>
-        </div>
         <label className="field">
           <span>WhatsApp number</span>
           <input className="form-input" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required placeholder="+977 98XXXXXXXX" />

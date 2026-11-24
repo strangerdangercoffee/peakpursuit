@@ -1,7 +1,9 @@
 // Shapes shared by the admin API and the admin portal (types only — safe for client code).
 
-export type StaffRole = "guide" | "porter";
-export type Position = "lead" | "guide" | "porter";
+export type StaffRole = "guide";
+export type Position = "lead" | "guide";
+/** Who found the client: us (20% commission) or the Nepali partner (10%). */
+export type ClientSource = "ours" | "partner";
 export type Response = "pending" | "accepted" | "declined";
 export type DepartureStatus = "scheduled" | "cancelled";
 export type DepositStatus = "paid" | "processing" | "failed";
@@ -46,6 +48,10 @@ export interface Departure {
   contactPhone: string;
   status: DepartureStatus;
   source: "admin" | "booking";
+  clientSource: ClientSource;
+  /** Total trip price in USD as agreed; null until entered. */
+  tripPriceUsd: number | null;
+  commission: Commission;
   depositStatus: DepositStatus | null;
   createdAt: string;
   updatedAt: string;
@@ -92,4 +98,14 @@ export interface CatalogueTrek {
   title: string;
   region: string;
   days: number;
+}
+
+export interface Commission {
+  /** 0.2 for clients we find, 0.1 for clients the partner brings. */
+  rate: number;
+  /** USD base the commission is calculated on, or null if there is no price to work from. */
+  base: number | null;
+  /** True when the base is the published price × group size rather than an entered price. */
+  estimated: boolean;
+  amount: number | null;
 }

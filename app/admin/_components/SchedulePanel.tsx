@@ -28,7 +28,7 @@ export default function SchedulePanel() {
   const stats = useMemo(() => {
     const ds = filter === "upcoming" ? (list ?? []) : [];
     return {
-      needTeam: ds.filter((d) => !d.team.some((m) => m.position !== "porter")).length,
+      needTeam: ds.filter((d) => d.team.length === 0).length,
       awaiting: ds.reduce((n, d) => n + d.team.filter((m) => m.response === "pending").length, 0),
       declined: ds.reduce((n, d) => n + d.team.filter((m) => m.response === "declined").length, 0),
     };
@@ -51,7 +51,7 @@ export default function SchedulePanel() {
       <div className="panel-head">
         <div>
           <h1 className="panel-title">Scheduled treks</h1>
-          <p className="panel-sub">Assign guides and porters. Everyone you assign gets the details on WhatsApp in Nepali, and again whenever something changes.</p>
+          <p className="panel-sub">Assign guides. Everyone you assign gets the details on WhatsApp in English, and again whenever something changes.</p>
         </div>
         <button className="btn btn-primary btn-sm" onClick={() => setCreating(true)}>
           + Schedule a trek
@@ -117,7 +117,7 @@ function Stat({ n, label, tone }: { n: number; label: string; tone: "ok" | "ambe
 }
 
 function DepartureRow({ d, onOpen }: { d: Departure; onOpen: () => void }) {
-  const hasGuide = d.team.some((m) => m.position !== "porter");
+  const hasGuide = d.team.length > 0;
   const n = days(d.startDate, d.endDate);
   return (
     <button className={`dep-row${d.status === "cancelled" ? " is-cancelled" : ""}`} onClick={onOpen}>
@@ -171,6 +171,8 @@ function NewDepartureModal({ onClose }: { onClose: () => void }) {
   const [meeting, setMeeting] = useState("");
   const [teamNotes, setTeamNotes] = useState("");
   const [internalNotes, setInternalNotes] = useState("");
+  const [clientSource, setClientSource] = useState<"ours" | "partner">("ours");
+  const [tripPriceUsd, setTripPriceUsd] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -196,10 +198,10 @@ function NewDepartureModal({ onClose }: { onClose: () => void }) {
     setError(null);
     try {
       const r = await api<{ id: number }>("departures", {
-        body: { trekId, startDate, endDate, clientName, groupSize, meeting, teamNotes, internalNotes },
+        body: { trekId, startDate, endDate, clientName, groupSize, meeting, teamNotes, internalNotes, clientSource, tripPriceUsd },
       });
       changed();
-      toast("Trek scheduled. Now add its guides and porters.");
+      toast("Trek scheduled. Now add its guides.");
       onClose();
       openDeparture(r.id);
     } catch (err) {
@@ -254,6 +256,22 @@ function NewDepartureModal({ onClose }: { onClose: () => void }) {
             <input type="number" className="form-input" min={1} max={60} value={groupSize} onChange={(e) => setGroupSize(Number(e.target.value))} required />
           </label>
         </div>
+        <div className="field">
+          <span>Who found this client?</span>
+          <div className="seg seg-sm">
+            <button type="button" className={clientSource === "ours" ? "active" : ""} onClick={() => setClientSource("ours")}>
+              We found them · 20%
+            </button>
+            <button type="button" className={clientSource === "partner" ? "active" : ""} onClick={() => setClientSource("partner")}>
+              Partner&apos;s client · 10%
+            </button>
+          </div>
+          <small>Our commission is 20% on clients we find and 10% on clients the Nepali partner brings.</small>
+        </div>
+        <label className="field">
+          <span>Trip price (USD, total)</span>
+          <input type="number" className="form-input" min={0} step={1} value={tripPriceUsd} onChange={(e) => setTripPriceUsd(e.target.value)} placeholder="Optional — can be added later" />
+        </label>
         <label className="field">
           <span>Meeting place & time</span>
           <input className="form-input" value={meeting} onChange={(e) => setMeeting(e.target.value)} placeholder="e.g. Thamel office, 7:00 am" />

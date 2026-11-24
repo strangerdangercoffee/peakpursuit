@@ -29,7 +29,7 @@ export default function MessagesPanel() {
       <div className="panel-head">
         <div>
           <h1 className="panel-title">WhatsApp messages</h1>
-          <p className="panel-sub">Everything sent to the team and every reply. Open a message to read it in English or in the Nepali that was sent.</p>
+          <p className="panel-sub">Everything sent to the team and every reply. Open a message to read what was sent.</p>
         </div>
       </div>
 

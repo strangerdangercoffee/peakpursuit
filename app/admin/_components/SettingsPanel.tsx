@@ -7,10 +7,9 @@ import { usePortal } from "./context";
 interface TemplateInfo {
   key: string;
   name: string;
-  ne: string;
-  en: string;
+  body: string;
   slots: string[];
-  buttons: { ne: [string, string]; en: [string, string] } | null;
+  buttons: [string, string] | null;
   status: string | null;
   rejectedReason: string | null;
 }
@@ -76,7 +75,7 @@ export default function SettingsPanel() {
       <div className="panel-head">
         <div>
           <h1 className="panel-title">WhatsApp setup</h1>
-          <p className="panel-sub">Messages go out through the WhatsApp Business Platform (Meta Cloud API) as pre-approved Nepali templates.</p>
+          <p className="panel-sub">Messages go out through the WhatsApp Business Platform (Meta Cloud API) as pre-approved English templates.</p>
         </div>
       </div>
       {error && <div className="pp-alert pp-alert-error">{error}</div>}
@@ -114,9 +113,8 @@ export default function SettingsPanel() {
               </button>
             </div>
             <p className="muted">
-              WhatsApp only allows businesses to start a conversation with templates Meta has approved (usually within a day). Meta&apos;s language list doesn&apos;t include
-              Nepali, so these are filed under <code>{s.templateLanguage}</code> — the closest supported code with the same Devanagari script. Change it with{" "}
-              <code>WHATSAPP_TEMPLATE_LANGUAGE</code> if Meta asks you to.
+              WhatsApp only allows businesses to start a conversation with templates Meta has approved (usually within a day). All messages are written in English
+              and filed under <code>{s.templateLanguage}</code>; change it with <code>WHATSAPP_TEMPLATE_LANGUAGE</code> if needed.
             </p>
             {s.remoteError && <div className="pp-alert pp-alert-error">Couldn&apos;t read template status from Meta: {s.remoteError}</div>}
             {results && (
@@ -139,7 +137,6 @@ export default function SettingsPanel() {
 }
 
 function TemplateCard({ t }: { t: TemplateInfo }) {
-  const [lang, setLang] = useState<"en" | "ne">("ne");
   const status = t.status ?? "NOT SUBMITTED";
   const tone = status === "APPROVED" ? "status-confirmed" : status === "REJECTED" ? "status-cancelled" : "status-pending";
   return (
@@ -152,18 +149,10 @@ function TemplateCard({ t }: { t: TemplateInfo }) {
         <span className={`status-badge ${tone}`}>{status.replace(/_/g, " ").toLowerCase()}</span>
       </div>
       {t.rejectedReason && t.rejectedReason !== "NONE" && <div className="pp-alert pp-alert-error">Rejected: {t.rejectedReason}</div>}
-      <div className="seg seg-sm">
-        <button className={lang === "ne" ? "active" : ""} onClick={() => setLang("ne")}>
-          नेपाली (sent)
-        </button>
-        <button className={lang === "en" ? "active" : ""} onClick={() => setLang("en")}>
-          English
-        </button>
-      </div>
-      <pre lang={lang}>{lang === "ne" ? t.ne : t.en}</pre>
+      <pre lang="en">{t.body}</pre>
       {t.buttons && (
         <div className="tpl-buttons">
-          {(lang === "ne" ? t.buttons.ne : t.buttons.en).map((b) => (
+          {t.buttons.map((b) => (
             <span key={b}>{b}</span>
           ))}
         </div>

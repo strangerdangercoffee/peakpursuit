@@ -16,7 +16,7 @@ type PanelId = "schedule" | "team" | "messages" | "settings";
 
 const NAV: { id: PanelId; icon: IconName; label: string }[] = [
   { id: "schedule", icon: "calendar", label: "Scheduled treks" },
-  { id: "team", icon: "team", label: "Guides & porters" },
+  { id: "team", icon: "team", label: "Guides" },
   { id: "messages", icon: "chat", label: "WhatsApp messages" },
   { id: "settings", icon: "settings", label: "WhatsApp setup" },
 ];
@@ -76,7 +76,7 @@ function Login({ configured, onSignedIn }: { configured: boolean; onSignedIn: ()
         <div className="login-visual-text">
           <div className="login-kicker">Guide Operations</div>
           <h2>Peak Pursuit Admin</h2>
-          <p>Schedule treks, assign guides and porters, keep the team informed on WhatsApp.</p>
+          <p>Schedule treks, assign guides, keep the team informed on WhatsApp.</p>
         </div>
       </div>
       <div className="login-panel">

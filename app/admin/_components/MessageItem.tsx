@@ -28,7 +28,6 @@ const STATUS_LABEL: Record<string, string> = {
 export default function MessageItem({ m, showTrek = false }: { m: MessageRow; showTrek?: boolean }) {
   const { live, changed, toast } = usePortal();
   const [open, setOpen] = useState(false);
-  const [lang, setLang] = useState<"en" | "ne">("en");
   const [busy, setBusy] = useState(false);
   const canRetry = m.direction === "out" && ["failed", "simulated", "skipped"].includes(m.status);
 
@@ -45,7 +44,7 @@ export default function MessageItem({ m, showTrek = false }: { m: MessageRow; sh
     }
   }
 
-  const text = lang === "en" && m.bodyEn ? m.bodyEn : m.body;
+  const text = m.bodyEn ?? m.body; // older messages were sent in Nepali; show their English gloss
   return (
     <div className={`msg msg-${m.direction}`}>
       <button className="msg-head" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
@@ -68,17 +67,7 @@ export default function MessageItem({ m, showTrek = false }: { m: MessageRow; sh
       {m.error && <div className="msg-error">{m.error}</div>}
       {open && (
         <div className="msg-body">
-          {m.bodyEn && (
-            <div className="seg seg-sm">
-              <button className={lang === "en" ? "active" : ""} onClick={() => setLang("en")}>
-                English (for you)
-              </button>
-              <button className={lang === "ne" ? "active" : ""} onClick={() => setLang("ne")}>
-                नेपाली (as sent)
-              </button>
-            </div>
-          )}
-          <pre lang={lang === "ne" || !m.bodyEn ? "ne" : "en"}>{text}</pre>
+          <pre lang="en">{text}</pre>
           {canRetry && (
             <button className="btn btn-dark btn-sm" onClick={retry} disabled={busy}>
               {busy ? "Sending…" : m.status === "failed" ? "Try again" : "Send now"}

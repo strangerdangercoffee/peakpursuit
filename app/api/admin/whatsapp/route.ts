@@ -30,7 +30,7 @@ export const GET = adminRoute(async () => {
     remoteError,
     templates: Object.values(TEMPLATES).map((t) => {
       const r = remote.find((x) => x.name === t.name && x.language === cfg.templateLanguage) ?? remote.find((x) => x.name === t.name);
-      return { key: t.key, name: t.name, ne: t.ne, en: t.en, slots: t.slots, buttons: t.buttons ?? null, status: r?.status ?? null, rejectedReason: r?.rejected_reason ?? null };
+      return { key: t.key, name: t.name, body: t.body, slots: t.slots, buttons: t.buttons ?? null, status: r?.status ?? null, rejectedReason: r?.rejected_reason ?? null };
     }),
   };
 });

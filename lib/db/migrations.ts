@@ -89,4 +89,16 @@ export const MIGRATIONS: Migration[] = [
       `CREATE INDEX messages_departure_idx ON messages (departure_id)`,
     ],
   },
+  {
+    id: 2,
+    name: "ops: commission by client source; guides only (porters retired)",
+    statements: [
+      // 'ours' = a client we found (20% commission); 'partner' = a client the Nepali partner brought (10%).
+      `ALTER TABLE departures ADD COLUMN client_source text NOT NULL DEFAULT 'ours' CHECK (client_source IN ('ours', 'partner'))`,
+      `ALTER TABLE departures ADD COLUMN trip_price_usd integer CHECK (trip_price_usd IS NULL OR trip_price_usd >= 0)`,
+      // Porters are no longer assigned to treks. Keep their rows for history but take them off the active lists.
+      `UPDATE assignments SET active = false, removed_at = now() WHERE active AND position = 'porter'`,
+      `UPDATE staff SET active = false WHERE role = 'porter'`,
+    ],
+  },
 ];

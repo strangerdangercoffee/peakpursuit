@@ -15,9 +15,7 @@ export function whatsappConfig() {
     appSecret: process.env.WHATSAPP_APP_SECRET?.trim() || "",
     verifyToken: process.env.WHATSAPP_VERIFY_TOKEN?.trim() || "",
     apiVersion: process.env.WHATSAPP_API_VERSION?.trim() || "v26.0",
-    // Meta's template language list has no Nepali code. Hindi ("hi") is the closest
-    // supported tag that shares the Devanagari script; override if Meta accepts another.
-    templateLanguage: process.env.WHATSAPP_TEMPLATE_LANGUAGE?.trim() || "hi",
+    templateLanguage: process.env.WHATSAPP_TEMPLATE_LANGUAGE?.trim() || "en",
     live: Boolean(token && phoneNumberId),
   };
 }
@@ -97,9 +95,9 @@ export async function listRemoteTemplates(): Promise<RemoteTemplate[]> {
 /** Submits one template for Meta review. */
 export async function submitTemplate(t: TemplateDef): Promise<{ id: string; status: string }> {
   const cfg = whatsappConfig();
-  const components: unknown[] = [{ type: "BODY", text: t.ne, example: { body_text: [t.example] } }];
+  const components: unknown[] = [{ type: "BODY", text: t.body, example: { body_text: [t.example] } }];
   if (t.buttons) {
-    components.push({ type: "BUTTONS", buttons: t.buttons.ne.map((text) => ({ type: "QUICK_REPLY", text })) });
+    components.push({ type: "BUTTONS", buttons: t.buttons.map((text) => ({ type: "QUICK_REPLY", text })) });
   }
   return call("POST", `${cfg.businessAccountId}/message_templates`, {
     name: t.name,

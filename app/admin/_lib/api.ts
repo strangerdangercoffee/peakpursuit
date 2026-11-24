@@ -64,8 +64,8 @@ export const initials = (name: string) =>
     .map((p) => p[0]!.toUpperCase())
     .join("");
 
-export const POSITION_LABEL: Record<Position, string> = { lead: "Lead guide", guide: "Guide", porter: "Porter" };
-export const ROLE_LABEL: Record<StaffRole, string> = { guide: "Guide", porter: "Porter" };
+export const POSITION_LABEL: Record<Position, string> = { lead: "Lead guide", guide: "Guide" };
+export const ROLE_LABEL: Record<StaffRole, string> = { guide: "Guide" };
 export const RESPONSE_LABEL: Record<Response, string> = { pending: "Awaiting reply", accepted: "Confirmed", declined: "Can't go" };
 
 /** One-line summary of what happened to the WhatsApp messages an action triggered. */
