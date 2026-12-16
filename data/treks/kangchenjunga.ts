@@ -7,12 +7,12 @@ export const region: Region = {
   "country": "Nepal",
   "tagline": "Far-east Nepal’s quiet giant: rhododendron forest, yak pastures and two base camps beneath the world’s third-highest mountain.",
   "intro": [
-    "Kangchenjunga (8,586 m) is the third-highest mountain on Earth, a five-summited massif on the Nepal–India border that is often translated as the “five treasures of the great snow”. The Nepali side lies in Taplejung district, inside the Kangchenjunga Conservation Area, which was set up in 1997 and covers roughly 2,000 square kilometres, running from subtropical valleys at about 1,200 m to the summit itself. Two trails lead to its feet: the northern route follows the Ghunsa valley to Pangpema (~5,140 m), and the southern route climbs the Simbuwa valley to the Yalung side and Oktang (~4,730 m). Linking them means crossing a chain of high passes between Ghunsa and Tseram.",
-    "This is one of the least-trodden major trekking regions in Nepal. The conservation area is managed by local communities through their own council, and the villages you pass through are home mainly to Limbu, Sherpa, Bhote and Rai families, with Buddhist gompas, prayer-flag ridges and yak herding becoming more visible the higher you climb. The forests shelter snow leopard, red panda and musk deer, though you will be far more likely to see Himalayan monal and blood pheasant on the trail. Lodges are simple, there is no mobile signal beyond Ghunsa, and some of the highest stops are little more than stone huts or camps, which is exactly why people come."
+    "Kangchenjunga (8,586 m) is the third-highest mountain on Earth, a five-summited massif on the Nepal–India border that is often translated as the “five treasures of the great snow”. The Nepali side lies in Taplejung district, inside the Kangchenjunga Conservation Area, which was set up in 1997 and covers roughly 2,000 square kilometres, running from subtropical valleys at about 1,200 m to the summit itself. Two trails lead to its feet: the northern route follows the Ghunsa valley to Pangpema (about 5,140 m), and the southern route climbs the Simbuwa valley to the Yalung side and Oktang (about 4,730 m). Linking them means crossing a chain of high passes between Ghunsa and Tseram.",
+    "This is one of the least-trodden major trekking regions in Nepal. The conservation area is managed by local communities through their own council, and the villages you pass through are home mainly to Limbu, Sherpa, Bhote and Rai families, with Buddhist gompas, prayer-flag ridges and yak herding becoming more visible the higher you climb. The forests shelter snow leopard, red panda and musk deer, though you will be far more likely to see Himalayan monal and blood pheasant on the trail. Lodges are simple, there is no mobile signal beyond Ghunsa, and some of the highest stops are little more than stone huts or camps."
   ],
   "bestSeasons": "Late September to November and March to May give the most stable weather and the clearest views. Monsoon trails (June–August) are wet and landslide-prone, and in deep winter heavy snow closes the Sele La and many lodges above Ghunsa shut for the season.",
   "permitsSummary": "You need a Kangchenjunga Restricted Area Permit (US$20 per person per week for the first four weeks), a Kangchenjunga Conservation Area permit (NPR 2,000, about US$15), and a licensed guide for the whole route. Both permits are arranged through a registered agency, so we handle them for you.",
-  "gettingThere": "The reliable way in is a ~45-minute flight from Kathmandu to Bhadrapur in the eastern lowlands, followed by a jeep drive through Phidim and Taplejung to the trailhead at Sekathum (north side) or to Ilam and the Khandembe roadhead (south side). Scheduled flights between Kathmandu and Taplejung’s Suketar airstrip exist, but they have been suspended for months at a time and are often cancelled for weather, so we plan every itinerary around Bhadrapur and treat a Suketar flight as an optional extra when it is running.",
+  "gettingThere": "The reliable way in is a about 45-minute flight from Kathmandu to Bhadrapur in the eastern lowlands, followed by a jeep drive through Phidim and Taplejung to the trailhead at Sekathum (north side) or to Ilam and the Khandembe roadhead (south side). Scheduled flights between Kathmandu and Taplejung’s Suketar airstrip exist, but they have been suspended for months at a time and are often cancelled for weather, so we plan every itinerary around Bhadrapur and treat a Suketar flight as an optional extra when it is running.",
   "operator": "peakpursuit",
   "operatorNote": null,
   "hero": {
@@ -52,7 +52,7 @@ export const treks: Trek[] = [
     "id": "kangchenjunga-north-base-camp",
     "region": "kangchenjunga",
     "title": "Kangchenjunga North Base Camp (Pangpema)",
-    "tagline": "Follow the Ghunsa valley to Pangpema (~5,140 m) and stand beneath the north face of the world’s third-highest mountain, on an unhurried 17-day plan with two acclimatization days.",
+    "tagline": "Up the Ghunsa valley to Pangpema (about 5,140 m), below the north face of the world's third-highest mountain, with two acclimatization days on the way.",
     "difficulty": "black",
     "tags": [
       "remote",
@@ -69,7 +69,7 @@ export const treks: Trek[] = [
     "price": 2490,
     "priceNote": "Per person, based on two trekkers sharing guide, porter and jeep costs. Includes the Restricted Area Permit and Conservation Area permit, Kathmandu–Bhadrapur–Kathmandu flights, all road transport, a licensed guide, porter support, twin-share lodges and all meals on the trail. Estimate only: a single traveller or a larger group will be quoted separately, and the final price is confirmed at booking.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "Mid-October to November and April to May are the most dependable windows. Avoid the monsoon (landslides, slippery trails) and deep winter, when snow blocks the upper valley and lodges above Ghunsa close.",
     "accommodation": "Hotel + Teahouse",
     "operator": "peakpursuit",
@@ -80,11 +80,11 @@ export const treks: Trek[] = [
       "The trek suits fit walkers who are comfortable with long days on rough trails and want a quiet alternative to the Everest and Annapurna trails. You will walk about 10 days, mostly 4 to 8 hours at a time, and spend the nights in family-run lodges that get steadily more basic with height. Expect cold nights, plain dal bhat and a lot of space."
     ],
     "highlights": [
-      "Pangpema (~5,140 m): the north base camp, directly below Kangchenjunga’s north face",
+      "Pangpema (about 5,140 m): the north base camp, directly below Kangchenjunga’s north face",
       "Kambachen and the Jannu viewpoint, with the huge north face of Jannu (7,710 m) in front of you",
       "Ghunsa, the main village of the upper valley, with its gompa and prayer flags",
       "Subtropical forest turning to fir, rhododendron and juniper as you climb the Ghunsa Khola",
-      "A quieter trail than the main Everest and Annapurna routes",
+      "Far fewer trekkers than on the Everest and Annapurna routes",
       "Built-in acclimatization days and a spare day on the descent"
     ],
     "permits": [
@@ -122,13 +122,13 @@ export const treks: Trek[] = [
       "Travel and medical insurance, which must cover emergency helicopter evacuation above 5,000 m",
       "Extra hotel nights in Kathmandu before departure or if you return late",
       "Bottled drinks, alcohol, hot showers, battery charging, laundry and phone calls",
-      "Personal gear such as boots, sleeping bag and down jacket",
+      "Personal gear and clothing",
       "Tips for your guide and porters",
       "Extra costs from delays outside our control, such as landslides, extra nights or chartered helicopters"
     ],
     "fitness": "You should be able to walk 6 to 8 hours on consecutive days with a daypack, including a long 1,300 m descent. Start training 8 to 12 weeks ahead with hill walking, stair work with a loaded pack and a few back-to-back long days. No technical skills are needed, but previous trekking above 3,500 m is a real advantage because sleeping altitudes here stay above 4,000 m for four nights.",
     "safetyNotes": [
-      "Altitude: the lodge spacing forces two larger sleeping steps than the usual 500 m a day guideline, Ghunsa to Kambachen (~600 m) and Kambachen to Lhonak (~740 m). Each follows a dedicated acclimatization day with a climb-high hike and a night back at the lower village. Headache, nausea, poor sleep that worsens or unusual breathlessness mean you stop going up, and the guide will descend with you if symptoms persist.",
+      "Altitude: the lodge spacing forces two larger sleeping steps than the usual 500 m a day guideline, Ghunsa to Kambachen (about 600 m) and Kambachen to Lhonak (about 740 m). Each follows a dedicated acclimatization day with a climb-high hike and a night back at the lower village. Headache, nausea, poor sleep that worsens or unusual breathlessness mean you stop going up, and the guide will descend with you if symptoms persist.",
       "Remoteness and evacuation: there is no road above Sekathum, and the walk from Lhonak back to the roadhead takes about three long days. Helicopter evacuation depends on weather and is paid for by your insurer, so cover that includes it is mandatory. There is no mobile network beyond Ghunsa.",
       "Cold and weather: autumn nights at Lhonak and Pangpema fall well below freezing (around -10°C has been reported outdoors in October), and afternoon cloud and snow can arrive quickly. Bring a proper four-season sleeping bag and warm layers, and expect to turn back from Pangpema if conditions are poor.",
       "Road travel: the drives to and from Sekathum are long and on unpaved, landslide-prone tracks. Keep one or two spare days in Kathmandu before your international flight home."
@@ -269,7 +269,7 @@ export const treks: Trek[] = [
         "distanceKm": "~14 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Lodge, Lhonak",
-        "description": "Leave at first light and follow the glacier’s moraine for 2 to 3 hours to Pangpema (~5,140 m), a high meadow facing Kangchenjunga’s north face and the glacier that descends from it. There are no lodges here, so you spend an hour or two absorbing the view and return to Lhonak to sleep, which keeps your sleeping altitude lower. Your guide will turn the group back early if weather or symptoms demand it."
+        "description": "Leave at first light and follow the glacier’s moraine for 2 to 3 hours to Pangpema (about 5,140 m), a high meadow facing Kangchenjunga’s north face and the glacier that descends from it. There are no lodges here, so you spend an hour or two absorbing the view and return to Lhonak to sleep, which keeps your sleeping altitude lower. Your guide will turn the group back early if weather or symptoms demand it."
       },
       {
         "day": 12,
@@ -354,7 +354,7 @@ export const treks: Trek[] = [
     "id": "kangchenjunga-south-base-camp",
     "region": "kangchenjunga",
     "title": "Kangchenjunga South Base Camp (Oktang)",
-    "tagline": "Walk in from Ilam through Yamphudin and the Torontan forests to Tseram, then spend a day on the Yalung glacier moraine at Oktang (~4,730 m) in front of Kangchenjunga’s south side.",
+    "tagline": "From Ilam through Yamphudin and the Torontan forests to Tseram, with a day on the Yalung moraine at Oktang (about 4,730 m) below Kangchenjunga's south side.",
     "difficulty": "black",
     "tags": [
       "remote",
@@ -371,18 +371,18 @@ export const treks: Trek[] = [
     "price": 2390,
     "priceNote": "Per person, based on two trekkers sharing guide, porter, camping crew and jeep costs. Includes the Restricted Area Permit and Conservation Area permit, Kathmandu–Bhadrapur–Kathmandu flights, all road transport, a licensed guide, porter support, lodges and tented camps with all meals on the trail. Estimate only: a single traveller or a larger group will be quoted separately, and the final price is confirmed at booking.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "Mid-October to November and April to May. The Yalung side is cold, with temperatures near -15°C reported at Ramche in autumn, and the monsoon brings landslides to the lower trail, so avoid June to September and mid-winter.",
     "accommodation": "Teahouse + Camping",
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
-      "The southern approach to Kangchenjunga starts in a different world from the north. You leave the tea gardens around Ilam, walk through Rai and Limbu villages, and climb through damp, moss-draped forest on the way to Torontan and Tseram. Above Tseram the trees stop, and you reach Oktang (~4,730 m) on the moraine of the Yalung glacier, with Kangchenjunga’s south side in front of you and peaks such as Kabru and Rathong around you. Because the base camp is a day trip from Tseram, you keep your sleeping altitude at about 3,870 m.",
+      "The southern approach to Kangchenjunga starts in a different world from the north. You leave the tea gardens around Ilam, walk through Rai and Limbu villages, and climb through damp, moss-draped forest on the way to Torontan and Tseram. Above Tseram the trees stop, and you reach Oktang (about 4,730 m) on the moraine of the Yalung glacier, with Kangchenjunga’s south side in front of you and peaks such as Kabru and Rathong around you. Because the base camp is a day trip from Tseram, you keep your sleeping altitude at about 3,870 m.",
       "The southern trek is shorter than the north but the logistics are tougher. The roadhead near Khandembe, the lower villages and the Omje Khola camp are simple, and above Torontan the lodges are basic. We use a mix of lodges and our own tents, split the long climb from Torontan to Tseram into two days, and plan a rest day at Tseram, the Oktang day, and a spare day afterwards.",
       "It suits fit walkers who prefer forest and a quieter valley to wide-open high country, and who are happy with plain food and simple camps. If you want to do both sides in one go, the full circuit links this route with Pangpema over the high passes."
     ],
     "highlights": [
-      "Oktang (~4,730 m): the viewpoint at the foot of Kangchenjunga’s south side on the Yalung moraine",
+      "Oktang (about 4,730 m): the viewpoint at the foot of Kangchenjunga’s south side on the Yalung moraine",
       "Ramche, beside a small lake, with the Yalung glacier curving away ahead of you",
       "Tseram, the last settlement before the high country, set among rhododendron and juniper",
       "Moss-draped Torontan forest and the Lasiya Bhanjyang and Dhupi Bhanjyang ridges",
@@ -425,13 +425,13 @@ export const treks: Trek[] = [
       "Travel and medical insurance, which must cover emergency helicopter evacuation above 5,000 m",
       "Extra hotel nights in Kathmandu before departure or if you return late",
       "Bottled drinks, alcohol, hot showers, battery charging, laundry and phone calls",
-      "Personal gear such as boots, sleeping bag and down jacket",
+      "Personal gear and clothing",
       "Tips for your guide, porters and camp crew",
       "Extra costs from delays outside our control, such as landslides, extra nights or chartered helicopters"
     ],
     "fitness": "You should be comfortable walking 6 to 8 hours a day for several days in a row, with plenty of up and down: the days between Yamphudin and Torontan combine climbs of 800 to 900 m with descents of over 1,000 m. Train for 8 to 12 weeks with hill walking, stair work with a pack and some long back-to-back days. No technical skills are needed, but previous experience above 3,500 m is useful. You must also be happy sleeping in a tent on at least three nights.",
     "safetyNotes": [
-      "Altitude: the climb from Torontan (~3,000 m) to Tseram (~3,870 m) is normally done in one day, which is more than 800 m of sleeping gain, so we split it with a night at a camp at roughly 3,400 m. You then spend a full day at Tseram before going to Oktang, and you return to Tseram to sleep. If you develop symptoms that do not improve with rest, we stop and go down.",
+      "Altitude: the climb from Torontan (about 3,000 m) to Tseram (about 3,870 m) is normally done in one day, which is more than 800 m of sleeping gain, so we split it with a night at a camp at roughly 3,400 m. You then spend a full day at Tseram before going to Oktang, and you return to Tseram to sleep. If you develop symptoms that do not improve with rest, we stop and go down.",
       "Landslides and trail conditions: the lower stages between Yamphudin and Torontan cross steep, landslide-prone slopes, especially after rain. Your guide may delay, detour or turn back, and the roadhead can move as the jeep road is extended or damaged, so the first and last days are subject to change.",
       "Remoteness and evacuation: Tseram is about four days’ walk from the roadhead. Helicopter evacuation is weather-dependent and expensive, so insurance that includes it is mandatory, and you will have little or no mobile signal for most of the trek.",
       "Cold: nights at Tseram and Ramche are well below freezing in autumn and spring. Bring a warm four-season sleeping bag and enough layers for the early start to Oktang."
@@ -477,7 +477,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "the roadhead to Khebang",
+        "title": "Roadhead to Khebang",
         "sleepAlt": 1900,
         "activity": "Trek",
         "duration": "4–6 hrs trek",
@@ -532,7 +532,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "the forest camp to Tseram",
+        "title": "Forest camp to Tseram",
         "sleepAlt": 3870,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -561,7 +561,7 @@ export const treks: Trek[] = [
         "distanceKm": "~14 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Lodge, Tseram",
-        "description": "Start before dawn and follow the Yalung valley to Ramche (~4,580 m), then continue along the moraine to Oktang (about 4,730 m), the viewpoint at the foot of Kangchenjunga’s south side. Published heights for Oktang range from about 4,610 to 4,780 m depending on the reference point. You return to Tseram to sleep, which means a long day but a lower night."
+        "description": "Start before dawn and follow the Yalung valley to Ramche (about 4,580 m), then continue along the moraine to Oktang (about 4,730 m), the viewpoint at the foot of Kangchenjunga’s south side. Published heights for Oktang range from about 4,610 to 4,780 m depending on the reference point. You return to Tseram to sleep, which means a long day but a lower night."
       },
       {
         "day": 11,
@@ -646,8 +646,8 @@ export const treks: Trek[] = [
   {
     "id": "kangchenjunga-circuit",
     "region": "kangchenjunga",
-    "title": "Complete Kangchenjunga Circuit (North and South Base Camps)",
-    "tagline": "Link Pangpema and Oktang in one 22-day walk: the Ghunsa valley, a chain of high passes between Selele and Tseram, and the Yalung side, ending in the forests of Yamphudin.",
+    "title": "Kangchenjunga Circuit",
+    "tagline": "Pangpema and Oktang in one 22-day walk: up the Ghunsa valley, over the passes from Selele to Tseram, and out through the forests of Yamphudin.",
     "difficulty": "black",
     "tags": [
       "pass",
@@ -666,18 +666,18 @@ export const treks: Trek[] = [
     "price": 3390,
     "priceNote": "Per person, based on two trekkers sharing guide, porter, camping crew and jeep costs. Includes the Restricted Area Permit (about three weeks inside the zone, roughly US$60) and Conservation Area permit, Kathmandu–Bhadrapur–Kathmandu flights, all road transport, a licensed guide, porter support, lodges and tented camps with all meals on the trail. Estimate only: a single traveller or a larger group will be quoted separately, and the final price is confirmed at booking.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "Mid-October to November and April to May. The passes between Selele and Tseram need dry weather: late-season snow in spring and early snow in November can close them, and heavy winter snow shuts them completely.",
     "accommodation": "Teahouse + Camping",
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
-      "This is the complete Kangchenjunga trek. You start in the north, follow the Ghunsa valley up to Pangpema (~5,140 m), return to Ghunsa and then turn south over a chain of passes: Sele La (~4,290 m), Sinion La, Mirgin La and Sinelapche La, the last of which tops out at around 4,650 m. After a night at Tseram you continue to Oktang (~4,730 m), the southern base camp viewpoint, and finish by walking out through Torontan and Yamphudin to the roadhead near Khandembe.",
+      "This is the complete Kangchenjunga trek. You start in the north, follow the Ghunsa valley up to Pangpema (about 5,140 m), return to Ghunsa and then turn south over a chain of passes: Sele La (about 4,290 m), Sinion La, Mirgin La and Sinelapche La, the last of which tops out at around 4,650 m. After a night at Tseram you continue to Oktang (about 4,730 m), the southern base camp viewpoint, and finish by walking out through Torontan and Yamphudin to the roadhead near Khandembe.",
       "The circuit is not technical, but it is long, remote and cold. There are no crampons or ropes, yet you will spend five nights above 4,000 m, cross passes on a long day in the cold, and spend a night at the Selele camp. The itinerary includes short days, two acclimatization days, a rest day at Ghunsa and a spare day at Tseram to buffer the pass crossing.",
       "It suits strong, experienced walkers who want the whole mountain rather than one side of it, and who are happy with basic food, simple lodges and tented nights. Compared with the Everest region you will see few trekkers, and in some stages you may see none."
     ],
     "highlights": [
-      "Both base camps in one trip: Pangpema (~5,140 m) on the north and Oktang (~4,730 m) on the south",
+      "Both base camps in one trip: Pangpema (about 5,140 m) on the north and Oktang (about 4,730 m) on the south",
       "The pass chain from Selele to Tseram, with views of Makalu, Jannu, Kabru and Rathong on clear days",
       "A rest day and acclimatization days that follow the climb-high, sleep-low pattern",
       "Moss-draped Torontan forest and the Lasiya Bhanjyang and Dhupi Bhanjyang ridges on the way out",
@@ -720,13 +720,13 @@ export const treks: Trek[] = [
       "Travel and medical insurance, which must cover emergency helicopter evacuation above 5,000 m",
       "Extra hotel nights in Kathmandu before departure or if you return late",
       "Bottled drinks, alcohol, hot showers, battery charging, laundry and phone calls",
-      "Personal gear such as boots, sleeping bag, down jacket and gaiters",
+      "Personal gear, clothing and gaiters",
       "Tips for your guide, porters and camp crew",
       "Extra costs from delays outside our control, such as landslides, extra nights or chartered helicopters"
     ],
-    "fitness": "This is the most demanding trek in the region, because of its length and remoteness rather than technical difficulty. You need to walk 6 to 9 hours on consecutive days, including a pass day of 8 to 9 hours, and recover well from long descents of more than 1,000 m. Start training 12 weeks or more ahead with hill walking, stair work with a loaded pack and some back-to-back long days, and ideally build up with a previous trek above 4,000 m. We rate it black rather than double black because nothing on the route is technical or glaciated, but it is the hardest of our Kangchenjunga treks.",
+    "fitness": "This is the most demanding trek in the region, because of its length and remoteness rather than technical difficulty. You need to walk 6 to 9 hours on consecutive days, including a pass day of 8 to 9 hours, and recover well from long descents of more than 1,000 m. Start training 12 weeks or more ahead with hill walking, stair work with a loaded pack and some back-to-back long days, and ideally build up with a previous trek above 4,000 m. We rate it challenging rather than expedition because nothing on the route is technical or glaciated, but it is the hardest of our Kangchenjunga treks.",
     "safetyNotes": [
-      "Altitude: you sleep above 4,000 m on five nights. The step from Ghunsa to Kambachen (~600 m) and from Kambachen to Lhonak (~740 m) is larger than the usual 500 m a day guideline because there are no stops between, so each follows an acclimatization day with a climb-high hike. Any symptom that does not improve with rest means no further ascent, and descent if it persists.",
+      "Altitude: you sleep above 4,000 m on five nights. The step from Ghunsa to Kambachen (about 600 m) and from Kambachen to Lhonak (about 740 m) is larger than the usual 500 m a day guideline because there are no stops between, so each follows an acclimatization day with a climb-high hike. Any symptom that does not improve with rest means no further ascent, and descent if it persists.",
       "Passes and weather: published heights for Sinion La, Mirgin La and Sinelapche La differ by as much as 200 m between sources, but all are above 4,400 m and the pass day is 8 to 9 hours long. Snow, wind or low cloud can make it unsafe. If the passes are closed, the fallback is to descend the Ghunsa valley to Sekathum, which means missing the south side, and the spare day at Tseram absorbs a one-day delay at most.",
       "Remoteness and evacuation: Selele and Tseram are days from any road, and helicopter evacuation is weather-dependent. Insurance that covers it is mandatory. There is no mobile network beyond Ghunsa.",
       "Cold and camping: nights at Selele, Lhonak, Tseram and Ramche fall well below freezing, and temperatures around -15°C have been reported on this route in autumn. Bring a four-season sleeping bag and enough warm layers to sleep in."
@@ -841,7 +841,7 @@ export const treks: Trek[] = [
         "distanceKm": "~11 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Lodge, Kambachen",
-        "description": "The valley opens out and forest gives way to juniper and yak pasture, with lunch usually near Rambuk Kharka (~3,720 m). Kambachen sits at roughly 4,050 m beneath the north face of Jannu (7,710 m). This is the first of two larger sleeping steps, so walk slowly and go to bed early."
+        "description": "The valley opens out and forest gives way to juniper and yak pasture, with lunch usually near Rambuk Kharka (about 3,720 m). Kambachen sits at roughly 4,050 m beneath the north face of Jannu (7,710 m). This is the first of two larger sleeping steps, so walk slowly and go to bed early."
       },
       {
         "day": 9,
@@ -874,7 +874,7 @@ export const treks: Trek[] = [
         "distanceKm": "~14 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Lodge, Lhonak",
-        "description": "Leave at first light and follow the glacier’s moraine to Pangpema (~5,140 m), a high meadow facing the north face of Kangchenjunga and the glacier that descends from it. There are no lodges at Pangpema, so after an hour or two at the top you return to Lhonak to sleep. Your guide will turn back early if the weather or symptoms demand it."
+        "description": "Leave at first light and follow the glacier’s moraine to Pangpema (about 5,140 m), a high meadow facing the north face of Kangchenjunga and the glacier that descends from it. There are no lodges at Pangpema, so after an hour or two at the top you return to Lhonak to sleep. Your guide will turn back early if the weather or symptoms demand it."
       },
       {
         "day": 12,
@@ -907,7 +907,7 @@ export const treks: Trek[] = [
         "distanceKm": "~13 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Camp or basic lodge, Selele",
-        "description": "A steep climb of roughly 800 m leads from Ghunsa to the Selele camp below the Sele La (~4,290 m). Published heights for the camp range from about 4,100 to 4,290 m, and we plan with 4,200 m. Although this is a big sleeping step on paper, you slept at 4,790 m three nights earlier, and the camp is one of the coldest on the circuit, so layer up."
+        "description": "A steep climb of roughly 800 m leads from Ghunsa to the Selele camp below the Sele La (about 4,290 m). Published heights for the camp range from about 4,100 to 4,290 m, and we plan with 4,200 m. Although this is a big sleeping step on paper, you slept at 4,790 m three nights earlier, and the camp is one of the coldest on the circuit, so layer up."
       },
       {
         "day": 15,
@@ -918,7 +918,7 @@ export const treks: Trek[] = [
         "distanceKm": "~12 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Lodge, Tseram",
-        "description": "The longest day of the circuit crosses three further passes in a row: Sinion La (~4,440 m), Mirgin La (~4,480 m) and Sinelapche La (~4,650 m), though published heights differ by up to 200 m. The terrain is boulder-strewn and the weather often cold and damp, but on a clear day there are views to Makalu, Jannu, Kabru and Rathong. From Sinelapche La the trail drops nearly 1,000 m to Tseram (also Cheram), and the last hour or two feels endless."
+        "description": "The longest day of the circuit crosses three further passes in a row: Sinion La (about 4,440 m), Mirgin La (about 4,480 m) and Sinelapche La (about 4,650 m), though published heights differ by up to 200 m. The terrain is boulder-strewn and the weather often cold and damp, but on a clear day there are views to Makalu, Jannu, Kabru and Rathong. From Sinelapche La the trail drops nearly 1,000 m to Tseram (also Cheram), and the last hour or two feels endless."
       },
       {
         "day": 16,
@@ -929,7 +929,7 @@ export const treks: Trek[] = [
         "distanceKm": "~14 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Lodge, Tseram",
-        "description": "Start before dawn and follow the Yalung valley to Ramche (~4,580 m), then continue along the moraine to Oktang (about 4,730 m), the viewpoint at the foot of Kangchenjunga’s south side. Published heights for Oktang vary from about 4,610 to 4,780 m. You return to Tseram to sleep, which keeps the night lower."
+        "description": "Start before dawn and follow the Yalung valley to Ramche (about 4,580 m), then continue along the moraine to Oktang (about 4,730 m), the viewpoint at the foot of Kangchenjunga’s south side. Published heights for Oktang vary from about 4,610 to 4,780 m. You return to Tseram to sleep, which keeps the night lower."
       },
       {
         "day": 17,

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
-import { PROVIDED_GEAR, packingFor } from "@/data/packing";
+import { packingFor, providedGearFor } from "@/data/packing";
 import { getTrekBySlug, hasTrekPage, trekSlug } from "@/lib/treks";
 import { convertText, type UnitSystem } from "@/lib/unitsCore";
 import { MOUNTAIN } from "@/components/Logo";
@@ -108,11 +108,13 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   const eyebrow = "PACKING LIST";
   page.drawText(eyebrow, { x: W - M - bold.widthOfTextAtSize(eyebrow, 9) - 9 * 0.25 * (eyebrow.length - 1), y: H - 40, size: 9, font: bold, color: MARIGOLD, characterSpacing: 9 * 0.25 } as DrawOpts);
   page.drawText(trek.title, { x: M, y: H - 84, size: 24, font: display, color: WHITE });
-  page.drawText(`${trek.days} days · teahouse trek · tick items off as you pack`, { x: M, y: H - 103, size: 10.5, font: regular, color: GLACIER });
+  page.drawText(`${trek.days} days · tick items off as you pack`, { x: M, y: H - 103, size: 10.5, font: regular, color: GLACIER });
 
   // Provided gear box
   let y = H - bandH - 22;
-  const provided = `${PROVIDED_GEAR.map((g, i) => (i ? g.charAt(0).toLowerCase() + g.slice(1) : g)).join(", ")}. Leave these at home.`;
+  const gear = providedGearFor(trek);
+  if (gear.length > 0) {
+  const provided = `${gear.map((g, i) => (i ? g.charAt(0).toLowerCase() + g.slice(1) : g)).join(", ")}. Leave these at home.`;
   const pLines = wrap(provided, regular, 10.5, W - M * 2 - 32);
   const boxH = 34 + pLines.length * 14;
   page.drawRectangle({ x: M, y: y - boxH, width: W - M * 2, height: boxH, color: GLACIER });
@@ -120,6 +122,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   page.drawText("WE PROVIDE THESE, FREE", { x: M + 18, y: y - 18, size: 8.5, font: bold, color: DEEP_MARIGOLD, characterSpacing: 1.2 } as DrawOpts);
   pLines.forEach((l, i) => page.drawText(l, { x: M + 18, y: y - 34 - i * 14, size: 10.5, font: regular, color: DENIM }));
   y -= boxH + 22;
+  }
 
   // Each group goes in whichever column has more room left, and stays in one piece.
   const colX = [M, M + colW + 24];

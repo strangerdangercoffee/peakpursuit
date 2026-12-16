@@ -39,8 +39,9 @@ export interface Lodging {
 }
 
 /** "Where you'll stay": teahouse rooms and the extras you pay the lodge for. Null on camping treks. */
-export function lodgingFor(t: Pick<Trek, "region" | "accommodation">): Lodging | null {
-  if (!/teahouse|lodge/i.test(t.accommodation)) return null;
+export function lodgingFor(t: Pick<Trek, "region" | "accommodation" | "operator">): Lodging | null {
+  // Partner-run treks (Tibet, Bhutan) aren't teahouse treks with our gear, so this doesn't apply.
+  if (t.operator === "partner" || !/teahouse|lodge/i.test(t.accommodation)) return null;
   const everest = t.region === "everest";
   const extras: LodgeExtra[] = [
     { name: "Hot shower", price: "NPR 500–600", note: "Rarer as you climb, so pack wet wipes" },
@@ -55,8 +56,9 @@ export function lodgingFor(t: Pick<Trek, "region" | "accommodation">): Lodging |
 }
 
 /** "Quick tips": flights and money. */
-export function quickTipsFor(t: Pick<Trek, "region" | "startPoint">): TrailTopic[] {
+export function quickTipsFor(t: Pick<Trek, "region" | "startPoint" | "operator">): TrailTopic[] {
   const tips: TrailTopic[] = [];
+  if (t.operator === "partner") return tips;
   if (flyLukla(t)) {
     tips.push({
       title: "Flights to Lukla",

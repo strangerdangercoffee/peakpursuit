@@ -8,7 +8,7 @@ export const region: Region = {
   "tagline": "Far-eastern Nepal's quiet giant: the Barun Valley, and the fifth-highest mountain on Earth at the head of it.",
   "intro": [
     "Makalu (8,463 m) is the fifth-highest mountain in the world, and it stands almost alone at the head of the Barun Valley in Sankhuwasabha district, close to the Tibetan border. The valley lies inside Makalu Barun National Park, gazetted in 1992 and covering roughly 1,500 km2 with a further ~830 km2 of surrounding buffer zone. The park's elevation runs from river valleys at only a few hundred metres up to the summit, so a single walk takes you from warm, terraced hillsides through oak and rhododendron forest, past yak pastures and into glacier country. The park protects red panda, Himalayan black bear and snow leopard, 25 species of rhododendron and more than 400 recorded bird species.",
-    "This is not a lodge-lined trail. Most of the route is a narrow footpath through the villages of Rai, Sherpa and Bhote (Singsawa) communities, with the last permanent settlement at Tashigaon, and above it only a handful of small, simple lodges at Khongma Danda, Dobate, Yangri Kharka, Langmale Kharka and near base camp. The way in crosses a series of forested ridges, with the Kauma La, Tutu La, Shipton La and Keke La all reached in a single long day, before dropping into the Barun Valley where Chamlang (7,319 m) and Baruntse (7,129 m) stand above the moraines. A few hundred trekkers a year come this way, which is exactly the point: you get big mountains, a lot of quiet and a very real sense of remoteness. The same remoteness means longer logistics, fewer comforts and little margin when weather turns, so we plan these trips with extra days and a camping crew as back-up."
+    "This is not a lodge-lined trail. Most of the route is a narrow footpath through the villages of Rai, Sherpa and Bhote (Singsawa) communities, with the last permanent settlement at Tashigaon, and above it only a handful of small, simple lodges at Khongma Danda, Dobate, Yangri Kharka, Langmale Kharka and near base camp. The way in crosses a series of forested ridges, with the Kauma La, Tutu La, Shipton La and Keke La all reached in a single long day, before dropping into the Barun Valley where Chamlang (7,319 m) and Baruntse (7,129 m) stand above the moraines. Only a few hundred trekkers a year come this way, so the trails are quiet and the valley feels remote. The same remoteness means longer logistics, fewer comforts and little margin when weather turns, so we plan these trips with extra days and a camping crew as back-up."
   ],
   "bestSeasons": "Autumn (late September to November) gives the clearest, most stable weather; spring (March to May) brings rhododendron bloom but more snow on the ridge crossings and a bit more cloud. Monsoon (June to early September) means leeches, landslides and disrupted flights; deep winter closes the passes for most people.",
   "permitsSummary": "You need a Makalu Barun National Park entry permit (about NPR 3,000, checked at Seduwa), the Makalu Rural Municipality entry fee (about NPR 2,000) and a TIMS card where the current rules require it. Parts of Sankhuwasabha (Bhotkhola RM wards 1-5 and Makalu RM ward 4) also appear on Nepal's restricted-area list at about US$20 per person per week, and a licensed guide arranged through a registered agency is required. We confirm what applies to your dates before you pay.",
@@ -29,8 +29,8 @@ export const treks: Trek[] = [
   {
     "id": "makalu-base-camp",
     "region": "makalu",
-    "title": "Makalu Base Camp Trek",
-    "tagline": "Walk deep into the Barun Valley, one of Nepal's least-visited high valleys, to the foot of the world's fifth-highest mountain. Acclimatization days and a weather reserve are built in.",
+    "title": "Makalu Base Camp",
+    "tagline": "Up the Barun Valley, one of Nepal's least-visited high valleys, to the foot of Makalu (8,463 m), with rest days and a weather reserve built in.",
     "difficulty": "black",
     "tags": [
       "remote",
@@ -48,7 +48,7 @@ export const treks: Trek[] = [
     "price": 2690,
     "priceNote": "Estimated from-price per person, assuming two trekkers sharing, a licensed guide, one porter between two trekkers, lodge rooms where they exist and a camping crew where they do not, all permits and fees listed below, Kathmandu-Tumlingtar return flights and jeep transfers. Comparable 20-22 day Makalu Base Camp quotes from other operators we reviewed ranged from roughly US$1,550 (large group) to US$3,300, so treat this as a placeholder until the owners confirm. Larger groups will be cheaper per person; solo travellers will pay more. Flight fares and permit fees change yearly.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "Late September to November has the clearest, most settled weather and is our first choice. March to May is good too, with rhododendrons in bloom, but expect snow on the ridge crossings before Dobate and more cloud in the afternoons.",
     "accommodation": "Teahouse + Camping",
     "operator": "peakpursuit",
@@ -107,7 +107,7 @@ export const treks: Trek[] = [
       "International flights and your Nepal visa (currently US$30 for 15 days or US$50 for 30 days on arrival)",
       "Travel and medical insurance, which must include helicopter evacuation up to at least 5,000 m",
       "Hotel nights and meals in Kathmandu before and after the trek",
-      "Personal trekking gear, sleeping bag (rated to about -15°C) and down jacket, which can be rented or bought in Kathmandu",
+      "Personal trekking gear and clothing",
       "Extra nights or transport caused by cancelled flights, and any helicopter evacuation costs",
       "Bottled drinks, alcohol, hot showers, battery charging and Wi-Fi where charged",
       "Tips for guides and porters"
@@ -376,8 +376,8 @@ export const treks: Trek[] = [
   {
     "id": "makalu-base-camp-express",
     "region": "makalu",
-    "title": "Makalu Base Camp: 17-Day Shorter Schedule",
-    "tagline": "The same Barun Valley route to Makalu Base Camp, four days shorter. It uses the road to Seduwa and drops the two mid-route rest days, so it suits experienced high-altitude trekkers only.",
+    "title": "Makalu Base Camp Express",
+    "tagline": "The same Barun Valley route to Makalu Base Camp in 17 days. It drives to Seduwa and drops two rest days, so it's for trekkers who've been above 4,500 m before.",
     "difficulty": "black",
     "tags": [
       "remote",
@@ -395,7 +395,7 @@ export const treks: Trek[] = [
     "price": 2290,
     "priceNote": "Estimated from-price per person, assuming two trekkers sharing, a licensed guide, one porter between two trekkers, lodge rooms where they exist and a camping crew where they do not, all permits and fees listed below, Kathmandu-Tumlingtar return flights and jeep transfers each way between Tumlingtar and Seduwa. This price only holds if the road and Bailey bridge between Num and Seduwa are usable; if they are not, you walk Num to Seduwa and the trip becomes the 18-day version at a slightly higher price (to be confirmed). Placeholder until the owners confirm.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "Late September to November is our first choice, with the steadiest weather for the ridge crossings. March to May works too, but snow on the passes can eat into a schedule that has only one spare day.",
     "accommodation": "Teahouse + Camping",
     "operator": "peakpursuit",
@@ -454,7 +454,7 @@ export const treks: Trek[] = [
       "International flights and your Nepal visa (currently US$30 for 15 days or US$50 for 30 days on arrival)",
       "Travel and medical insurance, which must include helicopter evacuation up to at least 5,000 m",
       "Hotel nights and meals in Kathmandu before and after the trek",
-      "Personal trekking gear, sleeping bag (rated to about -15°C) and down jacket, which can be rented or bought in Kathmandu",
+      "Personal trekking gear and clothing",
       "Extra nights or transport caused by cancelled flights or a closed road, and any helicopter evacuation costs",
       "Bottled drinks, alcohol, hot showers, battery charging and Wi-Fi where charged",
       "Tips for guides and porters"
@@ -680,7 +680,7 @@ export const treks: Trek[] = [
     "id": "makalu-sherpani-col-amphu-labtsa",
     "region": "makalu",
     "title": "Makalu to Everest: Sherpani Col and Amphu Labtsa Traverse",
-    "tagline": "A true high-mountain crossing from the Barun Valley over the Sherpani Col, West Col and Amphu Labtsa to Chhukung and the Khumbu. Glaciers, fixed ropes and abseils: prior mountaineering experience is essential.",
+    "tagline": "From the Barun Valley over the Sherpani Col, West Col and Amphu Labtsa to Chhukung and the Khumbu, on glaciers and fixed ropes. You need mountaineering experience.",
     "difficulty": "double",
     "tags": [
       "remote",
@@ -698,7 +698,7 @@ export const treks: Trek[] = [
     "price": 4990,
     "priceNote": "Estimated from-price per person, assuming at least two climbers, a licensed lead guide, an assistant guide and rope-fixing Sherpa staff, a camp crew and cook, camping equipment for the high camps, group ropes and anchors, all park and municipality permits listed below and both domestic flights. Local operators we looked at do not publish prices for this trip; Western operators quote far more (one Swiss operator lists CHF 6,890). Placeholder until the owners confirm. Not included: a Nepal Mountaineering Association fee if one applies to the crossing, personal technical gear (rentable) and any helicopter evacuation.",
     "priceIsEstimate": true,
-    "seasonBadge": "Oct–Nov / Apr–May",
+    "seasonBadge": "Oct–Nov, Apr–May",
     "bestSeasons": "Early to mid-autumn (October to mid-November) usually gives the most stable weather and cold, firm snow on the cols. Spring (April to May) is also used, but expect more cloud and softer snow. Monsoon and midwinter are not suitable.",
     "accommodation": "Teahouse + Camping",
     "operator": "peakpursuit",
@@ -709,7 +709,7 @@ export const treks: Trek[] = [
       "You should come with experience: previous time above 5,500 m, comfort with crampons and an ice axe, and some mountaineering skills such as using an ascender on fixed ropes and abseiling. A trekking peak such as Island Peak or Mera Peak is a sensible proving ground, as is a mountaineering course. If you are unsure, talk to us first. Please also read the permit notes, since the rules for restricted areas in Sankhuwasabha changed in 2026."
     ],
     "highlights": [
-      "A rare traverse from the Makalu region into the Everest region on foot over three high passes",
+      "A traverse on foot from the Makalu region into the Everest region over three high passes",
       "Makalu Base Camp, with a stay at Swiss Base Camp (about 5,150 m) beneath the west face",
       "Roped glacier travel and fixed lines on the Sherpani Col, West Col and Amphu Labtsa",
       "Three nights above 5,600 m, including a camp on the high plateau (about 6,100 m) between the Sherpani Col and West Col",
@@ -765,7 +765,7 @@ export const treks: Trek[] = [
     "excluded": [
       "International flights and your Nepal visa (currently US$30 for 15 days or US$50 for 30 days on arrival)",
       "Travel, medical and rescue insurance covering mountaineering and helicopter evacuation up to at least 6,500 m",
-      "Personal technical gear: mountaineering boots, crampons, harness, helmet, ice axe, ascender and carabiners (rentable in Kathmandu)",
+      "Personal technical gear: mountaineering boots, crampons, harness, helmet, ice axe, ascender and carabiners",
       "Sleeping bag rated to -30°C, down jacket and other personal clothing",
       "Hotel nights and meals in Kathmandu before and after the trek",
       "Extra nights caused by cancelled flights and any helicopter evacuation costs",

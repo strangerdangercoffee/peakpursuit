@@ -110,7 +110,7 @@ export default async function RegionPage({ params }: { params: Promise<{ id: str
           <div className="region-treks-head">
             <div>
               <h2 className="display-md" id="treks-title">{r.name} treks</h2>
-              <p>{treks.length} treks, with our classics first.</p>
+              <p>{treks.length} treks{treks.some((x) => CLASSICS.has(x.id)) ? ", with our classics first" : ""}.</p>
             </div>
             <div className="region-treks-tools">
               <div className="region-units-row">

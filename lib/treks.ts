@@ -66,7 +66,11 @@ export const trekSlug = (t: Trek): string =>
 export const TREK_PAGES_LIVE: string[] = ["ebc", "gokyo", "3passes", "namche", "amadablam", "renjola", "chola", "chhukung", "jiri", "kalapathar", "lobuche", "island", "mera",
   "annapurna-poon-hill", "annapurna-mardi-himal", "annapurna-khopra-ridge", "annapurna-base-camp", "annapurna-circuit", "annapurna-tilicho-lake",
   "langtang-valley", "langtang-gosaikunda-helambu", "langtang-gosaikunda", "langtang-tamang-heritage", "langtang-ganja-la",
-  "manaslu-circuit", "manaslu-tsum-valley", "manaslu-base-camp", "manaslu-circuit-tsum-valley"];
+  "manaslu-circuit", "manaslu-tsum-valley", "manaslu-base-camp", "manaslu-circuit-tsum-valley",
+  "makalu-base-camp", "makalu-base-camp-express", "makalu-sherpani-col-amphu-labtsa",
+  "kangchenjunga-north-base-camp", "kangchenjunga-south-base-camp", "kangchenjunga-circuit",
+  "tibet-everest-north-base-camp", "tibet-kailash-kora", "tibet-ganden-samye", "tibet-tingri-everest-trek",
+  "bhutan-druk-path", "bhutan-jomolhari", "bhutan-laya-gasa", "bhutan-dagala-thousand-lakes", "bhutan-bumthang-owl", "bhutan-snowman"];
 
 export const hasTrekPage = (t: Trek): boolean => TREK_PAGES_LIVE.includes(t.id);
 export const trekPath = (t: Trek): string => `/treks/${trekSlug(t)}`;

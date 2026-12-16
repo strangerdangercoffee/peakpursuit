@@ -186,7 +186,7 @@ export default function ItineraryExplorer({ trek: t, route }: { trek: Trek; rout
                       <span className="itin-sub">{(() => {
                         const h = walkHours(day.duration);
                         const flight = /flight/i.test(day.duration);
-                        if (/\b(drive|jeep|bus)\b/i.test(day.duration)) return day.duration.replace(/\b(trek|hike)\b/g, "walking");
+                        if (/\b(drive|jeep|bus|transfer)\b/i.test(day.duration)) return day.duration.replace(/\b(trek|hike)\b/g, "walking");
                         return h ? `${flight ? "Flight, then " : ""}${hoursLabel(h)} walking` : flight ? "Flight" : day.duration;
                       })()}</span>
                     </span>
