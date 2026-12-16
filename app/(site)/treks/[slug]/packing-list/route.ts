@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { PROVIDED_GEAR, packingFor } from "@/data/packing";
@@ -22,8 +21,14 @@ const DEEP_MARIGOLD = hex("#8A5200");
 const GLACIER = hex("#E5F3FD");
 const WHITE = rgb(1, 1, 1);
 
-const ASSETS = path.join(process.cwd(), "lib", "pdf-assets");
-const asset = (name: string) => readFile(path.join(ASSETS, name));
+/** Fonts and logo live in public/pdf-assets. Workers have no filesystem, so read them as static assets. */
+async function loadAsset(req: Request, name: string): Promise<ArrayBuffer> {
+  const url = new URL(`/pdf-assets/${name}`, req.url);
+  const binding = (getCloudflareContext().env as { ASSETS?: { fetch(r: Request): Promise<Response> } }).ASSETS;
+  const res = binding ? await binding.fetch(new Request(url)) : await fetch(url);
+  if (!res.ok) throw new Error(`PDF asset ${name} not found (${res.status})`);
+  return res.arrayBuffer();
+}
 
 type DrawOpts = Parameters<PDFPage["drawText"]>[1];
 
@@ -71,8 +76,8 @@ function wrap(text: string, font: PDFFont, size: number, width: number): string[
   return lines;
 }
 
-export async function GET(req: Request, { params }: { params: { slug: string } }) {
-  const trek = getTrekBySlug(params.slug);
+export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
+  const trek = getTrekBySlug((await params).slug);
   if (!trek || !hasTrekPage(trek)) return NextResponse.json({ error: "Not found" }, { status: 404 });
   const search = new URL(req.url).searchParams;
   const units: UnitSystem = search.get("units") === "imperial" ? "imperial" : "metric";
@@ -84,9 +89,9 @@ export async function GET(req: Request, { params }: { params: { slug: string } }
   pdf.setAuthor("Peak Pursuit Trekking");
   pdf.registerFontkit(fontkit);
   const [frauncesBytes, regularBytes, boldBytes] = await Promise.all([
-    asset("Fraunces-Bold.ttf"),
-    asset("SourceSans3-Regular.ttf"),
-    asset("SourceSans3-Bold.ttf"),
+    loadAsset(req, "Fraunces-Bold.ttf"),
+    loadAsset(req, "SourceSans3-Regular.ttf"),
+    loadAsset(req, "SourceSans3-Bold.ttf"),
   ]);
   const display = await pdf.embedFont(frauncesBytes, { subset: true });
   const regular = await pdf.embedFont(regularBytes, { subset: true });

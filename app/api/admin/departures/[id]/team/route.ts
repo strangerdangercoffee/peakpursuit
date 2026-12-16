@@ -5,7 +5,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // { staffIds: number[], notify?: boolean } — assign guides/porters to the trek.
-export const POST = adminRoute(async (req: Request, { params }: { params: { id: string } }) => {
+export const POST = adminRoute(async (req: Request, { params }: { params: Promise<{ id: string }> }) => {
   const body = await jsonBody(req);
-  return { report: await addAssignments(idParam(params.id), body, body.notify !== false) };
+  return { report: await addAssignments(idParam((await params).id), body, body.notify !== false) };
 });

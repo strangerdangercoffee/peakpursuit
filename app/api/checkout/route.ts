@@ -4,6 +4,7 @@ import { getTrek } from "@/lib/treks";
 import { MAX_GROUP_SIZE, MIN_GROUP_SIZE, formatUsd, isPayMethod, quote, DEPOSIT_RATE } from "@/lib/pricing";
 import { getStripe, siteUrl, stripeConfigured } from "@/lib/stripe";
 import { addonsPerPerson } from "@/data/addons";
+import { matchPartnerCode, normalizeCode } from "@/lib/referral";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -56,6 +57,11 @@ export async function POST(req: Request) {
   if (!firstName || !lastName) return fail("Please enter your name.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please enter a valid email address.");
 
+  // An optional referral code marks this as the Nepali partner's own client (10% commission).
+  const rawRef = normalizeCode(body.referralCode);
+  const referral = matchPartnerCode(rawRef);
+  if (rawRef && !referral) return fail("That referral code isn't valid. Check it, or clear the field to continue without one.");
+
   const q = quote({ pricePerPerson: trek.price, groupSize, privateGuide, method, addonsPerPerson: addonsPP });
 
   // Stripe metadata: strings only, ≤500 chars each. Deliberately leaves out the
@@ -80,6 +86,11 @@ export async function POST(req: Request) {
     experience: text(c.experience, 120),
     insurance: text(c.insurance, 200),
     special_requests: text(c.specialRequests, 450),
+    // Commission tagging, visible on the payment in the Stripe dashboard: 20% on clients we
+    // find, 10% on the partner's own clients (a valid referral code).
+    client_source: referral ? "partner" : "ours",
+    commission_rate_pct: referral ? "10" : "20",
+    ...(referral ? { referral_code: referral } : {}),
   };
 
   const label = `${Math.round(DEPOSIT_RATE * 100)}% deposit of ${formatUsd(q.totalCents)}`;

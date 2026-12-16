@@ -1,14 +1,17 @@
-// Server-only database access. Never import this from a "use client" file.
+// Server-only database access, backed by Cloudflare D1 (SQLite) through the `DB` binding.
+// Never import this from a "use client" file.
 //
-// Two backends, same SQL:
-//  - DATABASE_URL set   → a real Postgres server (Neon, Supabase, RDS, local Postgres…) via `pg`.
-//  - DATABASE_URL unset → an embedded Postgres (PGlite) stored in ./.data/pglite, so
-//    `npm run dev` works with zero setup. Data survives restarts; delete the folder to reset.
+// Schema lives in ./migrations/*.sql and is applied with `wrangler d1 migrations apply`
+// (`npm run db:migrate:local` for `next dev`, `npm run db:migrate:remote` for production; CI does the latter).
 //
-// Migrations in ./migrations.ts run automatically the first time the database is used.
-import path from "node:path";
-import { mkdirSync } from "node:fs";
-import { MIGRATIONS } from "./migrations";
+// Service code is written in Postgres-flavoured SQL ($1 params, now(), = ANY($1::int[]), FOR UPDATE).
+// `translate()` below rewrites those few constructs for SQLite so queries stay readable.
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+
+/** The slice of Cloudflare's D1 API used here (avoids pulling workers-types' globals into DOM code). */
+interface D1Database {
+  prepare(sql: string): { bind(...values: unknown[]): { all<T>(): Promise<{ results: T[] }> } };
+}
 
 export interface Queryable {
   /** One parameterised statement ($1, $2…). */
@@ -16,102 +19,57 @@ export interface Queryable {
 }
 
 export interface Db extends Queryable {
-  /** Runs `fn` in a transaction; rolls back if it throws. */
+  /**
+   * Runs `fn` against the database. D1 has no interactive transactions, so this is NOT atomic:
+   * writes apply immediately and are not rolled back if `fn` throws. Validate before writing.
+   */
   tx<T>(fn: (q: Queryable) => Promise<T>): Promise<T>;
-  readonly kind: "postgres" | "pglite";
 }
 
-const globalForDb = globalThis as unknown as { __ppDb?: Promise<Db> };
+const NOW = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')";
 
-/** The shared, migrated database handle (one per server process). */
-export function db(): Promise<Db> {
-  if (!globalForDb.__ppDb) {
-    globalForDb.__ppDb = open().catch((err) => {
-      globalForDb.__ppDb = undefined; // let the next request try again
-      throw err;
-    });
+/** Postgres-flavoured SQL → SQLite. Only the constructs this codebase uses. */
+export function translate(sql: string): string {
+  return expandAny(sql)
+    .replace(/\bnow\(\)/gi, NOW)
+    .replace(/\s+FOR UPDATE(?:\s+OF\s+\w+)?/gi, "")
+    .replace(/::\w+(?:\[\])?/g, "")
+    .replace(/\$(\d+)/g, "?$1");
+}
+
+// `= ANY($n::int[])` → membership in a JSON array parameter (arrays are bound as JSON text).
+function expandAny(sql: string): string {
+  return sql.replace(/=\s*ANY\(\s*(\$\d+)(?:::\w+\[\])?\s*\)/gi, (_m, p: string) => `IN (SELECT value FROM json_each(${p}))`);
+}
+
+const bind = (v: unknown): unknown =>
+  v === undefined ? null : typeof v === "boolean" ? (v ? 1 : 0) : Array.isArray(v) ? JSON.stringify(v) : v;
+
+/** D1 errors for constraint violations → the Postgres code the service layer checks for. */
+function wrapError(err: unknown): never {
+  const msg = err instanceof Error ? err.message : String(err);
+  if (/UNIQUE constraint failed/i.test(msg)) throw Object.assign(err instanceof Error ? err : new Error(msg), { code: "23505" });
+  throw err;
+}
+
+async function run<T>(d1: D1Database, sql: string, params: unknown[]): Promise<T[]> {
+  try {
+    const res = await d1.prepare(translate(sql)).bind(...params.map(bind)).all<T>();
+    return res.results;
+  } catch (err) {
+    return wrapError(err);
   }
-  return globalForDb.__ppDb;
 }
 
-async function open(): Promise<Db> {
-  const url = process.env.DATABASE_URL?.trim();
-  const handle = url ? await openPostgres(url) : await openPglite();
-  await migrate(handle);
-  return handle;
+export async function db(): Promise<Db> {
+  const { env } = await getCloudflareContext({ async: true });
+  const d1 = (env as { DB?: D1Database }).DB;
+  if (!d1) throw new Error("D1 binding `DB` is missing. Check wrangler.jsonc and run the migrations (see docs/DEPLOY_CLOUDFLARE.md).");
+  const q: Queryable = { query: <T,>(sql: string, params: unknown[] = []) => run<T>(d1, sql, params) };
+  return { ...q, tx: (fn) => fn(q) };
 }
 
-async function openPostgres(url: string): Promise<Db & { exec(sql: string): Promise<void> }> {
-  const { Pool } = await import("pg");
-  const pool = new Pool({ connectionString: url, max: 5 });
-  const wrap = (c: { query: (s: string, p?: unknown[]) => Promise<{ rows: unknown[] }> }): Queryable => ({
-    async query<T>(sql: string, params: unknown[] = []) {
-      return (await c.query(sql, params)).rows as T[];
-    },
-  });
-  return {
-    kind: "postgres",
-    ...wrap(pool),
-    async exec(sql: string) {
-      await pool.query(sql);
-    },
-    async tx<T>(fn: (q: Queryable) => Promise<T>) {
-      const client = await pool.connect();
-      try {
-        await client.query("BEGIN");
-        const out = await fn(wrap(client));
-        await client.query("COMMIT");
-        return out;
-      } catch (err) {
-        await client.query("ROLLBACK").catch(() => {});
-        throw err;
-      } finally {
-        client.release();
-      }
-    },
-  };
-}
-
-async function openPglite(): Promise<Db & { exec(sql: string): Promise<void> }> {
-  const { PGlite } = await import("@electric-sql/pglite");
-  const dir = process.env.PGLITE_DIR?.trim() || path.join(process.cwd(), ".data", "pglite");
-  mkdirSync(dir, { recursive: true });
-  const pg = await PGlite.create(dir);
-  type PgliteLike = { query: <T>(s: string, p?: unknown[]) => Promise<{ rows: T[] }> };
-  const wrap = (c: PgliteLike): Queryable => ({
-    async query<T>(sql: string, params: unknown[] = []) {
-      return (await c.query<T>(sql, params)).rows;
-    },
-  });
-  return {
-    kind: "pglite",
-    ...wrap(pg as unknown as PgliteLike),
-    async exec(sql: string) {
-      await pg.exec(sql);
-    },
-    tx<T>(fn: (q: Queryable) => Promise<T>) {
-      return pg.transaction((t) => fn(wrap(t as unknown as PgliteLike)));
-    },
-  };
-}
-
-async function migrate(handle: Db & { exec(sql: string): Promise<void> }) {
-  await handle.exec(
-    "CREATE TABLE IF NOT EXISTS schema_migrations (id integer PRIMARY KEY, name text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())",
-  );
-  await handle.tx(async (q) => {
-    // Serialise migrations if several server instances boot at once.
-    await q.query("SELECT pg_advisory_xact_lock(727201)");
-    const done = new Set((await q.query<{ id: number }>("SELECT id FROM schema_migrations")).map((r) => Number(r.id)));
-    for (const m of MIGRATIONS) {
-      if (done.has(m.id)) continue;
-      for (const stmt of m.statements) await q.query(stmt);
-      await q.query("INSERT INTO schema_migrations (id, name) VALUES ($1, $2)", [m.id, m.name]);
-    }
-  });
-}
-
-/** ISO string for a timestamptz column (drivers return Date objects). */
+/** ISO string for a timestamp column (stored as ISO text). */
 export function iso(v: unknown): string | null {
   if (v == null) return null;
   return v instanceof Date ? v.toISOString() : String(v);

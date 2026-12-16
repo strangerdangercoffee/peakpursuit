@@ -135,6 +135,10 @@ function DepartureRow({ d, onOpen }: { d: Departure; onOpen: () => void }) {
         </div>
         <div className="dep-flags">
           {d.status === "cancelled" && <span className="status-badge status-cancelled">Cancelled</span>}
+          <span className="status-badge status-pending" title={d.referralCode ? `Referral code ${d.referralCode}` : undefined}>
+            {d.clientSource === "partner" ? "Partner client · 10%" : "Our client · 20%"}
+            {d.commission.amount != null ? ` · $${d.commission.amount.toLocaleString("en-US")}` : ""}
+          </span>
           {d.status === "scheduled" && !hasGuide && <span className="status-badge status-cancelled">Needs a guide</span>}
           {d.depositStatus === "processing" && <span className="status-badge status-pending">Deposit clearing</span>}
           {d.depositStatus === "failed" && <span className="status-badge status-cancelled">Deposit failed</span>}

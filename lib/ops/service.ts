@@ -1,11 +1,12 @@
 // Server-only operations logic: scheduled treks ("departures"), the guides
 // assigned to them, and the WhatsApp messages that keep the team informed.
 //
-// Rule of thumb: every change is written in a transaction first, then the WhatsApp
-// messages it implies are sent (an "outbox"), so a slow or failed send never leaves the
-// schedule half-updated. Each message is logged with its outcome and can be retried.
+// Rule of thumb: every change is written first (validate, then write: D1 has no rollback),
+// then the WhatsApp messages it implies are sent (an "outbox"), so a slow or failed send never
+// leaves the schedule half-updated. Each message is logged with its outcome and can be retried.
 import { db, iso, type Queryable } from "@/lib/db";
 import { getTrek } from "@/lib/treks";
+import { matchPartnerCode } from "@/lib/referral";
 import { sendTemplate } from "@/lib/whatsapp/client";
 import {
   CHANGE,
@@ -30,6 +31,9 @@ import type {
   DeliveryReport,
   Departure,
   DepartureStatus,
+  Payout,
+  PayoutState,
+  PayoutTotals,
   MessageRow,
   MessageStatus,
   Position,
@@ -63,7 +67,7 @@ const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice
 type Row = Record<string, unknown>;
 
 const DEP_COLS = `d.id, d.trek_id, d.trek_title, d.start_date, d.end_date, d.client_name, d.group_size, d.meeting,
-  d.team_notes, d.internal_notes, d.contact_email, d.contact_phone, d.status, d.source, d.client_source, d.trip_price_usd, d.deposit_status,
+  d.team_notes, d.internal_notes, d.contact_email, d.contact_phone, d.status, d.source, d.client_source, d.referral_code, d.trip_price_usd, d.deposit_status,
   d.created_at, d.updated_at`;
 
 /** Commission rates: 20% on clients we find, 10% on clients the Nepali partner brings. */
@@ -94,6 +98,7 @@ function mapDeparture(r: Row, team: TeamMember[] = []): Departure {
     status: r.status as DepartureStatus,
     source: r.source as Departure["source"],
     clientSource: r.client_source as ClientSource,
+    referralCode: (r.referral_code as string | null) ?? null,
     tripPriceUsd: r.trip_price_usd == null ? null : Number(r.trip_price_usd),
     commission: commissionFor(String(r.trek_id), Number(r.group_size), r.client_source as ClientSource, r.trip_price_usd == null ? null : Number(r.trip_price_usd)),
     depositStatus: (r.deposit_status as Departure["depositStatus"]) ?? null,
@@ -368,8 +373,14 @@ export async function createDeparture(body: Row, notify: boolean): Promise<{ id:
       [f.trek_id, f.trek_title, f.start_date, f.end_date, f.client_name, f.group_size, f.meeting, f.team_notes, f.internal_notes, f.contact_email, f.contact_phone, f.client_source, f.trip_price_usd],
     );
     const id = Number(r.id);
-    const outbox = staffIds.length ? await assignInTx(q, id, staffIds) : [];
-    return { id, outbox };
+    try {
+      const outbox = staffIds.length ? await assignInTx(q, id, staffIds) : [];
+      return { id, outbox };
+    } catch (err) {
+      // No transaction on D1: undo the insert by hand if the team can't be assigned.
+      await q.query(`DELETE FROM departures WHERE id = $1`, [id]);
+      throw err;
+    }
   });
   return { id, report: await deliver(notify ? outbox : []) };
 }
@@ -784,6 +795,10 @@ export async function recordBooking(b: {
   email: string;
   phone: string;
   notes: string;
+  /** Partner referral code used at checkout, if any (re-checked here). */
+  referralCode?: string;
+  /** What the client paid online, in cents. */
+  depositCents?: number;
   deposit: "paid" | "processing" | "failed";
 }): Promise<void> {
   const d = await db();
@@ -791,13 +806,14 @@ export async function recordBooking(b: {
     await d.query(`UPDATE departures SET deposit_status = 'failed', updated_at = now() WHERE stripe_session_id = $1`, [b.sessionId]);
     return;
   }
+  const referral = matchPartnerCode(b.referralCode);
   const trek = getTrek(b.trekId);
   if (!isDate(b.startDate)) throw new Error(`Booking ${b.sessionId} has no valid start date`);
   const end = addDays(b.startDate, Math.max(1, trek?.days ?? 1) - 1);
   await d.query(
     `INSERT INTO departures (trek_id, trek_title, start_date, end_date, client_name, group_size, contact_email, contact_phone,
-       internal_notes, source, stripe_session_id, deposit_status)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'booking', $10, $11)
+       internal_notes, source, stripe_session_id, deposit_status, client_source, referral_code, deposit_cents)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'booking', $10, $11, $12, $13, $14)
      ON CONFLICT (stripe_session_id) DO UPDATE SET
        deposit_status = CASE WHEN departures.deposit_status = 'paid' THEN 'paid' ELSE EXCLUDED.deposit_status END,
        updated_at = now()`,
@@ -813,6 +829,117 @@ export async function recordBooking(b: {
       b.notes ? `Client's special requests: ${b.notes}` : "",
       b.sessionId,
       b.deposit,
+      referral ? "partner" : "ours",
+      referral,
+      b.depositCents && b.depositCents > 0 ? Math.round(b.depositCents) : null,
     ],
   );
+}
+
+// ── Partner payouts ───────────────────────────────────────────────────────
+//
+// We collect the online deposit; the partner collects the balance on arrival. So per booking:
+//   net = deposit collected − commission on the full trip price   (20% ours / 10% partner's)
+// A payout becomes "due" once the trek has started (so a cancelled or refunded deposit is
+// never wired out early), is approved by a person (which freezes the figures), then marked
+// sent with the bank's wire reference. Nothing here moves money: it is bank-agnostic.
+
+const PAYOUT_SELECT = `SELECT d.id, d.trek_id, d.trek_title, d.start_date, d.client_name, d.group_size, d.status, d.client_source,
+    d.referral_code, d.trip_price_usd, d.deposit_cents, d.payout_status, d.payout_commission_cents, d.payout_net_cents,
+    d.payout_reference, d.payout_approved_at, d.payout_sent_at
+  FROM departures d WHERE d.deposit_status = 'paid' AND d.deposit_cents > 0`;
+
+function mapPayout(r: Row): Payout {
+  const source = r.client_source as ClientSource;
+  const deposit = Number(r.deposit_cents);
+  const c = commissionFor(String(r.trek_id), Number(r.group_size), source, r.trip_price_usd == null ? null : Number(r.trip_price_usd));
+  const frozen = r.payout_status !== "open" && r.payout_net_cents != null;
+  const commissionCents = frozen ? Number(r.payout_commission_cents) : c.base == null ? null : Math.round(c.base * c.rate * 100);
+  const netCents = frozen ? Number(r.payout_net_cents) : commissionCents == null ? null : deposit - commissionCents;
+  let state: PayoutState;
+  if (r.status === "cancelled") state = "cancelled";
+  else if (r.payout_status === "sent") state = "sent";
+  else if (r.payout_status === "approved") state = "approved";
+  else if (netCents == null) state = "needs_price";
+  else if (String(r.start_date) > todayNepal()) state = "upcoming";
+  else state = "due";
+  return {
+    departureId: Number(r.id),
+    trekTitle: String(r.trek_title),
+    clientName: String(r.client_name),
+    groupSize: Number(r.group_size),
+    startDate: String(r.start_date),
+    clientSource: source,
+    referralCode: (r.referral_code as string | null) ?? null,
+    depositCents: deposit,
+    commissionRate: c.rate,
+    commissionCents,
+    netCents,
+    state,
+    reference: String(r.payout_reference),
+    approvedAt: iso(r.payout_approved_at),
+    sentAt: iso(r.payout_sent_at),
+  };
+}
+
+export async function listPayouts(): Promise<{ payouts: Payout[]; totals: PayoutTotals }> {
+  const rows = await (await db()).query(`${PAYOUT_SELECT} ORDER BY d.start_date DESC, d.id DESC LIMIT 1000`);
+  const payouts = rows.map(mapPayout);
+  const totals: PayoutTotals = { dueCents: 0, approvedCents: 0, owedToUsCents: 0 };
+  for (const p of payouts) {
+    if (p.netCents == null || (p.state !== "due" && p.state !== "approved")) continue;
+    if (p.netCents < 0) totals.owedToUsCents += -p.netCents;
+    else if (p.state === "due") totals.dueCents += p.netCents;
+    else totals.approvedCents += p.netCents;
+  }
+  return { payouts, totals };
+}
+
+export async function updatePayout(departureId: number, body: Row): Promise<void> {
+  const action = body.action;
+  await (await db()).tx(async (q) => {
+    const [r] = await q.query(`${PAYOUT_SELECT} AND d.id = $1 FOR UPDATE OF d`, [departureId]);
+    if (!r) throw notFound("Payout");
+    const p = mapPayout(r);
+    if (action === "approve") {
+      if (p.state === "needs_price") throw bad("Add the trip price on the trek first, so the commission can be worked out.");
+      if (p.state === "upcoming") throw bad("This trek hasn't started yet. Payouts open on the start date.");
+      if (p.state !== "due") throw bad("This payout can't be approved right now.");
+      await q.query(
+        `UPDATE departures SET payout_status = 'approved', payout_commission_cents = $2, payout_net_cents = $3, payout_approved_at = now() WHERE id = $1`,
+        [departureId, p.commissionCents, p.netCents],
+      );
+    } else if (action === "reopen") {
+      if (p.state !== "approved") throw bad("Only an approved payout that hasn't been sent can be reopened.");
+      await q.query(
+        `UPDATE departures SET payout_status = 'open', payout_commission_cents = NULL, payout_net_cents = NULL, payout_approved_at = NULL WHERE id = $1`,
+        [departureId],
+      );
+    } else if (action === "sent") {
+      if (p.state !== "approved") throw bad("Approve the payout before marking it sent.");
+      await q.query(`UPDATE departures SET payout_status = 'sent', payout_reference = $2, payout_sent_at = now() WHERE id = $1`, [
+        departureId,
+        str(body.reference, 120),
+      ]);
+    } else {
+      throw bad("Unknown action.");
+    }
+  });
+}
+
+const csvCell = (v: string | number) => {
+  const s = String(v);
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+/** CSV of approved, unsent payouts the partner is owed: the list to wire from whichever bank you use. */
+export async function payoutsCsv(): Promise<string> {
+  const { payouts } = await listPayouts();
+  const usd = (cents: number) => (cents / 100).toFixed(2);
+  const rows = payouts.filter((p) => p.state === "approved" && (p.netCents ?? 0) > 0);
+  const head = ["Booking ID", "Trek", "Client", "Start date", "Deposit collected (USD)", "Commission rate", "Commission (USD)", "Amount to wire (USD)", "Wire reference"];
+  const lines = [head, ...rows.map((p) => [p.departureId, p.trekTitle, p.clientName, p.startDate, usd(p.depositCents), `${p.commissionRate * 100}%`, usd(p.commissionCents ?? 0), usd(p.netCents ?? 0), ""])];
+  const total = rows.reduce((n, p) => n + (p.netCents ?? 0), 0);
+  lines.push(["", "", "", "", "", "", "TOTAL", usd(total), ""]);
+  return lines.map((l) => l.map(csvCell).join(",")).join("\n") + "\n";
 }

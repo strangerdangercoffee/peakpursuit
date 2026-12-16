@@ -33,8 +33,8 @@ export function generateStaticParams() {
   return ALL_TREKS.filter(hasTrekPage).map((t) => ({ slug: trekSlug(t) }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const t = getTrekBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const t = getTrekBySlug((await params).slug);
   if (!t) return {};
   const region = getRegion(t.region);
   // Add "Trek" unless the name already says what kind of trip it is.
@@ -65,8 +65,8 @@ function jsonLd(data: unknown) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };
 }
 
-export default function TrekPage({ params }: { params: { slug: string } }) {
-  const t = getTrekBySlug(params.slug);
+export default async function TrekPage({ params }: { params: Promise<{ slug: string }> }) {
+  const t = getTrekBySlug((await params).slug);
   if (!t || !hasTrekPage(t)) notFound();
 
   const region = getRegion(t.region);

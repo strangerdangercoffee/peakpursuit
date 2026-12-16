@@ -8,15 +8,17 @@ import { api } from "./_lib/api";
 import SchedulePanel from "./_components/SchedulePanel";
 import TeamPanel from "./_components/TeamPanel";
 import MessagesPanel from "./_components/MessagesPanel";
+import PayoutsPanel from "./_components/PayoutsPanel";
 import SettingsPanel from "./_components/SettingsPanel";
 import DepartureDrawer from "./_components/DepartureDrawer";
 import { PortalContext, type Toast } from "./_components/context";
 
-type PanelId = "schedule" | "team" | "messages" | "settings";
+type PanelId = "schedule" | "team" | "payouts" | "messages" | "settings";
 
 const NAV: { id: PanelId; icon: IconName; label: string }[] = [
   { id: "schedule", icon: "calendar", label: "Scheduled treks" },
   { id: "team", icon: "team", label: "Guides" },
+  { id: "payouts", icon: "bank", label: "Partner payouts" },
   { id: "messages", icon: "chat", label: "WhatsApp messages" },
   { id: "settings", icon: "settings", label: "WhatsApp setup" },
 ];
@@ -207,6 +209,7 @@ function Portal({ live, onSignOut }: { live: boolean; onSignOut: () => void }) {
           <main className="admin-content">
             {panel === "schedule" && <SchedulePanel />}
             {panel === "team" && <TeamPanel />}
+            {panel === "payouts" && <PayoutsPanel />}
             {panel === "messages" && <MessagesPanel />}
             {panel === "settings" && <SettingsPanel />}
           </main>

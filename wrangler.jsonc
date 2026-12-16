@@ -1,0 +1,29 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "peakpursuit",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2025-09-01",
+	// nodejs_compat is required for node:crypto (admin sessions, webhook signatures) and `pg`.
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"d1_databases": [
+		{
+			// The code reads this binding as env.DB. Don't rename it.
+			"binding": "DB",
+			"database_name": "peakpursuit",
+			"database_id": "c61eee4b-4b98-407d-9429-7b7db98e5c23",
+			"migrations_dir": "migrations"
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+	// Non-secret config can go in "vars". Secrets (ADMIN_PASSWORD, STRIPE_*, WHATSAPP_*)
+	// are set with `wrangler secret put` or in the Cloudflare dashboard. See docs/DEPLOY_CLOUDFLARE.md.
+}

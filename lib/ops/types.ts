@@ -49,6 +49,8 @@ export interface Departure {
   status: DepartureStatus;
   source: "admin" | "booking";
   clientSource: ClientSource;
+  /** Partner referral code the client booked with, if any. */
+  referralCode: string | null;
   /** Total trip price in USD as agreed; null until entered. */
   tripPriceUsd: number | null;
   commission: Commission;
@@ -108,4 +110,40 @@ export interface Commission {
   /** True when the base is the published price × group size rather than an entered price. */
   estimated: boolean;
   amount: number | null;
+}
+
+export type PayoutState = "upcoming" | "needs_price" | "due" | "approved" | "sent" | "cancelled";
+
+/**
+ * What we settle with the Nepali partner for one booking. The client's online deposit is held
+ * by us and the partner collects the balance on arrival, so:
+ *   net = deposit collected − our commission on the whole trip price.
+ * Positive: we owe the partner that much. Negative: the partner owes us.
+ */
+export interface Payout {
+  departureId: number;
+  trekTitle: string;
+  clientName: string;
+  groupSize: number;
+  startDate: string;
+  clientSource: ClientSource;
+  referralCode: string | null;
+  depositCents: number;
+  commissionRate: number;
+  /** Null until there's a trip price (entered, or the catalogue price) to work from. */
+  commissionCents: number | null;
+  netCents: number | null;
+  state: PayoutState;
+  reference: string;
+  approvedAt: string | null;
+  sentAt: string | null;
+}
+
+export interface PayoutTotals {
+  /** Ready to approve and wire (positive nets only). */
+  dueCents: number;
+  /** Approved, waiting to be wired. */
+  approvedCents: number;
+  /** Partner owes us on bookings that are due or approved. */
+  owedToUsCents: number;
 }

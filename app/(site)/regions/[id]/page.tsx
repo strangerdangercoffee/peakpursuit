@@ -18,8 +18,8 @@ export function generateStaticParams() {
   return REGION_PAGES_LIVE.map((id) => ({ id }));
 }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
-  const r = getRegionPage(params.id);
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const r = getRegionPage((await params).id);
   if (!r) return {};
   return {
     title: `${regionHeading(r)}: treks, when to go and permits | Peak Pursuit`,
@@ -27,8 +27,8 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   };
 }
 
-export default function RegionPage({ params }: { params: { id: string } }) {
-  const r = getRegionPage(params.id);
+export default async function RegionPage({ params }: { params: Promise<{ id: string }> }) {
+  const r = getRegionPage((await params).id);
   if (!r) notFound();
   const treks = ALL_TREKS.filter((t) => t.region === r.id);
   const days = treks.map((t) => t.days);

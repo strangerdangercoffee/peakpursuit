@@ -2,7 +2,7 @@
 
 Himalayan trekking company website (Nepal, Tibet, Bhutan), built with **Next.js 14 (App Router)**, **TypeScript**, and **Tailwind CSS**.
 
-This is a rewrite of the original static multi-page HTML site. Structure and functionality are preserved; styling now runs through the Tailwind pipeline (design tokens live in the Tailwind theme, shared component classes in `app/globals.css`). The trek catalogue is static data in `data/treks/`. Server routes under `app/api/` handle booking payments (Stripe, see **Payments**) and the operations portal at `/admin`, which stores scheduled treks, guides/porters and WhatsApp messages in Postgres (see **Operations portal**).
+This is a rewrite of the original static multi-page HTML site. Structure and functionality are preserved; styling now runs through the Tailwind pipeline (design tokens live in the Tailwind theme, shared component classes in `app/globals.css`). The trek catalogue is static data in `data/treks/`. Server routes under `app/api/` handle booking payments (Stripe, see **Payments**) and the operations portal at `/admin`, which stores scheduled treks, guides/porters and WhatsApp messages in Cloudflare D1 (see **Operations portal**).
 
 ## Brand
 
@@ -46,7 +46,7 @@ data/treks/             Trek catalogue: one file per region (types.ts has the sc
 lib/treks.ts            Catalogue helpers (difficulty, lookups, formatting)
 lib/pricing.ts          Deposit / bank-discount rules shared by the booking page and the server
 lib/stripe.ts           Server-only Stripe client helpers
-lib/db/                 Postgres access (pg, or embedded PGlite when DATABASE_URL is unset) + migrations
+lib/db/                 D1 (SQLite) access; schema in migrations/*.sql
 lib/ops/                Scheduling, assignments, notifications (service.ts) and shared types
 lib/whatsapp/           English message templates (templates.ts) and the Meta Cloud API client
 lib/auth.ts             Admin password sign-in + session cookie
@@ -89,7 +89,7 @@ What triggers a message (unless "Message the team" is unticked in the trek drawe
 
 Guides answer with the buttons "म जान सक्छु" / "म जान सक्दिनँ" (I can go / I can't go); the webhook records it as Confirmed / Can't go on their assignment. Internal notes and client contact details are never sent.
 
-**Database.** With `DATABASE_URL` unset, an embedded Postgres (PGlite) lives in `./.data/pglite` (git-ignored) — nothing to install. For production set `DATABASE_URL` to a hosted Postgres; tables are created automatically on first request (`lib/db/migrations.ts`, append-only). PGlite is single-process: fine for `npm run dev`, but use real Postgres when deployed.
+**Database.** Cloudflare D1 (SQLite), bound as `DB`. Run `npm run db:migrate:local` once before `npm run dev` (creates a local database in `.wrangler/`); production migrations run in CI. See `docs/DEPLOY_CLOUDFLARE.md`.
 
 **WhatsApp.** Until `WHATSAPP_TOKEN` and `WHATSAPP_PHONE_NUMBER_ID` are set, messages are logged ("Logged only") but not delivered. To go live:
 
@@ -101,4 +101,6 @@ Guides answer with the buttons "म जान सक्छु" / "म जान 
 
 Templates are filed under `en` by default — `WHATSAPP_TEMPLATE_LANGUAGE` overrides it. Editing an approved template's wording means bumping its `_v2` name in `lib/whatsapp/templates.ts` and resubmitting.
 
-**Commission** — each scheduled trek records who found the client: 20% on clients we find, 10% on clients the Nepali partner brings. Enter the total trip price (USD) on the trek; if blank, the amount is estimated from the published price × group size. Website bookings count as ours.
+**Commission** — each scheduled trek records who found the client: 20% on clients we find, 10% on clients the Nepali partner brings. Enter the total trip price (USD) on the trek; if blank, the amount is estimated from the published price × group size. Website bookings count as ours unless the client used a partner referral code: set `PARTNER_REFERRAL_CODES` (comma-separated) and the partner shares either the code or the link `/book?ref=CODE`; those bookings are logged as partner clients (10%) automatically. Codes and share links are listed under WhatsApp setup in the admin portal.
+
+**Partner payouts** (admin → Partner payouts) — we hold the online deposit and the partner collects the balance on arrival, so each booking settles as *deposit collected − our commission on the full trip price* (a negative result means the partner owes us). A payout opens on the trek's start date, is approved by a person (freezing the figures), then marked sent with the bank's wire reference. "Download wire list" exports approved payouts as a CSV for whichever bank is used; nothing moves money automatically, so the banking provider can be chosen later (a Mercury/Wise API call can be added behind the Approve step).

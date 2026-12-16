@@ -24,6 +24,8 @@ async function schedule(s: Stripe.Checkout.Session, deposit: "paid" | "processin
     email: s.customer_details?.email ?? s.customer_email ?? "",
     phone: m.contact_phone ?? "",
     notes: m.special_requests ?? "",
+    referralCode: m.referral_code ?? "",
+    depositCents: Number(m.deposit_charged_cents) || s.amount_total || 0,
     deposit,
   });
 }

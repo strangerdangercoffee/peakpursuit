@@ -7,8 +7,8 @@
 ## Stack
 
 Next.js 14 (App Router), TypeScript, Tailwind CSS. Trek catalogue is static data; the operations
-portal (`app/admin/`, `app/api/admin/`) stores data in Postgres via `lib/db` (embedded PGlite in
-`.data/` when `DATABASE_URL` is unset). Public pages live under `app/(site)/`. See `README.md`
+portal (`app/admin/`, `app/api/admin/`) stores data in Cloudflare D1 (SQLite) via `lib/db`
+(schema in `migrations/*.sql`; deploy notes in `docs/DEPLOY_CLOUDFLARE.md`). Public pages live under `app/(site)/`. See `README.md`
 for the full route map and structure.
 
 ## Verify commands

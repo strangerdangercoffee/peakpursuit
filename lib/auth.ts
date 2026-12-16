@@ -46,9 +46,9 @@ export function clearSession(res: NextResponse): NextResponse {
   return res;
 }
 
-export function isAdmin(): boolean {
+export async function isAdmin(): Promise<boolean> {
   if (!adminConfigured()) return false;
-  const raw = cookies().get(COOKIE)?.value ?? "";
+  const raw = (await cookies()).get(COOKIE)?.value ?? "";
   const [exp, sig] = raw.split(".");
   if (!exp || !sig || !safeEqual(sig, sign(exp))) return false;
   return Number(exp) * 1000 > Date.now();
@@ -60,7 +60,7 @@ export function isAdmin(): boolean {
  */
 export function adminRoute<A extends unknown[]>(fn: (...args: A) => Promise<unknown>) {
   return async (...args: A): Promise<NextResponse> => {
-    if (!isAdmin()) return NextResponse.json({ error: "Please sign in again." }, { status: 401 });
+    if (!(await isAdmin())) return NextResponse.json({ error: "Please sign in again." }, { status: 401 });
     try {
       const out = await fn(...args);
       return NextResponse.json(out ?? { ok: true });

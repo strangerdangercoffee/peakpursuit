@@ -118,6 +118,7 @@ interface BookingDraft {
   specialReqs: string;
   termsChecked: boolean;
   payMethod: PayMethod;
+  referralCode?: string;
 }
 
 function fmtMoney(n: number): string {
@@ -173,6 +174,8 @@ function BookInner() {
   const [payMethod, setPayMethod] = useState<PayMethod>("card");
   const [submitting, setSubmitting] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
+  // Partner referral code: pre-filled from /book?ref=CODE, or typed by a returning client.
+  const [referralCode, setReferralCode] = useState(() => (sp.get("ref") ?? "").slice(0, 40));
 
   // ── Derived totals — same rules the server uses to charge (lib/pricing.ts) ──
   const depositPct = Math.round(DEPOSIT_RATE * 100);
@@ -324,7 +327,7 @@ function BookInner() {
   function saveDraft() {
     const draft: BookingDraft = {
       date, groupSize, selectedGear, privateGuide, addons, firstName, lastName, email, phone,
-      nationality, experience, medical, insurance, specialReqs, termsChecked, payMethod,
+      nationality, experience, medical, insurance, specialReqs, termsChecked, payMethod, referralCode,
     };
     try {
       sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
@@ -360,6 +363,7 @@ function BookInner() {
       setSpecialReqs(d.specialReqs ?? "");
       setTermsChecked(d.termsChecked === true);
       if (d.payMethod === "card" || d.payMethod === "bank") setPayMethod(d.payMethod);
+      if (typeof d.referralCode === "string") setReferralCode(d.referralCode);
       setCurrentStep(5);
       sessionStorage.removeItem(DRAFT_KEY);
     } catch {
@@ -388,6 +392,7 @@ function BookInner() {
           privateGuide,
           addons,
           method: payMethod,
+          referralCode: referralCode.trim(),
           contact: { firstName, lastName, email, phone, nationality, experience, insurance, specialRequests: specialReqs },
         }),
       });
@@ -852,6 +857,18 @@ function BookInner() {
                   Contact us and we&apos;ll put together a quote — there&apos;s nothing to pay online yet.
                 </div>
               )}
+
+              <label className="field" style={{ marginBottom: "1.25rem", display: "block" }}>
+                <span>Referral code (optional)</span>
+                <input
+                  className="form-input"
+                  value={referralCode}
+                  onChange={(e) => setReferralCode(e.target.value)}
+                  placeholder="Booking with a partner? Enter their code"
+                  autoCapitalize="characters"
+                  autoComplete="off"
+                />
+              </label>
 
               <div className="info-box info-box-green" style={{ marginBottom: "1.25rem" }}>
                 <div className="info-box-title"><Icon name="lock" /> Secure Payment via Stripe</div>

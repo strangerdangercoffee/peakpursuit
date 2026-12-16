@@ -45,6 +45,7 @@ export default function SettingsPanel() {
   const [submitting, setSubmitting] = useState(false);
   const [results, setResults] = useState<{ name: string; ok: boolean; message: string }[] | null>(null);
   const [origin, setOrigin] = useState("");
+  const [codes, setCodes] = useState<string[] | null>(null);
 
   const load = () =>
     api<Status>("whatsapp").then(
@@ -54,6 +55,7 @@ export default function SettingsPanel() {
   useEffect(() => {
     void load();
     setOrigin(window.location.origin);
+    api<{ codes: string[] }>("referral").then((r) => setCodes(r.codes), () => setCodes([]));
   }, []);
 
   async function submit() {
@@ -103,6 +105,22 @@ export default function SettingsPanel() {
               In your Meta app → WhatsApp → Configuration, set the callback URL to <code>{origin}/api/whatsapp/webhook</code>, use your <code>WHATSAPP_VERIFY_TOKEN</code>, and
               subscribe to the <code>messages</code> field. It has to be a public https address, so this works once the site is deployed (or through a tunnel such as ngrok).
             </p>
+          </div>
+
+          <div className="admin-card settings-card">
+            <h3>Partner referral codes</h3>
+            <p className="muted">
+              Clients we find pay us 20% commission; the Nepali partner&apos;s own clients pay 10%. A booking made with one of these codes (typed at checkout, or through the
+              link below) is logged automatically as a partner client. Set the codes in <code>PARTNER_REFERRAL_CODES</code> (comma-separated).
+            </p>
+            {codes && codes.length === 0 && <p className="muted">No codes set yet.</p>}
+            <ul className="env-list">
+              {(codes ?? []).map((c) => (
+                <li key={c} className="ok">
+                  <code>{c}</code> — share link: <code>{origin}/book?ref={c}</code>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="admin-card settings-card">

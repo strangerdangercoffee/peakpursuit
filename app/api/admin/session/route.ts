@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const admin = isAdmin();
+  const admin = await isAdmin();
   return NextResponse.json({ admin, configured: adminConfigured(), whatsappLive: admin ? whatsappConfig().live : null });
 }
 

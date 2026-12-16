@@ -22,8 +22,8 @@ async function lookup(sessionId: string | undefined): Promise<Outcome> {
   }
 }
 
-export default async function BookingSuccess({ searchParams }: { searchParams: { session_id?: string } }) {
-  const { state, session } = await lookup(searchParams.session_id);
+export default async function BookingSuccess({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
+  const { state, session } = await lookup((await searchParams).session_id);
   const m = session?.metadata ?? {};
   const charged = Number(m.deposit_charged_cents);
   const balance = Number(m.balance_on_arrival_cents);

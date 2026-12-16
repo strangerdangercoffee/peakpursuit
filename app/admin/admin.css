@@ -288,3 +288,13 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   .msg-when { grid-column: 2 / -1; }
   .msg-body, .msg-error { padding-left: 0.75rem; }
 }
+
+/* Partner payouts */
+.payout-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+.payout-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem; align-items: center; padding: 0.9rem 1.1rem; }
+.payout-main { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.payout-main .linklike { text-align: left; text-decoration: none; }
+.payout-amount { display: flex; flex-direction: column; align-items: flex-end; font-size: 1.05rem; }
+.payout-amount small { color: var(--stone); font-size: 0.72rem; }
+.payout-actions { display: flex; flex-direction: column; gap: 0.4rem; align-items: stretch; min-width: 9.5rem; }
+@media (max-width: 720px) { .payout-row { grid-template-columns: 1fr; } .payout-amount { align-items: flex-start; } .payout-actions { flex-direction: row; flex-wrap: wrap; align-items: center; } }
