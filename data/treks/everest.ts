@@ -2313,7 +2313,7 @@ export const treks: Trek[] = [
   {
     "id": "chola",
     "region": "everest",
-    "title": "Cho La Pass & EBC",
+    "title": "Cho La Pass and Everest Base Camp",
     "tagline": "Cross the Cho La (5,420 m), a glacier pass that links the Everest Base Camp trail with the Gokyo lakes.",
     "difficulty": "double",
     "tags": [

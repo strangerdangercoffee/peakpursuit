@@ -30,7 +30,7 @@ export const TREK_FAQS: Record<string, Faq[]> = {
     },
     {
       q: "Can I add Everest Base Camp?",
-      a: "Yes. The Cho La pass joins Gokyo to the base camp trail. Our [Cho La Pass & EBC](/treks?trek=chola) trek does both, and [Three High Passes](/treks/three-high-passes) adds Renjo La and Kongma La too.",
+      a: "Yes. The Cho La pass joins Gokyo to the base camp trail. Our [Cho La Pass and Everest Base Camp](/treks/cho-la-pass-and-everest-base-camp) trek does both, and [Three High Passes](/treks/three-high-passes) adds Renjo La and Kongma La too.",
     },
     {
       q: "When is the best time to go?",
@@ -156,6 +156,48 @@ export const TREK_FAQS: Record<string, Faq[]> = {
  * flights, insurance, groups, booking) are added after them from the trek's own data.
  */
 export const TREK_SPECIFIC_FAQS: Record<string, Faq[]> = {
+  "annapurna-poon-hill": [
+    { q: "Is this a good first trek?", a: "Yes. You never sleep higher than 2,860 m and you don't need any trekking experience. Expect 4 to 6 hours of walking a day, with one long climb on stone steps." },
+    { q: "How hard is the climb to Ghorepani?", a: "It's the big day: about 1,300 m up a long stone staircase through Ulleri, 5 to 6 hours of walking. A few weeks of stair practice beforehand makes it much easier." },
+    { q: "How do we get to the start?", a: "You drive from Kathmandu to Pokhara (6 to 7 hours, or fly for an extra cost), then about an hour to Nayapul. At the end, a jeep takes you from Ghandruk back to Pokhara." },
+    { q: "Can I make it longer?", a: "Yes. [Khopra Ridge](/treks/khopra-ridge-and-khayer-lake) and [Annapurna Base Camp](/treks/annapurna-base-camp) start the same way and go further into the mountains." },
+    { q: "When is the best time to go?", a: "October and November and March to May have the clearest sunrises, and the rhododendrons above Ulleri flower in late March and April. Winter mornings are cold but fine for walking. The monsoon is wet, with leeches." },
+  ],
+  "annapurna-mardi-himal": [
+    { q: "How fit do I need to be?", a: "Fit enough for 4 to 7 hours a day, with steep climbs through the forest. It can be a first trek if you train on hills or stairs for a few weeks beforehand." },
+    { q: "How is it different from Annapurna Base Camp?", a: "Annapurna Base Camp follows the river into the Sanctuary. Mardi Himal stays high on the ridge to the east, with fewer people and simpler lodges, and a closer view of Machhapuchhre." },
+    { q: "Do we go to Mardi Himal Base Camp?", a: "We plan for the Upper Viewpoint at about 4,200 m. If you feel well and the weather is good, your guide may continue toward base camp." },
+    { q: "How do we get to the start?", a: "You drive from Kathmandu to Pokhara (6 to 7 hours, or fly for an extra cost), then about an hour to Kande. At the end you walk down to Siding and drive back to Pokhara." },
+    { q: "When is the best time to go?", a: "Mid-October to November and March to early May have the clearest views of Machhapuchhre. The ridge is cold and often snowy from December to February, and cloudy in the monsoon." },
+  ],
+  "annapurna-khopra-ridge": [
+    { q: "How fit do I need to be?", a: "Fit enough for 5 to 7 hours of steady climbing on several days, and you should have done a multi-day trek before. The long descent to Swanta is hard on the knees." },
+    { q: "What are community lodges?", a: "The lodges on the ridge are owned and run by local villages, and their income pays for community projects such as schools. They're small and simple, so we book them ahead." },
+    { q: "Do I have to go to Khayer Lake?", a: "No, it's optional: an 8 to 9 hour round trip from Khopra Danda. You can rest at the lodge instead." },
+    { q: "How do we get to the start?", a: "You drive from Kathmandu to Pokhara (6 to 7 hours, or fly for an extra cost), then about an hour and a half to Nayapul. At the end you walk down to Tikhedhunga and drive back to Pokhara." },
+    { q: "When is the best time to go?", a: "Late September to November and March to May. The ridge can be snowbound in winter, and Khayer Lake may still be partly frozen in early spring. We don't recommend the monsoon." },
+  ],
+  "annapurna-base-camp": [
+    { q: "How fit do I need to be?", a: "Fit enough for 5 to 7 hours a day on steep stone steps, ten days in a row. Training with stairs and a light pack helps more than running. You don't need any technical experience." },
+    { q: "Do we sleep at Annapurna Base Camp?", a: "Yes, on day 8, after a night at Machhapuchhre Base Camp. You watch sunrise on the peaks the next morning before heading down." },
+    { q: "Are there hot springs?", a: "Yes, at Jhinu Danda on day 10, a short walk below the village by the river." },
+    { q: "How do we get to the start?", a: "You drive from Kathmandu to Pokhara (6 to 7 hours, or fly for an extra cost), then about an hour and a half to Nayapul. You walk back out to Nayapul at the end and drive to Pokhara." },
+    { q: "When is the best time to go?", a: "October and November for the clearest air, and March to May for warmer days and rhododendrons. The Sanctuary is cold, with avalanche risk, in winter and early spring, and wet in the monsoon." },
+  ],
+  "annapurna-circuit": [
+    { q: "How fit do I need to be?", a: "Strong fitness and some trekking at altitude before. You'll walk 5 to 7 hours a day for ten days, plus a pass day of 9 to 11 hours that starts before dawn." },
+    { q: "Is the Circuit still worth doing with the new roads?", a: "Yes. A jeep road now follows much of the valley, so we drive the first leg to Jagat and the last from Jomsom, and walk footpaths and the high route through Ghyaru and Ngawal in between. Manang to Muktinath, over Thorong La, is still all on foot." },
+    { q: "How hard is the Thorong La day?", a: "It's the longest day: 9 to 11 hours from Thorong Phedi, climbing about 1,000 m to the pass in the dark and cold, then dropping about 1,600 m to Muktinath." },
+    { q: "How do we get back?", a: "From Jomsom we fly to Pokhara when flights are running (about 20 minutes), or drive by jeep, which takes a full day." },
+    { q: "When is the best time to go?", a: "October to mid-November is the most settled. Late March to May is also good, though Thorong La can hold snow into April. We don't cross the pass in winter or the monsoon." },
+  ],
+  "annapurna-tilicho-lake": [
+    { q: "How fit do I need to be?", a: "Very fit, with trekking above 4,000 m behind you. Several days are 6 to 9 hours, the lake day is about 8 hours above 4,000 m, and the Thorong La day is longer still." },
+    { q: "How is it different from the classic Circuit?", a: "It adds two days: a detour from Manang through the quiet Khangsar valley to Tilicho Lake (4,919 m), rejoining the main trail at Yak Kharka before Thorong La." },
+    { q: "How hard is the Tilicho Lake day?", a: "A 7 to 8 hour round trip from base camp, climbing about 770 m above 4,000 m. The wind picks up after midday, so we start early." },
+    { q: "How do we get back?", a: "From Jomsom we fly to Pokhara when flights are running (about 20 minutes), or drive by jeep, which takes a full day." },
+    { q: "When is the best time to go?", a: "October to mid-November is the most settled. April and May are possible, but the trail to the lake may still hold snow in April. We don't recommend winter or the monsoon." },
+  ],
   kalapathar: [
     { q: "How fit do I need to be?", a: "Fit enough for 5 to 7 hours of walking on most days. You don't need climbing skills, but you climb Kalapathar in the dark at over 5,000 m, so trekking at altitude before helps." },
     { q: "How is this different from the Everest Base Camp trek?", a: "It's the same route, a day shorter. You visit base camp on day 9, climb Kalapathar for sunrise on day 10 and walk back through Pheriche. [Everest Base Camp](/treks/everest-base-camp) has an extra night in Namche." },

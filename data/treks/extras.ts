@@ -28,6 +28,156 @@ export interface TrekExtras {
 }
 
 export const TREK_EXTRAS: Record<string, TrekExtras> = {
+  "annapurna-poon-hill": {
+    headline: "A four-day loop through Gurung villages to the Poon Hill sunrise",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Gentle on altitude",
+        text: "You never sleep higher than Ghorepani (2,860 m), so serious altitude sickness is unusual. Tell your guide about any headache.",
+      },
+      {
+        icon: "headlamp",
+        title: "A careful climb before dawn",
+        text: "The path up Poon Hill is short, steep and cold in the dark. Bring a headlamp and warm layers, and use the handrails on the steps.",
+      },
+      {
+        icon: "poles",
+        title: "Steady on the steps",
+        text: "The stone stairs above Ulleri and down to Ghandruk get slippery in rain and frost. We lend you trekking poles to save your knees.",
+      },
+      {
+        icon: "pin",
+        title: "Help close by",
+        text: "The road is never far: Ghandruk and Nayapul are a jeep ride from Pokhara, and helicopters can reach Ghorepani if needed.",
+      },
+    ],
+  },
+  "annapurna-mardi-himal": {
+    headline: "Up a forested ridge to the foot of Machhapuchhre",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Slow on the ridge",
+        text: "Separate nights at Low Camp (3,000 m) and Badal Danda (3,250 m) before High Camp mean you never gain more than about 500 m between nights.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "The upper ridge is narrow and can be icy. In poor visibility or strong wind, we skip the viewpoint climb.",
+      },
+      {
+        icon: "snowflake",
+        title: "Ready for the cold",
+        text: "Lodges at Badal Danda and High Camp are basic and cold at night. You'll have our heavy-weight down jacket and sleeping bag.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Helicopters can reach the trail in clear weather, so make sure your travel insurance covers trekking up to 4,500 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "annapurna-khopra-ridge": {
+    headline: "A quiet ridge above Ghandruk, with Dhaulagiri across the valley",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Taking the Dobato climb slowly",
+        text: "The day from Tadapani to Dobato is the biggest climb of the trek, about 740 m. Walk slowly, drink plenty and tell your guide how you feel.",
+      },
+      {
+        icon: "warning",
+        title: "Khayer Lake only in good conditions",
+        text: "The lake day climbs about 900 m and back. We only go if the weather and the group are good, and you can stay at the lodge instead.",
+      },
+      {
+        icon: "snowflake",
+        title: "Ready for the cold",
+        text: "The ridge lodges have no heating and little power. You'll have our heavy-weight down jacket and sleeping bag.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Helicopters can reach the trail in clear weather, so make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "annapurna-base-camp": {
+    headline: "Through the Modi Khola gorge into the Annapurna Sanctuary",
+    safety: [
+      {
+        icon: "mountain",
+        title: "A rest day at Deurali",
+        text: "Nights at 2,900 m, 3,230 m and 3,700 m and an extra day at Deurali mean the last climb to base camp is a short morning walk.",
+      },
+      {
+        icon: "warning",
+        title: "Watching for avalanches",
+        text: "After snowfall, slopes above the trail between Himalaya and Machhapuchhre Base Camp can slide. Your guide checks recent snow and may wait at Deurali.",
+      },
+      {
+        icon: "poles",
+        title: "Thousands of steps",
+        text: "The climb to Chomrong and the descent to Bamboo are steep stone stairs. We lend you trekking poles to save your knees.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Helicopters can reach the trail in clear weather, so make sure your travel insurance covers trekking up to 4,500 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "annapurna-circuit": {
+    headline: "Through Manang and over Thorong La to Muktinath",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Two nights in Manang",
+        text: "Two nights in Manang and a spare night at Yak Kharka mean that above 3,000 m you never sleep more than about 500 m higher than the night before.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "Thorong La is cold, windy and exposed. We leave before dawn, and if snow or wind closes in, we wait, using the reserve day.",
+      },
+      {
+        icon: "crampons",
+        title: "Microspikes for the pass",
+        text: "Snow and ice are common on Thorong La. You'll wear the microspikes we lend you.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Helicopters can reach the trail in clear weather, so make sure your travel insurance covers trekking up to 5,500 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "annapurna-tilicho-lake": {
+    headline: "The full Circuit, with a detour to Tilicho Lake",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Climbing slowly to the lake",
+        text: "Two nights in Manang and two at Tilicho Base Camp come before the lake, with a spare night at Yak Kharka before the pass.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "The trail to base camp crosses loose, steep slopes, and the lake day climbs about 770 m. We start early, and your guide turns back if conditions are poor.",
+      },
+      {
+        icon: "crampons",
+        title: "Microspikes for the pass",
+        text: "Snow and ice are common on Thorong La. You'll wear the microspikes we lend you.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Helicopters can reach the trail in clear weather, so make sure your travel insurance covers trekking up to 5,500 m and helicopter evacuation.",
+      },
+    ],
+  },
   kalapathar: {
     headline: "Everest Base Camp, then sunrise over Everest from Kalapathar",
     safety: [

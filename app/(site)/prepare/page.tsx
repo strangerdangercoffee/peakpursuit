@@ -152,7 +152,7 @@ export default function PreparePage() {
                   <div className="day-num">9–11</div>
                   <div>
                     <div className="day-title">High Camp Zone (4,500–5,364m)</div>
-                    <div className="day-detail">Lobuche. Gorak Shep. Thin air, cold nights (-15°C possible), stunning silence. Your guide monitors you daily for AMS symptoms. The EBC approach crosses glacier moraine — slow, methodical, exhilarating. Base Camp itself is anticlimactic for some — but Kalapathar sunrise never disappoints.</div>
+                    <div className="day-detail">Lobuche. Gorak Shep. Thin air, cold nights (-15°C possible), stunning silence. Your guide monitors you daily for AMS symptoms. The Everest Base Camp approach crosses glacier moraine — slow, methodical, exhilarating. Base Camp itself is anticlimactic for some — but Kalapathar sunrise never disappoints.</div>
                   </div>
                 </div>
                 <div className="day-card">
@@ -180,7 +180,7 @@ export default function PreparePage() {
                 </p>
 
                 <div className="tab-nav">
-                  <button className={`tab-btn${tab === "standard" ? " active" : ""}`} onClick={() => setTab("standard")}>Standard EBC</button>
+                  <button className={`tab-btn${tab === "standard" ? " active" : ""}`} onClick={() => setTab("standard")}>Everest Base Camp</button>
                   <button className={`tab-btn${tab === "technical" ? " active" : ""}`} onClick={() => setTab("technical")}>Peak Climbing Add-ons</button>
                   <button className={`tab-btn${tab === "cultural" ? " active" : ""}`} onClick={() => setTab("cultural")}>Cultural Trek</button>
                 </div>
@@ -359,7 +359,7 @@ export default function PreparePage() {
                   <div className="info-box info-box-green">
                     <div className="info-box-title">Who Should Consider Diamox</div>
                     • History of altitude sickness<br />
-                    • Fast ascent itinerary (14 days to EBC)<br />
+                    • Fast ascent itinerary (14 days to Everest Base Camp)<br />
                     • Individual susceptibility (genetics)<br />
                     • Peace of mind on your once-in-a-lifetime trek
                   </div>
@@ -384,7 +384,7 @@ export default function PreparePage() {
               {/* Insurance */}
               <div className="section-card" id="insurance">
                 <h2 className="section-card-title">Travel Insurance — Non-Negotiable</h2>
-                <p className="section-card-lead">Travel insurance with helicopter evacuation coverage is <strong>mandatory</strong> for all Peak Pursuit treks above 5,000m. A helicopter rescue from EBC costs $5,000–$15,000+ without insurance. This is not optional.</p>
+                <p className="section-card-lead">Travel insurance with helicopter evacuation coverage is <strong>mandatory</strong> for all Peak Pursuit treks above 5,000m. A helicopter rescue from Everest Base Camp costs $5,000–$15,000+ without insurance. This is not optional.</p>
 
                 <div className="info-box info-box-red" style={{ marginBottom: "2rem" }}>
                   <div className="info-box-title">Why Helicopter Evac Coverage Matters</div>
@@ -454,7 +454,7 @@ export default function PreparePage() {
                     <div className="altitude-bar-value">5–6 hrs/day</div>
                   </div>
                   <div className="altitude-bar">
-                    <div className="altitude-bar-label">Challenging treks (like EBC)</div>
+                    <div className="altitude-bar-label">Challenging treks (like Everest Base Camp)</div>
                     <div className="altitude-bar-track"><div className="altitude-bar-fill" style={{ width: "75%" }} /></div>
                     <div className="altitude-bar-value">6–8 hrs/day</div>
                   </div>
@@ -526,7 +526,7 @@ export default function PreparePage() {
                   </div>
                   <div className="info-box info-box-green">
                     <div className="info-box-title">Sagarmatha National Park Permit</div>
-                    Required for all EBC-region treks. Entry to the national park.<br /><br />
+                    Required for all Everest region treks. Entry to the national park.<br /><br />
                     <strong>Cost:</strong> ~$30 USD (included in your Peak Pursuit package)
                   </div>
                   <div className="info-box">

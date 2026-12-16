@@ -4,7 +4,7 @@
 // approximate). The route LINE joins villages in straight segments, so it is approximate:
 // replace `path` with a real GPS track (GPX from Raj's phone, or OpenStreetMap) before launch.
 
-import { KHUMBU, REGION_MAPS } from "./regionRoutes";
+import { KHUMBU, REGION_MAPS, type MapPlace } from "./regionRoutes";
 import { ALL_TREKS } from "./index";
 
 export type StopKind = "start" | "overnight" | "highlight";
@@ -58,12 +58,20 @@ const ebcOut: [number, number][] = [
   P.lukla, P.phakding, P.namche, P.tengboche, P.pangboche, P.dingboche, P.thukla, P.lobuche, P.gorakshep, P.ebc,
 ];
 
-/** Build a route from the Khumbu places used on the Everest region map. */
+/** Build a route from a region map's places (the Khumbu unless another set is passed). */
 type StopSpec = { key: string; kind: StopKind; alt: number; days: number[]; note?: string; major?: boolean; name?: string };
-function khumbuRoute(trekId: string, stops: StopSpec[], path: string[], fly: string[], dayFocus: Record<number, string>, bearing?: number): TrekRoute {
+function khumbuRoute(
+  trekId: string,
+  stops: StopSpec[],
+  path: string[],
+  fly: string[],
+  dayFocus: Record<number, string>,
+  bearing?: number,
+  places: Record<string, MapPlace> = KHUMBU
+): TrekRoute {
   const at = (k: string): [number, number] => {
-    const p = KHUMBU[k];
-    if (!p) throw new Error(`Unknown Khumbu place: ${k}`);
+    const p = places[k];
+    if (!p) throw new Error(`Unknown place: ${k}`);
     return [p.lng, p.lat];
   };
   return {
@@ -71,9 +79,9 @@ function khumbuRoute(trekId: string, stops: StopSpec[], path: string[], fly: str
     approximate: true,
     stops: stops.map((s) => ({
       id: s.key,
-      name: s.name ?? KHUMBU[s.key].name,
-      lat: KHUMBU[s.key].lat,
-      lng: KHUMBU[s.key].lng,
+      name: s.name ?? places[s.key].name,
+      lat: places[s.key].lat,
+      lng: places[s.key].lng,
       alt: s.alt,
       kind: s.kind,
       days: s.days,
@@ -99,13 +107,16 @@ function itineraryRoute(
   opts: { major?: string[]; fly?: string[]; bearing?: number; aliases?: Record<string, string> } = {}
 ): TrekRoute {
   const trek = ALL_TREKS.find((t) => t.id === trekId);
-  const path = REGION_MAPS.everest.paths[trekId];
-  if (!trek || !path) throw new Error(`No trek or region path for ${trekId}`);
+  const regionMap = trek ? REGION_MAPS[trek.region] : undefined;
+  const path = regionMap?.paths[trekId];
+  if (!trek || !regionMap || !path) throw new Error(`No trek or region path for ${trekId}`);
+  const places = regionMap.places;
   const byName = (name: string) => {
     const n = name.toLowerCase();
     const alias = opts.aliases?.[n] ?? STAY_ALIASES[n];
     if (alias) return alias;
-    return Object.keys(KHUMBU).find((k) => KHUMBU[k].name.toLowerCase() === n) ?? null;
+    // Only places on this trek's line count (a night in Pokhara isn't a stop on the trail).
+    return path.find((k) => places[k]?.name.toLowerCase() === n) ?? null;
   };
   const nights = new Map<string, { alt: number; days: number[] }>();
   const dayFocus: Record<number, string> = {};
@@ -119,6 +130,8 @@ function itineraryRoute(
       dayFocus[d.day] = key;
     }
   }
+  const firstNight = Math.min(...Object.keys(dayFocus).map(Number));
+  for (const d of trek.itinerary) if (!dayFocus[d.day]) dayFocus[d.day] = d.day < firstNight ? path[0] : path[path.length - 1];
   const ends = new Set([path[0], path[path.length - 1]]);
   for (const h of highlights) dayFocus[h.day] = h.key;
   // The flight home ends the trip: focus the last day on where it starts.
@@ -129,7 +142,9 @@ function itineraryRoute(
   for (const k of path) {
     if (stops.some((s) => s.key === k)) continue;
     const n = nights.get(k);
-    if (ends.has(k)) stops.push({ key: k, kind: "start", alt: n?.alt ?? 0, days: n?.days ?? [], note: k === "lukla" ? "Flights to and from Kathmandu" : undefined, major: true });
+    // A start or finish without a night there links to the days whose title names it ("Drive to Nayapul…").
+    const passDays = trek.itinerary.filter((d) => d.title.toLowerCase().includes(places[k].name.toLowerCase())).map((d) => d.day);
+    if (ends.has(k)) stops.push({ key: k, kind: "start", alt: n?.alt ?? places[k].alt ?? 0, days: n?.days ?? passDays, note: k === "lukla" ? "Flights to and from Kathmandu" : undefined, major: true });
     else if (n) stops.push({ key: k, kind: "overnight", alt: n.alt, days: n.days, major: major.has(k) });
   }
   for (const h of highlights) {
@@ -140,7 +155,7 @@ function itineraryRoute(
   // Fly the route up to the highest point.
   const top = highlights.reduce<Highlight | null>((m, h) => (!m || h.alt > m.alt ? h : m), null);
   const fly = opts.fly ?? (top ? path.slice(0, path.indexOf(top.key) + 1) : path);
-  return khumbuRoute(trekId, stops, path, fly, dayFocus, opts.bearing);
+  return khumbuRoute(trekId, stops, path, fly, dayFocus, opts.bearing, places);
 }
 
 const GOKYO_OUT = ["lukla", "phakding", "namche", "khumjung", "phortse", "dole", "machhermo", "gokyo", "gokyoRi"];
@@ -289,6 +304,44 @@ export const ROUTES: Record<string, TrekRoute> = {
       { key: "zatrwaLa", day: 17, alt: 4600, note: "Pass back to Lukla" },
     ],
     { major: ["kothe", "khare"], aliases: { thangnak: "hinkuThangnak" } }
+  ),
+  "annapurna-poon-hill": itineraryRoute(
+    "annapurna-poon-hill",
+    [{ key: "poonHill", day: 4, alt: 3210, note: "Sunrise viewpoint", major: true }],
+    { major: ["ghorepani", "ghandruk"], bearing: 0 }
+  ),
+  "annapurna-mardi-himal": itineraryRoute(
+    "annapurna-mardi-himal",
+    [{ key: "mardiView", day: 7, alt: 4200, note: "Viewpoint below Mardi Himal", major: true }],
+    { major: ["highCamp"], bearing: 0 }
+  ),
+  "annapurna-khopra-ridge": itineraryRoute(
+    "annapurna-khopra-ridge",
+    [
+      { key: "muldai", day: 5, alt: 3637, note: "Sunrise viewpoint" },
+      { key: "khayerLake", day: 6, alt: 4600, note: "Sacred lake, day walk", major: true },
+      { key: "poonHill", day: 9, alt: 3210, note: "Sunrise viewpoint" },
+    ],
+    { major: ["ghandruk", "khopra", "ghorepani"], bearing: 0 }
+  ),
+  "annapurna-base-camp": itineraryRoute("annapurna-base-camp", [], {
+    major: ["ghandruk", "chomrong", "mbc", "abc"],
+    aliases: { mbc: "mbc", abc: "abc" },
+    fly: ["nayapul", "ghandruk", "chomrong", "bamboo", "himalaya", "deurali", "mbc", "abc"],
+    bearing: 0,
+  }),
+  "annapurna-circuit": itineraryRoute(
+    "annapurna-circuit",
+    [{ key: "thorongLa", day: 11, alt: 5416, note: "The pass", major: true }],
+    { major: ["chame", "manang", "muktinath"], bearing: 210 }
+  ),
+  "annapurna-tilicho-lake": itineraryRoute(
+    "annapurna-tilicho-lake",
+    [
+      { key: "tilichoLake", day: 9, alt: 4919, note: "Day walk from base camp", major: true },
+      { key: "thorongLa", day: 13, alt: 5416, note: "The pass", major: true },
+    ],
+    { major: ["chame", "manang", "muktinath"], bearing: 210 }
   ),
 };
 

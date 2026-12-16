@@ -5,10 +5,10 @@ export const region: Region = {
   "id": "annapurna",
   "name": "Annapurna",
   "country": "Nepal",
-  "tagline": "From a three-day sunrise walk to the Thorong La circuit: rhododendron ridges, Gurung and Thakali villages, and a ring of 8,000 m giants.",
+  "tagline": "From a short loop to the Poon Hill sunrise to the Thorong La on the Circuit, through rhododendron forest and Gurung and Thakali villages below Annapurna and Dhaulagiri.",
   "intro": [
-    "The Annapurna Conservation Area stretches across the Kaski, Myagdi, Manang and Mustang districts of central Nepal, and its range is the most startling in the country. In a few days of walking you can pass from terraced rice fields at under 1,000 m, through oak and rhododendron forest, to the dry, wind-scoured trans-Himalayan valleys of Manang and Mustang. The Marsyangdi and Kali Gandaki rivers carve the two great corridors, with Annapurna I (8,091 m) and Dhaulagiri (8,167 m) standing over them, and the Pokhara side adds the sharp, untouched tooth of Machhapuchhre.",
-    "This is also one of the most culturally layered regions of Nepal. Gurung villages such as Ghandruk and Chomrong, Magar communities on the Khopra side, Thakali traders in the Kali Gandaki valley and Tibetan-Buddhist Manangi families in the high Marsyangdi each have their own food, festivals and architecture, and Muktinath is sacred to both Hindus and Buddhists. Roads have changed parts of the classic Circuit in recent years, so we build our routes around the footpaths that remain and keep vehicles for the stretches where walking beside traffic adds nothing."
+    "The Annapurna Conservation Area covers parts of the Kaski, Myagdi, Manang and Mustang districts in central Nepal. In a few days of walking you can go from terraced rice fields below 1,000 m, through oak and rhododendron forest, to the dry, windswept valleys of Manang and Mustang on the far side of the range. The Marsyangdi and Kali Gandaki rivers cut the two main valleys, with Annapurna I (8,091 m) and Dhaulagiri (8,167 m) above them, and on the Pokhara side stands Machhapuchhre, a sacred peak that has never been officially climbed.",
+    "Each valley has its own people: Gurung villages such as Ghandruk and Chomrong, Magar communities on the Khopra side, Thakali traders in the Kali Gandaki valley and Tibetan Buddhist families in Manang, each with their own food, festivals and houses. Muktinath is sacred to both Hindus and Buddhists. Roads now reach parts of the old Circuit, so we plan our routes around the footpaths that remain and use vehicles only where walking beside traffic adds nothing."
   ],
   "bestSeasons": "October to November (clear, stable, cold at altitude) and March to May (rhododendrons in bloom, warmer, hazier views) are the prime windows. High routes such as Thorong La and Tilicho are best kept to these two seasons; the lower Poon Hill and Ghandruk routes are walkable in December to February in warm layers, and the monsoon (June to August) brings leeches and landslides.",
   "permitsSummary": "Every trek here needs an Annapurna Conservation Area Project (ACAP) entry permit, NPR 3,000 for foreign visitors, paid in rupees in Kathmandu or Pokhara. In 2026 sources disagree on whether the TIMS card is still checked in this region (several say it is no longer required, a few operators still quote NPR 2,000), so we confirm locally and tell you before you travel; we found no separate municipal entry fee for the routes in this region.",
@@ -51,7 +51,7 @@ export const treks: Trek[] = [
   {
     "id": "annapurna-poon-hill",
     "region": "annapurna",
-    "title": "Ghorepani Poon Hill Trek",
+    "title": "Ghorepani Poon Hill",
     "tagline": "A gentle four-day loop through Gurung villages and rhododendron forest to a sunrise over Dhaulagiri and Annapurna, easy enough for a first Himalayan trek.",
     "difficulty": "green",
     "tags": [
@@ -69,7 +69,7 @@ export const treks: Trek[] = [
     "price": 520,
     "priceNote": "Estimated per-person price for a group of two or more sharing twin rooms. Assumes a trekking guide, one porter for every two trekkers, ACAP permit, Kathmandu–Pokhara transport, one hotel night in Pokhara, teahouse rooms and three meals a day on the trail. Nepal visa, travel insurance, the Kathmandu hotel nights and personal spending are not included. Price is a placeholder until the owners confirm it.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October to November and March to May give the clearest dawns; the rhododendron forest above Ulleri is at its best in late March and April. Winter mornings are crisp but walkable, and the monsoon is wet and leechy.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -82,7 +82,7 @@ export const treks: Trek[] = [
     "highlights": [
       "Sunrise over Dhaulagiri and the Annapurna range from Poon Hill (3,210 m)",
       "The stone staircase and cascading terraces above Ulleri",
-      "Rhododendron and oak forest around Ghorepani, with spectacular blossom in spring",
+      "Rhododendron and oak forest around Ghorepani, in flower in spring",
       "Ghandruk, a large Gurung village with a small museum and mountain views",
       "Never above 3,210 m, so a realistic first Himalayan trek",
       "A loop route: you never walk the same stretch twice"
@@ -230,7 +230,7 @@ export const treks: Trek[] = [
   {
     "id": "annapurna-mardi-himal",
     "region": "annapurna",
-    "title": "Mardi Himal Trek",
+    "title": "Mardi Himal",
     "tagline": "A quiet forest-and-ridge walk to the foot of Machhapuchhre, with a viewpoint at about 4,200 m and a slow ascent that respects the altitude.",
     "difficulty": "blue",
     "tags": [],
@@ -245,7 +245,7 @@ export const treks: Trek[] = [
     "price": 780,
     "priceNote": "Estimated per-person price for a group of two or more sharing twin rooms. Assumes a trekking guide, one porter for every two trekkers, ACAP permit, Kathmandu–Pokhara and trailhead transport, one hotel night in Pokhara, lodge rooms and three meals a day on the trail. Nepal visa, travel insurance, Kathmandu hotel nights and personal spending are not included. Price is a placeholder until the owners confirm it.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "Mid-October to November and March to early May bring the clearest views of Machhapuchhre and Annapurna South. The ridge is cold and often snowy from December to February, and wet and cloudy in the monsoon.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -256,7 +256,7 @@ export const treks: Trek[] = [
       "This is a good second Himalayan trek for someone who has done Poon Hill and wants more height and more wildness. Expect steep forest climbs, cold nights at High Camp, and a long final descent on knees that will have had a good week."
     ],
     "highlights": [
-      "A rare ridge-top trail with views of Machhapuchhre, Annapurna South and Hiunchuli",
+      "A ridge-top trail with views of Machhapuchhre, Annapurna South and Hiunchuli",
       "Rhododendron and oak forest, with color in spring",
       "Mardi Himal Upper Viewpoint at about 4,200 m, with a panorama over the Sanctuary",
       "Quiet lodges and a trail that sees far fewer trekkers than ABC",
@@ -294,7 +294,7 @@ export const treks: Trek[] = [
       "Lunch and dinner in Pokhara and Kathmandu",
       "Travel and medical insurance with emergency evacuation cover (required)",
       "Hot showers, battery charging, Wi-Fi and bottled drinks in the lodges",
-      "Tips for guide and porter, and personal gear such as a sleeping bag (available to rent)",
+      "Tips for guide and porter, and personal gear",
       "Domestic flight Kathmandu to Pokhara (available at extra cost)"
     ],
     "fitness": "Good general fitness and some previous multi-day walking. Expect 4–7 hours a day with steep forest climbs, and a long day to the viewpoint and back down to Low Camp. A first trek is fine if you have trained for several weeks on hills or stairs and are comfortable at moderate altitude.",
@@ -439,7 +439,7 @@ export const treks: Trek[] = [
   {
     "id": "annapurna-khopra-ridge",
     "region": "annapurna",
-    "title": "Khopra Ridge and Khayer Lake Trek",
+    "title": "Khopra Ridge and Khayer Lake",
     "tagline": "A quiet ridge route above Ghandruk with community-run lodges, huge Dhaulagiri and Annapurna views from Khopra Danda, and an optional day to sacred Khayer Lake.",
     "difficulty": "blue",
     "tags": [
@@ -457,7 +457,7 @@ export const treks: Trek[] = [
     "price": 980,
     "priceNote": "Estimated per-person price for a group of two or more sharing twin rooms. Assumes a trekking guide, one porter for every two trekkers, ACAP permit, Kathmandu–Pokhara and trailhead transport, one hotel night in Pokhara, lodge and community-lodge rooms and three meals a day on the trail. Nepal visa, travel insurance, Kathmandu hotel nights and personal spending are not included. Price is a placeholder until the owners confirm it.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "Late September to November and March to May. The ridge is cold and can be snowbound in winter; Khayer Lake may still be partly frozen in early spring. Pilgrims visit the lake on the Janai Purnima full moon in July or August, but the monsoon is not a good time to walk here.",
     "accommodation": "Teahouse + community lodge",
     "operator": "peakpursuit",
@@ -510,7 +510,7 @@ export const treks: Trek[] = [
       "Lunch and dinner in Pokhara and Kathmandu",
       "Travel and medical insurance with emergency evacuation cover (required)",
       "Hot water buckets or showers, battery charging, Wi-Fi and bottled drinks in the lodges",
-      "Tips for guide and porter, and personal gear such as a sleeping bag (available to rent)",
+      "Tips for guide and porter, and personal gear",
       "Domestic flight Kathmandu to Pokhara (available at extra cost)"
     ],
     "fitness": "Good fitness and some previous multi-day trekking. Expect 5–7 hours of steady climbing on several days, and an 8–9 hour round trip if you do the Khayer Lake day, which is optional. A long descent to Swanta tests the knees.",
@@ -666,7 +666,7 @@ export const treks: Trek[] = [
   {
     "id": "annapurna-base-camp",
     "region": "annapurna",
-    "title": "Annapurna Base Camp Trek",
+    "title": "Annapurna Base Camp",
     "tagline": "The classic walk into the Annapurna Sanctuary: Gurung villages, bamboo forest, a stop at Machhapuchhre Base Camp and a night in the amphitheatre of peaks at 4,130 m.",
     "difficulty": "blue",
     "tags": [
@@ -683,7 +683,7 @@ export const treks: Trek[] = [
     "price": 1090,
     "priceNote": "Estimated per-person price for a group of two or more sharing twin rooms. Assumes a trekking guide, one porter for every two trekkers, ACAP permit, Kathmandu–Pokhara and trailhead transport, one hotel night in Pokhara, teahouse rooms and three meals a day on the trail. Nepal visa, travel insurance, Kathmandu hotel nights and personal spending are not included. Price is a placeholder until the owners confirm it.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "March to May for warmer days and rhododendron color, and October to November for the clearest air. The Sanctuary is cold and avalanche-prone in winter and early spring, and rainy and leechy in the monsoon.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -732,7 +732,7 @@ export const treks: Trek[] = [
       "Lunch and dinner in Pokhara and Kathmandu",
       "Travel and medical insurance with emergency evacuation cover (required)",
       "Hot showers, battery charging, Wi-Fi and bottled drinks in the lodges",
-      "Tips for guide and porter, and personal gear such as a sleeping bag (available to rent)",
+      "Tips for guide and porter, and personal gear",
       "Domestic flight Kathmandu to Pokhara (available at extra cost)"
     ],
     "fitness": "Good general fitness and the ability to walk 5–7 hours a day on steep, stepped terrain for ten days in a row. Training that includes stair climbing with a light pack, and a few multi-hour hikes, will help more than running. No technical experience is needed.",
@@ -929,7 +929,7 @@ export const treks: Trek[] = [
     "price": 1390,
     "priceNote": "Estimated per-person price for a group of two or more sharing twin rooms. Assumes a trekking guide, one porter for every two trekkers, ACAP permit, ground transport Kathmandu to Jagat and Pokhara to Kathmandu, the Jomsom–Pokhara flight (or a jeep if flights are not operating), one hotel night in Pokhara, teahouse rooms and three meals a day on the trail. Nepal visa, travel insurance, Kathmandu hotel nights and personal spending are not included. Price is a placeholder until the owners confirm it.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October to mid-November is the most settled window; late March to May is also good but Thorong La can hold snow into April. Avoid December to February, when snow and cold make the pass dangerous, and the monsoon.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -978,13 +978,13 @@ export const treks: Trek[] = [
       "Lunch and dinner in Pokhara and Kathmandu",
       "Travel and medical insurance with emergency evacuation cover (required)",
       "Hot showers, battery charging, Wi-Fi and bottled drinks in the lodges",
-      "Tips for guide and porter, and personal gear such as a down jacket and sleeping bag (available to rent)",
+      "Tips for guide and porter, and personal gear",
       "Extra nights if a delay such as a cancelled flight or an early pass crossing is not covered by the reserve day"
     ],
     "fitness": "Strong fitness and previous multi-day trekking at altitude are advisable. You should be able to walk 5–7 hours a day for ten days and manage a pass day of 9–12 hours that starts before dawn. Regular hill-walking, stair training and some cardio work for two months beforehand are a sensible start.",
     "safetyNotes": [
       "Altitude: sleeping altitudes stay within about 500 m of the night before above 3,000 m, with two nights in Manang and a spare night at Yak Kharka; the Thorong Phedi night is ~4,450 m. Headache, poor sleep and loss of appetite are normal; worsening symptoms mean descent.",
-      "Thorong La is cold, windy and exposed, and snow can close it. We leave before dawn, aim to be on the pass in the morning, carry crampons or spikes if conditions need them and turn back or wait if conditions are poor. The October 2014 blizzard that killed dozens of trekkers is a reminder of how fast the weather can change.",
+      "Thorong La is cold, windy and exposed, and snow can close it. We leave before dawn, aim to be on the pass in the morning, wear microspikes if there's snow or ice and turn back or wait if conditions are poor. The October 2014 blizzard that killed dozens of trekkers is a reminder of how fast the weather can change.",
       "There are rockfall and landslide zones between Yak Kharka and Thorong Phedi and on the descent to Muktinath, which are worse in warm afternoons and after rain; the guide chooses timing and routes accordingly.",
       "Evacuation: helicopter in clear weather from Manang or Phedi; the Jomsom flight is weather-dependent, so keep a day of slack and make sure your insurance covers helicopter evacuation above 5,000 m."
     ],
@@ -1180,7 +1180,7 @@ export const treks: Trek[] = [
     "id": "annapurna-tilicho-lake",
     "region": "annapurna",
     "title": "Annapurna Circuit with Tilicho Lake",
-    "tagline": "The full circuit with a detour to turquoise Tilicho Lake (4,919 m) before the Thorong La crossing, an extra week of high ground and fewer crowds.",
+    "tagline": "The full Circuit with a detour to Tilicho Lake (4,919 m) before Thorong La: two more days of high, quiet walking.",
     "difficulty": "black",
     "tags": [
       "pass",
@@ -1198,7 +1198,7 @@ export const treks: Trek[] = [
     "price": 1690,
     "priceNote": "Estimated per-person price for a group of two or more sharing twin rooms. Assumes a trekking guide, one porter for every two trekkers, ACAP permit, ground transport Kathmandu to Jagat and Pokhara to Kathmandu, the Jomsom–Pokhara flight (or a jeep if flights are not operating), one hotel night in Pokhara, teahouse rooms and three meals a day on the trail. Nepal visa, travel insurance, Kathmandu hotel nights and personal spending are not included. Price is a placeholder until the owners confirm it.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October to mid-November is the most settled window, with stable weather and clear skies. April and May are also possible, but the trail to the lake may still hold snow in April. Avoid winter and the monsoon on this route.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -1209,7 +1209,7 @@ export const treks: Trek[] = [
       "As on the classic Circuit, jeep roads now follow much of the Marsyangdi and Kali Gandaki valleys, but the Tilicho side valley, the Manang–Yak Kharka–Phedi section and Thorong La itself are on foot. We drive to Jagat, walk the valley on footpaths where possible, and include one reserve day at Yak Kharka for the pass. It is a long and demanding trip that rewards patience."
     ],
     "highlights": [
-      "Tilicho Lake (4,919 m), a giant glacial lake below Tilicho Peak",
+      "Tilicho Lake (4,919 m), a huge glacial lake below Tilicho Peak",
       "The quiet side valley through Khangsar and Tilicho Base Camp",
       "Thorong La (5,416 m) and the Muktinath pilgrimage temples",
       "Ghyaru and Ngawal high route above Pisang",
@@ -1247,7 +1247,7 @@ export const treks: Trek[] = [
       "Lunch and dinner in Pokhara and Kathmandu",
       "Travel and medical insurance with emergency evacuation cover (required)",
       "Hot showers, battery charging, Wi-Fi and bottled drinks in the lodges",
-      "Tips for guide and porter, and personal gear such as a down jacket and sleeping bag (available to rent)",
+      "Tips for guide and porter, and personal gear",
       "Extra nights if a delay such as a cancelled flight or trail damage is not covered by the reserve day"
     ],
     "fitness": "Very good fitness and previous experience trekking above 4,000 m. You need to manage several 6–9 hour days and an 8-hour lake day at over 4,000 m, plus the long Thorong La day. Train for two to three months with long hill-walks, stairs and a loaded pack.",

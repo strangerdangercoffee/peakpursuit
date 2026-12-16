@@ -24,6 +24,7 @@ import DifficultyBadge, { DifficultyPeaks } from "@/components/DifficultyBadge";
 import ReadMore from "@/components/trek/ReadMore";
 import SubnavSpy from "@/components/trek/SubnavSpy";
 import { UnitAlt, UnitDist, UnitText, UnitsProvider, UnitsToggle } from "@/lib/units";
+import { hoursLabel, walkHours } from "@/lib/walking";
 import { DIFFICULTY, altLabel, getRegion, maxAltShort, getTrekBySlug, hasTrekPage, priceLabel, similarTreks, trekHref, trekImageSrc, trekPath, trekSlug } from "@/lib/treks";
 
 // Prototype: only treks listed in TREK_PAGES_LIVE get a page; other slugs 404.
@@ -38,7 +39,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!t) return {};
   const region = getRegion(t.region);
   // Add "Trek" unless the name already says what kind of trip it is.
-  const name = /\b(trek|walk|climbing|summit)$/i.test(t.title) ? t.title : `${t.title} ${t.tags.includes("peak") ? "Summit" : "Trek"}`;
+  const name = /\b(trek|walk|climbing|summit)$|\bcircuit\b/i.test(t.title) ? t.title : `${t.title} ${t.tags.includes("peak") ? "Summit" : "Trek"}`;
   const title = `${name}: ${t.days} Days | Peak Pursuit`;
   const description = `${t.days}-day ${name} in the ${region?.name ?? "Himalaya"}, with a Nepali-owned company. Max ${altLabel(
     t.maxAlt
@@ -656,20 +657,15 @@ function FaqAnswer({ text }: { text: string }) {
 
 /** Numbers for "How hard is it?", worked out from the itinerary. */
 function effortStats(t: Trek) {
-  // Walking hours: add up every "a–b hrs" in a day (e.g. "2–3 hrs climb + 5–6 hrs descent").
+  // Walking hours only: drives and flights don't count (see walkHours).
   let longest = "";
   let longestDay = 0;
   let longestMax = 0;
   for (const day of t.itinerary) {
-    let lo = 0;
-    let hi = 0;
-    for (const m of day.duration.matchAll(/(\d+)(?:\s*[–-]\s*(\d+))?\s*hrs?/g)) {
-      lo += Number(m[1]);
-      hi += Number(m[2] ?? m[1]);
-    }
-    if (hi > longestMax) {
-      longestMax = hi;
-      longest = lo === hi ? `${hi} hrs` : `${lo}–${hi} hrs`;
+    const h = walkHours(day.duration);
+    if (h && h.hi > longestMax) {
+      longestMax = h.hi;
+      longest = hoursLabel(h);
       longestDay = day.day;
     }
   }
@@ -679,6 +675,8 @@ function effortStats(t: Trek) {
   let gainDay = 0;
   t.itinerary.forEach((x, i) => {
     const prev = t.itinerary[i - 1]?.sleepAlt;
+    // Skip days that start with a drive: the road does part of the climbing.
+    if (/\b(drive|jeep|bus)\b/i.test(x.duration)) return;
     if (typeof x.sleepAlt === "number" && typeof prev === "number" && x.sleepAlt - prev > gain) {
       gain = x.sleepAlt - prev;
       gainDay = x.day;

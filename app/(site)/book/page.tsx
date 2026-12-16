@@ -604,7 +604,7 @@ function BookInner() {
                 <div className="info-box-title"><Icon name="mountain" /> Best Times to Trek the Khumbu</div>
                 <strong>Autumn (Oct–Nov):</strong> Crystal-clear skies, stable weather, crisp air — the most popular season.<br />
                 <strong>Spring (Mar–May):</strong> Rhododendrons blooming, slightly warmer, also excellent — Everest climbing season.<br />
-                <strong>Winter (Dec–Feb):</strong> Fewer trekkers, cold (-20°C possible), some high passes closed. EBC still possible.<br />
+                <strong>Winter (Dec–Feb):</strong> Fewer trekkers, cold (-20°C possible), some high passes closed. Everest Base Camp still possible.<br />
                 <strong>Monsoon (Jun–Sep):</strong> Lush greenery, dramatic skies, significant rain. Possible but requires flexibility.
               </div>
             </div>
