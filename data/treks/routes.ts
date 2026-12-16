@@ -378,6 +378,29 @@ export const ROUTES: Record<string, TrekRoute> = {
     ],
     { major: ["kyanjin", "ngegang", "tarkeghyang"], bearing: 0 }
   ),
+  "manaslu-circuit": itineraryRoute(
+    "manaslu-circuit",
+    [{ key: "larkyaLa", day: 11, alt: 5106, note: "The pass", major: true }],
+    { major: ["jagat", "samagaun", "samdo", "bimthang"], bearing: 225 }
+  ),
+  "manaslu-tsum-valley": itineraryRoute(
+    "manaslu-tsum-valley",
+    [{ key: "rachenGompa", day: 9, alt: 3240, note: "Nunnery" }],
+    { major: ["jagat", "chhokangparo", "muGompa"], bearing: 340 }
+  ),
+  "manaslu-base-camp": itineraryRoute(
+    "manaslu-base-camp",
+    [
+      { key: "pungyen", day: 7, alt: 4000, note: "Monastery day hike" },
+      { key: "manasluBC", day: 8, alt: 4800, note: "Day hike", major: true },
+    ],
+    { major: ["jagat", "namrung", "samagaun"], bearing: 340 }
+  ),
+  "manaslu-circuit-tsum-valley": itineraryRoute(
+    "manaslu-circuit-tsum-valley",
+    [{ key: "larkyaLa", day: 20, alt: 5106, note: "The pass", major: true }],
+    { major: ["jagat", "muGompa", "samagaun", "samdo", "bimthang"], bearing: 225 }
+  ),
 };
 
 export const getRoute = (trekId: string): TrekRoute | null => ROUTES[trekId] ?? null;

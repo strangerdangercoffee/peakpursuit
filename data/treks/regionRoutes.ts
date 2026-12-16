@@ -180,6 +180,34 @@ export const LANGTANG: Record<string, MapPlace> = {
   melamchiPul: { name: "Melamchi Pul Bazaar", lat: 27.8303, lng: 85.5815, label: true, alt: 870 },
 };
 
+// Manaslu and the Tsum Valley. Wikipedia anchors: Larkya La, Manaslu (summit, not on any
+// route). Everything else is placed from maps and trail descriptions and is approximate.
+export const MANASLU: Record<string, MapPlace> = {
+  machhaKhola: { name: "Machha Khola", lat: 28.2283, lng: 84.8697, label: true, alt: 890 },
+  jagat: { name: "Jagat", lat: 28.3036, lng: 84.8908, label: true },
+  philim: { name: "Philim", lat: 28.345, lng: 84.888 },
+  deng: { name: "Deng", lat: 28.391, lng: 84.845 },
+  ghap: { name: "Ghap", lat: 28.435, lng: 84.8 },
+  namrung: { name: "Namrung", lat: 28.478, lng: 84.765, label: true },
+  lho: { name: "Lho", lat: 28.553, lng: 84.717 },
+  shyala: { name: "Shyala", lat: 28.57, lng: 84.67 },
+  samagaun: { name: "Samagaun", lat: 28.588, lng: 84.636, label: true },
+  pungyen: { name: "Pungyen Gompa", lat: 28.565, lng: 84.615, kind: "summit" },
+  manasluBC: { name: "Manaslu Base Camp", lat: 28.585, lng: 84.585, label: true, kind: "summit" },
+  samdo: { name: "Samdo", lat: 28.655, lng: 84.627, label: true },
+  dharamsala: { name: "Dharamsala", lat: 28.672, lng: 84.567 },
+  larkyaLa: { name: "Larkya La", lat: 28.6639, lng: 84.5204, label: true, kind: "pass" },
+  bimthang: { name: "Bimthang", lat: 28.623, lng: 84.463, label: true },
+  tilije: { name: "Tilije", lat: 28.548, lng: 84.392 },
+  dharapani: { name: "Dharapani", lat: 28.513, lng: 84.36, label: true, alt: 1860 },
+  lokpa: { name: "Lokpa", lat: 28.388, lng: 84.905 },
+  chumling: { name: "Chumling", lat: 28.402, lng: 84.935, label: true },
+  chhokangparo: { name: "Chhokangparo", lat: 28.445, lng: 84.985, label: true },
+  rachenGompa: { name: "Rachen Gompa", lat: 28.468, lng: 85.005, kind: "summit" },
+  nile: { name: "Nile", lat: 28.497, lng: 85.03 },
+  muGompa: { name: "Mu Gompa", lat: 28.515, lng: 85.04, label: true },
+};
+
 const toEbc = ["lukla", "phakding", "namche", "tengboche", "pangboche", "dingboche", "thukla", "lobuche", "gorakshep", "ebc"];
 const ebcBack = ["gorakshep", "kalapatthar", "gorakshep", "lobuche", "thukla", "pheriche", "pangboche", "tengboche", "namche", "phakding", "lukla"];
 
@@ -230,6 +258,18 @@ export const REGION_MAPS: Record<string, RegionMapData> = {
       "langtang-gosaikunda": ["dhunche", "deurali", "singGompa", "cholangpati", "laurebinaYak", "gosaikunda", "laurebinaYak", "cholangpati", "singGompa", "deurali", "dhunche"],
       "langtang-tamang-heritage": ["syabrubesi", "goljung", "gatlang", "tatopani", "nagthali", "thuman", "briddim", "syabrubesi"],
       "langtang-ganja-la": ["syabrubesi", "lamaHotel", "ghodaTabela", "langtangVillage", "kyanjin", "kyanjinRi", "kyanjin", "tserkoRi", "kyanjin", "ngegang", "ganjaLa", "keldang", "dukpu", "tarkeghyang", "shermathang", "melamchiPul"],
+    },
+  },
+  manaslu: {
+    regionId: "manaslu",
+    places: MANASLU,
+    overview: [[84.33, 28.2], [85.08, 28.7]],
+    labelPriority: ["larkyaLa", "samagaun", "muGompa", "manasluBC", "samdo", "bimthang", "namrung", "chhokangparo", "jagat", "machhaKhola", "dharapani", "chumling"],
+    paths: {
+      "manaslu-circuit": ["machhaKhola", "jagat", "philim", "deng", "ghap", "namrung", "lho", "shyala", "samagaun", "samdo", "dharamsala", "larkyaLa", "bimthang", "tilije", "dharapani"],
+      "manaslu-tsum-valley": ["machhaKhola", "jagat", "philim", "lokpa", "chumling", "chhokangparo", "nile", "muGompa", "rachenGompa", "chhokangparo", "chumling", "lokpa", "philim", "jagat", "machhaKhola"],
+      "manaslu-base-camp": ["machhaKhola", "jagat", "philim", "deng", "ghap", "namrung", "lho", "shyala", "samagaun", "pungyen", "samagaun", "manasluBC", "samagaun", "shyala", "lho", "namrung", "ghap", "deng", "philim", "jagat", "machhaKhola"],
+      "manaslu-circuit-tsum-valley": ["machhaKhola", "jagat", "philim", "lokpa", "chumling", "chhokangparo", "nile", "muGompa", "rachenGompa", "chhokangparo", "chumling", "lokpa", "philim", "jagat", "philim", "deng", "ghap", "namrung", "lho", "shyala", "samagaun", "samdo", "dharamsala", "larkyaLa", "bimthang", "tilije", "dharapani"],
     },
   },
 };

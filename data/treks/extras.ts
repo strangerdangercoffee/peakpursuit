@@ -28,6 +28,106 @@ export interface TrekExtras {
 }
 
 export const TREK_EXTRAS: Record<string, TrekExtras> = {
+  "manaslu-circuit": {
+    headline: "Around Manaslu and over Larkya La",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Two acclimatization days",
+        text: "Rest days at Samagaun and Samdo come before the pass. The climb to Dharamsala is about 600 m, so we take it slowly and rest early.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "You leave Dharamsala around 4 a.m. for an 8 to 10 hour day in cold and wind. Fresh snow or poor visibility can close the pass, and there's a spare day for that. If it stays shut, we walk back down the valley.",
+      },
+      {
+        icon: "warning",
+        title: "Checking the trail first",
+        text: "Floods in September and October 2026 damaged bridges and parts of the lower trail. We check the route with local officials before every departure and change the start or dates if we need to.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above Machha Khola and little phone signal, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,200 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "manaslu-tsum-valley": {
+    headline: "Up the Tsum Valley to Mu Gompa",
+    safety: [
+      {
+        icon: "warning",
+        title: "Checking the trail first",
+        text: "A flood in October 2026 swept away a bridge between Lokpa and Chumling, and the Tsum Valley was still closed in late October. We'll only take you once it has reopened and our team has checked it.",
+      },
+      {
+        icon: "mountain",
+        title: "Climbing slowly",
+        text: "The climb from Chumling to Chhokangparo is about 640 m, so we take it slowly, and there's a full rest day at Mu Gompa (3,700 m).",
+      },
+      {
+        icon: "poles",
+        title: "Narrow paths",
+        text: "Cliffside paths and suspension bridges get slippery after rain. Keep to the inside of the trail when mules pass, and use the trekking poles we lend you.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above Machha Khola and little phone signal, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 4,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "manaslu-base-camp": {
+    headline: "Three nights in Samagaun beneath Manaslu",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Sleeping low",
+        text: "You never sleep higher than Samagaun (3,530 m). The day hikes to Pungyen Gompa and base camp climb high and come back down to sleep.",
+      },
+      {
+        icon: "warning",
+        title: "A turnaround time on the base camp day",
+        text: "The trail to base camp climbs about 1,270 m on steep, loose moraine with no facilities. We start early, carry food and water and agree a time to turn back.",
+      },
+      {
+        icon: "warning",
+        title: "Checking the trail first",
+        text: "Floods in September and October 2026 damaged bridges and parts of the lower trail. We check the route with local officials before every departure and change the start or dates if we need to.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above Machha Khola and little phone signal, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "manaslu-circuit-tsum-valley": {
+    headline: "The Tsum Valley first, then around Manaslu and over Larkya La",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Three acclimatization days",
+        text: "Rest days at Mu Gompa, Samagaun and Samdo come before the pass, with a spare day for weather at Bimthang.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "You leave Dharamsala around 4 a.m. for an 8 to 10 hour day in cold and wind. Fresh snow or poor visibility can close the pass, and there's a spare day for that. If it stays shut, we walk back down the valley.",
+      },
+      {
+        icon: "warning",
+        title: "Checking the trail first",
+        text: "A flood in October 2026 swept away a bridge between Lokpa and Chumling, and the Tsum Valley was still closed in late October. We'll only take you once it has reopened and our team has checked it.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above Machha Khola and little phone signal, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,200 m and helicopter evacuation.",
+      },
+    ],
+  },
   "langtang-valley": {
     headline: "Up the Langtang Khola to Kyanjin Gompa, below Langtang Lirung",
     safety: [

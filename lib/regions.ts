@@ -6,7 +6,7 @@ import { TREK_EXTRAS, type TrekPhoto } from "@/data/treks/extras";
  * Region pages (/regions/<id>). Built one at a time: until a region is listed here, the
  * treks page shows its "when to go and permits" notes in a small expandable box instead.
  */
-export const REGION_PAGES_LIVE: string[] = ["everest", "annapurna", "langtang"];
+export const REGION_PAGES_LIVE: string[] = ["everest", "annapurna", "langtang", "manaslu"];
 
 export const regionPath = (id: string) => `/regions/${id}`;
 export const hasRegionPage = (id: string) => REGION_PAGES_LIVE.includes(id);
@@ -14,7 +14,7 @@ export const getRegionPage = (id: string): Region | null =>
   hasRegionPage(id) ? REGION_LIST.find((r) => r.id === id) ?? null : null;
 
 /** Page headings that read better than "Trekking in <region name>". */
-const HEADINGS: Record<string, string> = { everest: "Trekking in the Everest region", annapurna: "Trekking in the Annapurna region", langtang: "Trekking in the Langtang region" };
+const HEADINGS: Record<string, string> = { everest: "Trekking in the Everest region", annapurna: "Trekking in the Annapurna region", langtang: "Trekking in the Langtang region", manaslu: "Trekking in the Manaslu region" };
 export const regionHeading = (r: Region) => HEADINGS[r.id] ?? `Trekking in ${r.name}`;
 
 /** A better hero photo than the region's catalogue image, where we have one. */
@@ -28,11 +28,11 @@ const GUIDE_NAMES: Record<string, string> = { everest: "Everest region guide" };
 export const regionGuideName = (id: string, name: string) => GUIDE_NAMES[id] ?? `${name} region guide`;
 
 /** Heading for the intro section, e.g. "About the Khumbu". */
-const ABOUT_HEADINGS: Record<string, string> = { everest: "About the Khumbu", annapurna: "About the Annapurnas", langtang: "About Langtang" };
+const ABOUT_HEADINGS: Record<string, string> = { everest: "About the Khumbu", annapurna: "About the Annapurnas", langtang: "About Langtang", manaslu: "About Manaslu" };
 export const regionAboutHeading = (id: string) => ABOUT_HEADINGS[id] ?? "About the region";
 
 /** Short "best months" line for the facts bar. The full seasons note is in "Plan your trip". */
-const BEST_MONTHS: Record<string, string> = { everest: "Late Sep–Nov and Mar–May", annapurna: "Oct–Nov and Mar–May", langtang: "Oct–Nov and Mar–May" };
+const BEST_MONTHS: Record<string, string> = { everest: "Late Sep–Nov and Mar–May", annapurna: "Oct–Nov and Mar–May", langtang: "Oct–Nov and Mar–May", manaslu: "Late Sep–Nov and Mar–May" };
 export const regionBestMonths = (id: string) => BEST_MONTHS[id] ?? null;
 
 /** How the region reads inside a sentence: "the Everest region", "the Annapurna region". */

@@ -156,6 +156,34 @@ export const TREK_FAQS: Record<string, Faq[]> = {
  * flights, insurance, groups, booking) are added after them from the trek's own data.
  */
 export const TREK_SPECIFIC_FAQS: Record<string, Faq[]> = {
+  "manaslu-circuit": [
+    { q: "How fit do I need to be?", a: "Fit enough for 6 to 8 hours a day and climbs of 800 to 1,000 m. Trekking above 3,500 m before helps but isn't required. Train for 8 to 12 weeks with hills or stairs and some long weekend hikes." },
+    { q: "Do I need a special permit?", a: "Yes. Manaslu is a restricted area, so you need a restricted area permit and the Manaslu Conservation Area permit, plus the Annapurna Conservation Area permit for the way out over Larkya La. We arrange them all. A licensed guide has to be with you, but since March 2026 you no longer need a second trekker to get the permit." },
+    { q: "Is the trail open after the 2026 floods?", a: "Floods in September and October 2026 damaged bridges and parts of the lower trail. The main Manaslu route reopened in late October with temporary crossings. We check the route with local officials before every departure and change the start or dates if we need to." },
+    { q: "How hard is the Larkya La day?", a: "It's the longest day: you leave Dharamsala around 4 a.m., climb about 650 m to the pass and drop about 1,400 m to Bimthang, 8 to 10 hours in all, often in cold wind." },
+    { q: "When is the best time to go?", a: "Late September to November is the most reliable for the pass. March to May is warmer, with rhododendrons, but more cloud. Winter snow often closes Larkya La, and the monsoon brings landslides." },
+  ],
+  "manaslu-tsum-valley": [
+    { q: "Is the Tsum Valley open?", a: "As of late October 2026, no. A flood swept away a bridge between Lokpa and Chumling. We'll only run this trek once the route has reopened and our team has checked it, so message us for the latest." },
+    { q: "How fit do I need to be?", a: "Fit enough for 5 to 7 hours a day on steep, uneven ground and climbs of 600 to 800 m. Some paths are narrow above the river, so a head for heights helps. Train for 6 to 10 weeks with hills or stairs." },
+    { q: "Do I need a special permit?", a: "Yes. Manaslu is a restricted area, so you need a restricted area permit and the Manaslu Conservation Area permit. We arrange them all. A licensed guide has to be with you, but since March 2026 you no longer need a second trekker to get the permit." },
+    { q: "Can we visit the monasteries?", a: "Yes. You spend two nights at Mu Gompa and pass Rachen Gompa, a nunnery, on the way down. Your guide will show you how to visit respectfully." },
+    { q: "When is the best time to go?", a: "Late September to November and March to May. With no high pass, the season is a little longer than on the circuit, but winter is cold and the monsoon brings landslides." },
+  ],
+  "manaslu-base-camp": [
+    { q: "How fit do I need to be?", a: "Fit enough for 6 to 7 hours on consecutive days, and a base camp day that climbs about 1,270 m on loose ground. Strong legs and knees help. Train for 8 to 10 weeks with hills or stairs." },
+    { q: "Do I need climbing experience?", a: "No. The base camp day is a long, steep hike on moraine, not a climb." },
+    { q: "Is the trail open after the 2026 floods?", a: "Floods in September and October 2026 damaged bridges and parts of the lower trail. The main Manaslu route reopened in late October with temporary crossings. We check the route with local officials before every departure and change the start or dates if we need to." },
+    { q: "Can I cross Larkya La instead of walking back?", a: "Yes. The [Manaslu Circuit over Larkya La](/treks/manaslu-circuit-over-larkya-la) follows the same trail to Samagaun, then crosses the pass instead of walking back down." },
+    { q: "When is the best time to go?", a: "Late September to November has the clearest views. March to May is warmer, with rhododendrons but more cloud. We don't recommend winter or the monsoon." },
+  ],
+  "manaslu-circuit-tsum-valley": [
+    { q: "Is the Tsum Valley open?", a: "As of late October 2026, no. A flood swept away a bridge between Lokpa and Chumling. We'll only run the Tsum part of this trek once the route has reopened and our team has checked it, so message us for the latest." },
+    { q: "How fit do I need to be?", a: "Fit enough for 5 to 7 hours a day for over three weeks, with climbs of 800 to 1,000 m. Trekking above 3,500 m before helps. Train for 10 to 12 weeks, including some back-to-back hiking days." },
+    { q: "Why does it take 24 days?", a: "It's two treks joined: up the Tsum Valley to Mu Gompa and back to the main trail, then the full Manaslu Circuit over Larkya La." },
+    { q: "How hard is the Larkya La day?", a: "It's the longest day: you leave Dharamsala around 4 a.m., climb about 650 m to the pass and drop about 1,400 m to Bimthang, 8 to 10 hours in all, often in cold wind." },
+    { q: "When is the best time to go?", a: "Late September to November is the most reliable for the pass. March to May is warmer, with rhododendrons, but more cloud. Winter snow often closes Larkya La, and the monsoon brings landslides." },
+  ],
   "langtang-valley": [
     { q: "How fit do I need to be?", a: "Fit enough for 5 to 7 hours a day on uneven trail, and a steady 3 to 4 hour climb on the Tserko Ri day. You don't need any technical experience. Weekly hikes with a pack and some stair or hill work for 8 to 12 weeks beforehand will help." },
     { q: "Is it safe to go after the 2026 flood?", a: "The flood came down the Bhote Koshi, not the Langtang Khola, and the trail from Syabrubesi to Kyanjin Gompa was reported undamaged. The August 2026 flood damaged the road and bridges around Syabrubesi, so access has been changing. We confirm it 48 hours before departure and start from Dhunche or Thulo Syabru if we need to." },
