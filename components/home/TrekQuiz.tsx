@@ -26,12 +26,14 @@ const LEVELS: { value: Difficulty; label: string; hint: string }[] = [
   { value: "double", label: "All of it", hint: "High passes and the toughest routes" },
 ];
 
-const INTERESTS: { value: Interest; label: string; img: string; position?: string }[] = [
+/** Six photo cards in a 3 × 2 grid. "Surprise me" is its own button under them. */
+const INTERESTS: { value: Exclude<Interest, "any">; label: string; img: string; position?: string }[] = [
   { value: "peaks", label: "The world's highest peaks", img: "/images/ebc/hero-everest-from-kalapathar.jpg", position: "center 20%" },
+  { value: "summit", label: "Stand on a summit", img: "/images/trek_islandpeak.jpg", position: "68% center" },
+  { value: "classics", label: "The famous classics", img: "/images/ebc/ebc-base-camp-rock.jpg", position: "center 62%" },
   { value: "lakes", label: "Glacier lakes and high passes", img: "/images/team/raj-gokyo-lake.jpg", position: "35% center" },
   { value: "quiet", label: "Trails without the crowds", img: "/images/ebc/walking-to-kalapathar.jpg", position: "center 60%" },
   { value: "culture", label: "Monasteries and village life", img: "/images/ebc/yak-by-the-stupa.jpg" },
-  { value: "any", label: "Surprise me", img: "/images/ebc/sunrise-above-cloud.jpg", position: "center 80%" },
 ];
 
 const TITLES = ["How long can you get away for?", "How much adventure are you after?", "What's pulling you to the Himalaya?"];
@@ -119,12 +121,17 @@ export default function TrekQuiz({ treks }: { treks: TrekSummary[] }) {
   };
   const toggleInterest = (v: Interest) =>
     setAnswers((prev) => {
-      const cur = prev.interests ?? [];
-      let next: Interest[];
-      if (v === "any") next = cur.includes("any") ? [] : ["any"];
-      else next = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur.filter((x) => x !== "any"), v];
-      return { ...prev, interests: next };
+      const cur: Interest[] = (prev.interests ?? []).filter((x) => x !== "any");
+      return { ...prev, interests: cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v] };
     });
+  const finish = () => {
+    setStep(STEPS);
+    boxRef.current?.focus({ preventScroll: true });
+  };
+  const surprise = () => {
+    setAnswers((prev) => ({ ...prev, interests: ["any"] }));
+    finish();
+  };
   const restart = () => {
     setAnswers({});
     setStep(0);
@@ -188,17 +195,19 @@ export default function TrekQuiz({ treks }: { treks: TrekSummary[] }) {
                   );
                 })}
               </div>
-              <button
-                type="button"
-                className="btn btn-primary quiz-finish"
-                disabled={!(answers.interests ?? []).length}
-                onClick={() => {
-                  setStep(STEPS);
-                  boxRef.current?.focus({ preventScroll: true });
-                }}
-              >
-                Show my treks
-              </button>
+              <div className="quiz-finish-row">
+                <button
+                  type="button"
+                  className="btn btn-primary quiz-finish"
+                  disabled={!(answers.interests ?? []).some((i) => i !== "any")}
+                  onClick={finish}
+                >
+                  Show my treks
+                </button>
+                <button type="button" className="quiz-surprise" onClick={surprise}>
+                  Or just surprise me
+                </button>
+              </div>
             </>
           )}
 

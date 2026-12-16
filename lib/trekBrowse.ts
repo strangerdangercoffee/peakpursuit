@@ -2,7 +2,7 @@ import type { Difficulty, Trek } from "@/data/treks/types";
 import { ALL_TREKS, REGION_LIST } from "@/data/treks";
 import { DIFFICULTY, getTrek, trekImageSrc } from "@/lib/treks";
 import { interestFits } from "@/lib/trekQuiz";
-import { trekSummaries, type TrekSummary } from "@/lib/homeTreks";
+import { CLASSICS, trekSummaries, type TrekSummary } from "@/lib/homeTreks";
 
 /**
  * Search, filters and sorting for the /treks page. Pure functions, so they can be checked
@@ -16,12 +16,8 @@ export type LengthKey = "short" | "mid" | "long";
 export type InterestKey = "culture" | "lakes" | "peak" | "quiet";
 export type SortKey = "region" | "shortest" | "longest" | "price" | "priceHigh" | "easiest" | "hardest";
 
-/** Peak Pursuit's classic treks: shown with a "Classic" label and the Classics toggle on /treks. */
-export const CLASSICS = new Set([
-  "ebc", "gokyo", "3passes",
-  "annapurna-base-camp", "annapurna-poon-hill", "annapurna-circuit",
-  "manaslu-circuit", "langtang-valley",
-]);
+/** The classics live with the trek summaries so the quiz can use them too. */
+export { CLASSICS };
 
 export interface BrowseState {
   q: string;
