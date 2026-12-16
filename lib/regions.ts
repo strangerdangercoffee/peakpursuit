@@ -1,6 +1,6 @@
 import { REGION_LIST } from "@/data/treks";
 import type { Region } from "@/data/treks/types";
-import { getExtras, type TrekPhoto } from "@/data/treks/extras";
+import { TREK_EXTRAS, type TrekPhoto } from "@/data/treks/extras";
 
 /**
  * Region pages (/regions/<id>). Built one at a time: until a region is listed here, the
@@ -43,31 +43,32 @@ export const regionShortName = (id: string, name: string) => SHORT_NAMES[id] ?? 
  * Photos for a region page, picked from our own trip photos (the trek pages' galleries), with
  * captions written for the region rather than one trek. Falls back to the region's catalogue photos.
  */
-const REGION_PHOTOS: Record<string, { trek: string; title: string; lead: string; photos: { src: string; caption: string }[] }> = {
+const REGION_PHOTOS: Record<string, { title: string; lead: string; photos: { src: string; caption: string }[] }> = {
   everest: {
-    trek: "ebc",
     title: "Photos from the Khumbu",
     lead: "From our own treks in the Khumbu.",
     photos: [
       { src: "/images/ebc/lukla-start.jpg", caption: "Setting off from Lukla, where most Khumbu treks begin" },
       { src: "/images/ebc/bridge-in-the-rain.jpg", caption: "Suspension bridges over the Dudh Kosi" },
+      { src: "/images/khumbu/mules-on-the-bridge.jpg", caption: "Mule trains share the bridges with trekkers" },
       { src: "/images/ebc/dudh-kosi-teahouses.jpg", caption: "Teahouses along the Dudh Kosi" },
-      { src: "/images/ebc/forest-below-the-peaks.jpg", caption: "Pine forest below the snow line" },
+      { src: "/images/khumbu/dal-bhat-teahouse.jpg", caption: "Dal bhat in a teahouse dining room" },
       { src: "/images/ebc/yak-by-the-stupa.jpg", caption: "A yak resting by a stupa" },
       { src: "/images/ebc/dingboche-alpenglow.jpg", caption: "Last light over Dingboche" },
-      { src: "/images/ebc/high-trail.jpg", caption: "Snow on the high trail" },
-      { src: "/images/ebc/walking-to-kalapathar.jpg", caption: "Deep snow below Pumori" },
-      { src: "/images/ebc/everest-summit-gold.jpg", caption: "Everest's summit turning gold" },
-      { src: "/images/ebc/sunrise-above-cloud.jpg", caption: "Sunrise above the clouds" },
+      { src: "/images/team/raj-gokyo-lake.jpg", caption: "Raj above one of the Gokyo lakes" },
+      { src: "/images/khumbu/ngozumpa-glacier.jpg", caption: "The Ngozumpa Glacier, the longest in Nepal" },
+      { src: "/images/khumbu/before-sunrise-pass-day.jpg", caption: "Setting off before sunrise on a pass day" },
+      { src: "/images/khumbu/raj-pointing-out-everest.jpg", caption: "Raj pointing out Everest from Renjo La" },
+      { src: "/images/khumbu/kalapathar-summit-pumori.jpg", caption: "On top of Kalapathar, below Pumori" },
       { src: "/images/ebc/ebc-base-camp-rock.jpg", caption: "The rock at Everest Base Camp, 5,364 m" },
-      { src: "/images/ebc/heading-down-at-dusk.jpg", caption: "Walking back to the lodge at dusk" },
+      { src: "/images/ebc/everest-summit-gold.jpg", caption: "Everest's summit turning gold" },
     ],
   },
 };
 export function regionPhotos(r: Region): { photos: TrekPhoto[]; title: string; lead: string | null } {
   const pick = REGION_PHOTOS[r.id];
   if (pick) {
-    const all = getExtras(pick.trek).photos ?? [];
+    const all = Object.values(TREK_EXTRAS).flatMap((x) => x.photos ?? []);
     const photos = pick.photos
       .map(({ src, caption }): TrekPhoto | null => {
         const p = all.find((x) => x.src === src);

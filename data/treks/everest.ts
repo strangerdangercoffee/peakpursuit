@@ -412,8 +412,8 @@ export const treks: Trek[] = [
   {
     "id": "gokyo",
     "region": "everest",
-    "title": "Gokyo Lakes Trek",
-    "tagline": "A serene alternative to the EBC trail — turquoise sacred lakes at altitude, a glacier hike, and the iconic summit of Gokyo Ri with panoramic Everest views.",
+    "title": "Gokyo Lakes",
+    "tagline": "A quieter valley up to the turquoise Gokyo lakes, with Everest and Cho Oyu in view from Gokyo Ri.",
     "difficulty": "blue",
     "tags": [
       "remote"
@@ -435,16 +435,16 @@ export const treks: Trek[] = [
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
-      "The Gokyo valley runs parallel to the Everest Base Camp trail but feels like a different world. The path climbs beside the Ngozumpa Glacier, the longest glacier in Nepal, past a necklace of turquoise lakes that are sacred to Buddhists and Hindus and are listed as a Ramsar wetland. The reward at the top is Gokyo Ri, a barren hill with one of the great panoramas of the Himalaya: Everest, Lhotse, Makalu and Cho Oyu in a single sweep.",
-      "Because the route avoids the main Khumbu highway, you share the trail with far fewer people and see more yak herding and, with luck, Himalayan tahr and pheasants in the forests and pastures. It is classed as moderate: the altitude is real (three nights at about 4,790 m), but the days are short and there are no passes to cross.",
-      "The schedule climbs gradually from Namche, with a rest day, an easy night at Phortse and short days to Dole and Machhermo, then gives you two full days at Gokyo for the viewpoint and the glacier lakes before you walk out the same way."
+      "You fly into Lukla and walk up the Dudh Kosi to Namche Bazaar on the same trail as the base camp trekkers, then turn off on day 4 toward Phortse and the Gokyo valley. From there the path climbs beside the Ngozumpa Glacier, the longest in Nepal, to Gokyo, a small group of lodges on the shore of the third lake.",
+      "On day 8 you climb Gokyo Ri (5,357 m) for a view of four of the six highest mountains in the world: Everest, Lhotse, Makalu and Cho Oyu. The next day there's time to walk to the fifth lake or along the glacier edge before you head back down the valley.",
+      "Fewer people walk this way than to base camp, and you pass yak pastures at Dole and Machhermo where you may spot Himalayan tahr. The days are shorter than on the base camp trek and there are no passes to cross, but you sleep at about 4,790 m for three nights, so we climb slowly."
     ],
     "highlights": [
-      "Six sacred Gokyo Lakes & Ngozumpa Glacier",
-      "Summit Gokyo Ri (5,357m) for 360° Everest panorama",
-      "Less crowded, more wildlife than EBC route",
-      "Two full days at Gokyo, with time for the fifth lake and the glacier edge",
-      "Quiet yak-herding settlements at Dole and Machhermo"
+      "Climb Gokyo Ri (5,357 m) to see Everest, Lhotse, Makalu and Cho Oyu at once",
+      "Three nights beside the turquoise Gokyo lakes, sacred to Buddhists and Hindus",
+      "Walk beside the Ngozumpa Glacier, the longest in Nepal",
+      "A free day at Gokyo for the fifth lake or the glacier edge",
+      "Fewer trekkers than the base camp trail, through yak pastures at Dole and Machhermo"
     ],
     "permits": [
       {
@@ -1998,7 +1998,7 @@ export const treks: Trek[] = [
     "id": "3passes",
     "region": "everest",
     "title": "Three High Passes",
-    "tagline": "The ultimate Khumbu circuit. Cross Kongma La (5,535m), Cho La (5,420m), and Renjo La (5,360m) — includes EBC and Gokyo in one 20-day epic.",
+    "tagline": "A 20-day loop over three passes above 5,300 m, taking in Gokyo and Everest Base Camp.",
     "difficulty": "double",
     "tags": [
       "pass",
@@ -2006,8 +2006,8 @@ export const treks: Trek[] = [
     ],
     "days": 20,
     "walkingDays": 14,
-    "maxAlt": 5535,
-    "maxAltName": "Kongma La",
+    "maxAlt": 5545,
+    "maxAltName": "Kalapathar",
     "distanceKm": null,
     "startPoint": "Lukla (flight from Kathmandu or Manthali)",
     "endPoint": "Lukla, then flight to Kathmandu",
@@ -2021,16 +2021,16 @@ export const treks: Trek[] = [
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
-      "The Three High Passes circuit links the three great valleys of the Khumbu in one loop: west over the Renjo La into the Gokyo lakes, east across the Cho La to the Everest Base Camp trail, then over the Kongma La into the Imja valley at Chhukung. Along the way you take in Gokyo Ri, Everest Base Camp and some of the finest mountain scenery in Nepal. It is the most complete Khumbu trek there is, and it asks for experience and stamina to match.",
-      "The itinerary starts west so that the hardest pass, the Kongma La (5,535 m), comes last, when you are at your best acclimatized. There are rest or acclimatization days in Namche, Lungden and Gokyo, and a long, easy approach up the Thame valley, which keeps the first week well within your limits. Cho La can involve a glacier crossing, so crampons and a guide's judgement are part of the plan.",
-      "Accommodation is by teahouse of varying standards, from comfortable lodges in Namche to basic rooms at Lungden, Thangnak and Dzongla, and the whole route is slow and steady rather than rushed. If you have trekked at altitude before and want a trip that feels like a genuine journey, this is it."
+      "This loop crosses all three of the Khumbu's high passes. You head west up the quiet Thame valley and over Renjo La (5,360 m) to the Gokyo lakes, cross Cho La (5,420 m) to the base camp trail, then go over Kongma La (5,535 m) to Chhukung in the Imja valley. On the way you climb Gokyo Ri and Kalapathar and visit Everest Base Camp.",
+      "We go in this direction so the highest pass comes last, when you're best adjusted to the altitude. There are rest days in Namche, Lungden, Gokyo and Chhukung, and the first week builds slowly. Each pass is one long day that starts before dawn, and Cho La crosses a small glacier, where you'll wear microspikes.",
+      "Teahouses range from comfortable lodges in Namche to basic rooms at Lungden, Thangnak and Dzongla. It's our hardest trek without a summit climb, so you should have trekked at altitude before."
     ],
     "highlights": [
-      "Three passes: Kongma La, Cho La, Renjo La",
-      "Includes Everest Base Camp & Gokyo Lakes",
-      "The most comprehensive Khumbu experience possible",
-      "Gokyo Ri sunrise and a full rest day among the lakes",
-      "Quiet Thame valley approach before the high passes"
+      "Cross Renjo La, Cho La and Kongma La, all above 5,300 m",
+      "Climb Gokyo Ri and spend a day among the Gokyo lakes",
+      "Everest Base Camp on day 12, then sunrise from Kalapathar (5,545 m)",
+      "Walk in through the quiet Thame valley",
+      "A rest day at Chhukung, below Lhotse and Island Peak"
     ],
     "permits": [
       {
@@ -2058,10 +2058,10 @@ export const treks: Trek[] = [
       "Alcoholic beverages",
       "Tips"
     ],
-    "fitness": "Excellent fitness and previous trekking at altitude (ideally above 5,000 m) are strongly recommended. Expect 6–9 hour days and three pass crossings of up to 9 hours at 5,350–5,550 m, over rocky ground, moraine and possible snow or glacier. Crampons or microspikes are standard equipment for Cho La.",
+    "fitness": "Excellent fitness and previous trekking at altitude (ideally above 5,000 m) are strongly recommended. Expect 6–9 hour days and three pass crossings of up to 9 hours at 5,350–5,550 m, over rocky ground, moraine and possible snow or glacier. Microspikes are standard equipment for Cho La, and we lend them to you.",
     "safetyNotes": [
       "Each pass is crossed in one long day at 5,350–5,550 m, with little chance to descend mid-way. Start before dawn, accept turning back or delaying if weather or health requires, and report any symptoms of altitude sickness at once.",
-      "The Cho La glacier crossing can hold crevasses and hidden ice; the guide may rope the group and require crampons. Snowfall can close any of the passes for a day or more, so the schedule includes rest days that act as buffers.",
+      "The Cho La glacier crossing is often icy, so you wear microspikes and follow your guide's line across. Snowfall can close any of the passes for a day or more, so the schedule includes rest days that act as buffers.",
       "The Thame to Lungden day gains about 580 m of sleeping altitude, slightly more than ideal, and the Phakding to Namche day about 790 m. Both follow easier days, but follow the planned stops closely, never skip an acclimatization day and report headaches or poor sleep at once.",
       "Large parts of the route are far from help. Helicopter evacuation is the only quick option, so your insurance must cover it above 5,000 m."
     ],
@@ -2091,7 +2091,7 @@ export const treks: Trek[] = [
         "distanceKm": "~8 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Phakding",
-        "description": "Fly to Lukla (2,860 m), or to Manthali first in the peak seasons, after a drive of 4–5 hours. The gentle first walk follows the Dudh Kosi through pine forest, past mani walls and small villages, to Phakding. Take it easy; you have a long journey ahead."
+        "description": "Fly to Lukla (2,860 m), or to Manthali first in the peak seasons, after a drive of 4–5 hours. The gentle first walk follows the Dudh Kosi through pine forest, past mani walls and small villages, to Phakding. Take it easy: there are almost three weeks to go."
       },
       {
         "day": 2,
@@ -2146,7 +2146,7 @@ export const treks: Trek[] = [
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Lungden",
-        "description": "Take a short walk toward the start of the Renjo La trail, then rest at 4,380 m. Check your crampons or spikes with your guide and agree an early start. This day also acts as a weather buffer before the first pass."
+        "description": "Take a short walk toward the start of the Renjo La trail, then rest at 4,380 m. Check your microspikes with your guide and agree an early start. This day also acts as a weather buffer before the first pass."
       },
       {
         "day": 7,
@@ -2190,7 +2190,7 @@ export const treks: Trek[] = [
         "distanceKm": null,
         "meals": "Breakfast, packed lunch, dinner",
         "stay": "Teahouse, Dzongla",
-        "description": "Start early for a steep, rocky climb to the pass approach, then a glacier crossing that needs careful footwork, and crampons or a rope when conditions demand it. From the prayer-flag cairn, a steep descent over loose rock and snow drops into the Dzongla valley below Cholatse and Ama Dablam. This is the technical heart of the trek."
+        "description": "Start early for a steep, rocky climb to the pass approach, then a glacier crossing that needs careful footwork, in microspikes. From the prayer-flag cairn, a steep descent over loose rock and snow drops into the Dzongla valley below Cholatse and Ama Dablam. This is the technical heart of the trek."
       },
       {
         "day": 11,
@@ -2216,14 +2216,14 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Gorak Shep to Lobuche",
+        "title": "Sunrise on Kalapathar (5,545 m), then down to Lobuche",
         "sleepAlt": 4940,
-        "activity": "Trek",
-        "duration": "2–3 hrs trek",
+        "activity": "Climb and trek",
+        "duration": "2–3 hrs climb + 2–3 hrs trek",
         "distanceKm": "~4–5 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Lobuche",
-        "description": "A short descent that doubles as a rest day before the last and highest pass. Eat well, sort out gear and sleep early. The itinerary does not include Kalapathar, to keep the highest point of the trip to the Kongma La."
+        "description": "Leave Gorak Shep before dawn and climb Kalapathar for sunrise over Everest, with Pumori right above you. Back at Gorak Shep for breakfast, then a short walk down to Lobuche. Eat well, sort out your gear and sleep early, as the last and highest pass is tomorrow."
       },
       {
         "day": 14,
@@ -2316,7 +2316,7 @@ export const treks: Trek[] = [
     "id": "chola",
     "region": "everest",
     "title": "Cho La Pass & EBC",
-    "tagline": "Cross the Cho La glaciated pass at 5,420m connecting the EBC route to the Gokyo valley — crampons required, spectacular high-mountain terrain.",
+    "tagline": "Cross the Cho La (5,420 m), a glacier pass that links the Everest Base Camp trail with the Gokyo lakes.",
     "difficulty": "double",
     "tags": [
       "pass"
@@ -2339,11 +2339,11 @@ export const treks: Trek[] = [
     "operatorNote": null,
     "overview": [
       "The Cho La links the Everest Base Camp trail with the Gokyo valley, and this trek uses it to join the two most famous walks in the Khumbu into a single loop. You climb the classic route to Gorak Shep and Everest Base Camp, cross the Cho La from Dzongla to Thangnak, walk beneath the Ngozumpa Glacier to Gokyo, climb Gokyo Ri and return down the Gokyo valley to Namche.",
-      "The pass is the technical highlight. The climb is steep and rocky, and near the top a section of glacier needs careful footwork, crampons and, when the guide judges it necessary, a rope. It is not a mountaineering climb, but it is more serious than ordinary trekking, and snow or ice can make it harder. The base camp section comes first, so you cross at your best acclimatized.",
+      "The pass is the technical highlight. The climb is steep and rocky, and near the top a section of glacier needs careful footwork and microspikes. It is not a mountaineering climb, but it is more serious than ordinary trekking, and snow or ice can make it harder. The base camp section comes first, so you cross at your best acclimatized.",
       "The route is organized in the classic Khumbu way, with rest days at Namche and Dingboche and plenty of time at Gokyo. Kalapathar is not included, to keep the highest point of the trip to the pass; many trekkers like to add it, and we can discuss that with you."
     ],
     "highlights": [
-      "Glacier crossing with crampons — an alpine experience",
+      "Cross the small glacier on Cho La in microspikes",
       "Combines EBC & Gokyo Lakes in one route",
       "Spectacular ice formations on the pass",
       "Everest Base Camp and the Gokyo lakes in a single loop",
@@ -2375,9 +2375,9 @@ export const treks: Trek[] = [
       "Alcoholic beverages",
       "Tips"
     ],
-    "fitness": "Excellent fitness and previous trekking above 4,500 m are recommended. The pass day is typically 7–8 hours at over 5,000 m with steep rock, a glacier section and a loose descent. Crampons, and comfort using them, are required; ask us about a short practice session before the crossing.",
+    "fitness": "Excellent fitness and previous trekking above 4,500 m are recommended. The pass day is typically 7–8 hours at over 5,000 m with steep rock, a glacier section and a loose descent. You will wear microspikes on the glacier, and we lend them to you.",
     "safetyNotes": [
-      "The Cho La glacier may hold crevasses and hidden ice, and conditions vary from year to year. Your guide decides whether to rope up, delay the crossing or turn back; follow those decisions without argument.",
+      "The Cho La glacier may hold crevasses and hidden ice, and conditions vary from year to year. Your guide decides whether to delay the crossing or turn back; follow those decisions without argument.",
       "The pass is a single long day with no easy way down. Start before dawn, carry enough food and water, and report headaches, nausea or poor balance before you commit to the climb.",
       "Sleeping altitude gains on the Tengboche to Dingboche and Dingboche to Lobuche days are a little over 500 m, and Phakding to Namche is about 790 m. Keep to the planned stops and do not skip a rest day.",
       "The Dzongla, Thangnak and Gokyo sections are remote. Helicopter evacuation is the only fast way out, and your insurance must cover it above 5,000 m."
@@ -2496,7 +2496,7 @@ export const treks: Trek[] = [
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Dzongla",
-        "description": "Retrace the glacier moraine to Lobuche and then take the trail that traverses the hillside to Dzongla, a small settlement beneath Cholatse and Tawache. Dropping about 300 m should give you a better night. Prepare crampons and layers for the pass tomorrow."
+        "description": "Retrace the glacier moraine to Lobuche and then take the trail that traverses the hillside to Dzongla, a small settlement beneath Cholatse and Tawache. Dropping about 300 m should give you a better night. Get your microspikes and layers ready for the pass tomorrow."
       },
       {
         "day": 10,
@@ -2507,7 +2507,7 @@ export const treks: Trek[] = [
         "distanceKm": "~10 km",
         "meals": "Breakfast, packed lunch, dinner",
         "stay": "Teahouse, Thangnak",
-        "description": "Start before dawn with a steep rocky climb toward the pass, cross a section of glacier with careful footwork (crampons, and a rope if the guide thinks it needed) and reach the prayer-flag cairn. Then drop steeply on loose rock to the pastures of Thangnak, also written Dragnag. This is the hardest day of the trek."
+        "description": "Start before dawn with a steep rocky climb toward the pass, cross a section of glacier with careful footwork (in microspikes) and reach the prayer-flag cairn. Then drop steeply on loose rock to the pastures of Thangnak, also written Dragnag. This is the hardest day of the trek."
       },
       {
         "day": 11,

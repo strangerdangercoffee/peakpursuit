@@ -501,9 +501,8 @@ export default function GearPage() {
               {cat.category === "technical" && (
                 <div className="info-box info-box-amber" style={{ marginBottom: "1.5rem" }}>
                   <div className="info-box-title">When You Need Technical Gear</div>
-                  Crampons and ice axe are required for: Three High Passes (Cho La crossing),
-                  Lobuche Peak, Island Peak, Mera Peak. Recommended for: Cho La Pass, Kongma La in
-                  winter/spring, any off-trail glacier travel.
+                  Crampons and ice axe are required for Lobuche Peak, Island Peak and Mera Peak.
+                  On the Cho La and Kongma La passes, the microspikes we lend you are usually enough.
                 </div>
               )}
 

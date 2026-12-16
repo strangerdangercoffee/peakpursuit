@@ -24,7 +24,7 @@ export interface RegionMapData {
   overview: [[number, number], [number, number]];
 }
 
-const KHUMBU: Record<string, MapPlace> = {
+export const KHUMBU: Record<string, MapPlace> = {
   lukla: { name: "Lukla", lat: 27.6889, lng: 86.7306, label: true, kind: "airstrip" },
   phakding: { name: "Phakding", lat: 27.7406, lng: 86.7128 },
   namche: { name: "Namche Bazaar", lat: 27.8044, lng: 86.717, label: true },

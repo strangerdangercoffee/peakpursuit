@@ -342,10 +342,10 @@ export default function RouteMap({ route, formatAlt, activeDay, onSelectDay, pos
           [Math.min(...lngs), Math.min(...lats)],
           [Math.max(...lngs), Math.max(...lats)],
         ],
-        { padding: { top: 90, bottom: 70, left: 50, right: 50 }, bearing: OVERVIEW.bearing }
+        { padding: { top: 90, bottom: 70, left: 50, right: 50 }, bearing: route.bearing ?? OVERVIEW.bearing }
       );
       if (!cam) return;
-      const target = { center: cam.center, zoom: (cam.zoom ?? 11) + (map.getCanvas().clientWidth < 520 ? -0.25 : 0.15), pitch: OVERVIEW.pitch, bearing: OVERVIEW.bearing };
+      const target = { center: cam.center, zoom: (cam.zoom ?? 11) + (map.getCanvas().clientWidth < 520 ? -0.25 : 0.15), pitch: OVERVIEW.pitch, bearing: route.bearing ?? OVERVIEW.bearing };
       if (animate && !reduceMotion.current) map.flyTo({ ...target, duration: 1800 });
       else map.jumpTo(target);
     },
@@ -379,7 +379,7 @@ export default function RouteMap({ route, formatAlt, activeDay, onSelectDay, pos
             center: [route.stops[0].lng, route.stops[0].lat],
             zoom: 11,
             pitch: OVERVIEW.pitch,
-            bearing: OVERVIEW.bearing,
+            bearing: route.bearing ?? OVERVIEW.bearing,
             maxPitch: 80,
             cooperativeGestures: true,
             attributionControl: { compact: true },

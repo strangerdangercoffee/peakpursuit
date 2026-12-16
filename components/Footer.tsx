@@ -1,6 +1,21 @@
 import Link from "next/link";
 import { GOOGLE_REVIEWS_URL } from "@/lib/contact";
 import Logo from "@/components/Logo";
+import { ALL_TREKS } from "@/data/treks";
+import { trekHref } from "@/lib/treks";
+
+const FOOTER_TREKS: [string, string][] = [
+  ["ebc", "Everest Base Camp"],
+  ["3passes", "Three High Passes"],
+  ["amadablam", "Ama Dablam BC"],
+  ["gokyo", "Gokyo Lakes & Ri"],
+  ["lobuche", "Lobuche Peak"],
+];
+/** A trek's own page once it has one, otherwise its card on /treks. */
+const hrefFor = (id: string) => {
+  const t = ALL_TREKS.find((x) => x.id === id);
+  return t ? trekHref(t) : `/treks?trek=${id}`;
+};
 
 export default function Footer() {
   return (
@@ -47,11 +62,9 @@ export default function Footer() {
           <div>
             <div className="footer-heading">Treks</div>
             <ul className="footer-links">
-              <li><Link href="/treks?trek=ebc">Everest Base Camp</Link></li>
-              <li><Link href="/treks?trek=3passes">Three High Passes</Link></li>
-              <li><Link href="/treks?trek=amadablam">Ama Dablam BC</Link></li>
-              <li><Link href="/treks?trek=gokyo">Gokyo Lakes &amp; Ri</Link></li>
-              <li><Link href="/treks?trek=lobuche">Lobuche Peak</Link></li>
+              {FOOTER_TREKS.map(([id, label]) => (
+                <li key={id}><Link href={hrefFor(id)}>{label}</Link></li>
+              ))}
               <li><Link href="/treks">View All Treks →</Link></li>
             </ul>
           </div>

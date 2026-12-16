@@ -37,8 +37,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const t = getTrekBySlug(params.slug);
   if (!t) return {};
   const region = getRegion(t.region);
-  const title = `${t.title} Trek: ${t.days} Days | Peak Pursuit`;
-  const description = `${t.days}-day ${t.title} trek in the ${region?.name ?? "Himalaya"}, with a Nepali-owned company. Max ${altLabel(
+  const name = /\btrek$/i.test(t.title) ? t.title : `${t.title} Trek`;
+  const title = `${name}: ${t.days} Days | Peak Pursuit`;
+  const description = `${t.days}-day ${name} in the ${region?.name ?? "Himalaya"}, with a Nepali-owned company. Max ${altLabel(
     t.maxAlt
   )}, groups of up to 12, from ${priceLabel(t)} per person. Day-by-day itinerary, route map and packing list.`;
   return {
@@ -158,7 +159,10 @@ export default function TrekPage({ params }: { params: { slug: string } }) {
 
   return (
     <UnitsProvider>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structured)} />
+      {/* One block per item: some readers (browser extensions, older crawlers) expect a single object, not a list. */}
+      {structured.map((item, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={jsonLd(item)} />
+      ))}
 
       {/* ══ HERO ══ */}
       <header className="tp-hero">

@@ -60,10 +60,10 @@ export const trekSlug = (t: Trek): string =>
   t.title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
 /**
- * Treks that already have their own page. Prototype: Everest Base Camp only, while the
- * template is reviewed. Add ids here (or remove the filter) to roll pages out.
+ * Treks that already have their own page. Rolling out region by region: add ids here as each
+ * trek gets its route map, overview headline, safety points and FAQs.
  */
-export const TREK_PAGES_LIVE: string[] = ["ebc"];
+export const TREK_PAGES_LIVE: string[] = ["ebc", "gokyo", "3passes"];
 
 export const hasTrekPage = (t: Trek): boolean => TREK_PAGES_LIVE.includes(t.id);
 export const trekPath = (t: Trek): string => `/treks/${trekSlug(t)}`;
