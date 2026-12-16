@@ -7,8 +7,10 @@ import Icon, { Stars, type IconName } from "@/components/Icon";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import type { Trek as CatalogueTrek } from "@/data/treks/types";
+import DifficultyBadge from "@/components/DifficultyBadge";
 import { DIFFICULTY, altLabel, getTrek, placeholderUri, priceLabel, regionGroups, trekImageSrc } from "@/lib/treks";
-import { DEPOSIT_RATE, PRIVATE_GUIDE_PER_PERSON, formatUsd, quote, type PayMethod } from "@/lib/pricing";
+import { DEPOSIT_RATE, MAX_GROUP_SIZE, PRIVATE_GUIDE_PER_PERSON, formatUsd, quote, type PayMethod } from "@/lib/pricing";
+import { addonsFor, addonsPerPerson } from "@/data/addons";
 
 // ── Types ──
 interface Trek {
@@ -63,11 +65,8 @@ const CUSTOM_TREK: Trek = {
 
 // Gear catalogue
 const GEAR_ITEMS: GearItem[] = [
-  { id: "sleeping-bag", name: "Sleeping Bag", icon: "sleeping", priceLabel: "$2.50/day", temp: -15, perDay: 2.5 },
-  { id: "down-jacket", name: "Down Jacket", icon: "jacket", priceLabel: "$3/day", temp: 0, perDay: 3 },
   { id: "boots", name: "Trekking Boots", icon: "boots", priceLabel: "$4/day", temp: 0, perDay: 4 },
   { id: "pack", name: "Trekking Pack", icon: "pack", priceLabel: "$3/day", temp: 0, perDay: 3 },
-  { id: "poles", name: "Trekking Poles", icon: "poles", priceLabel: "$1.50/day", temp: 0, perDay: 1.5 },
   { id: "glasses", name: "Glacier Glasses", icon: "glasses", priceLabel: "$1.50/day", temp: 0, perDay: 1.5 },
   { id: "crampons", name: "Crampons", icon: "crampons", priceLabel: "$2/day", temp: 0, perDay: 2 },
   { id: "ice-axe", name: "Ice Axe", icon: "iceaxe", priceLabel: "$2/day", temp: 0, perDay: 2 },
@@ -107,6 +106,7 @@ interface BookingDraft {
   groupSize: number;
   selectedGear: string[];
   privateGuide: boolean;
+  addons?: string[];
   firstName: string;
   lastName: string;
   email: string;
@@ -154,7 +154,8 @@ function BookInner() {
   const [calMonth, setCalMonth] = useState(4); // May (0-indexed)
 
   // Step 3 extras
-  const [privateGuide, setPrivateGuide] = useState(false);
+  const [privateGuide, setPrivateGuide] = useState(sp.get("private") === "1");
+  const [addons, setAddons] = useState<string[]>(() => (sp.get("addons") || "").split(",").filter(Boolean));
 
   // Step 4 form
   const [firstName, setFirstName] = useState("");
@@ -175,7 +176,12 @@ function BookInner() {
 
   // ── Derived totals — same rules the server uses to charge (lib/pricing.ts) ──
   const depositPct = Math.round(DEPOSIT_RATE * 100);
-  const quoteInput = { pricePerPerson: trek.price, groupSize, privateGuide };
+  // Upgrades on offer for this trek, and what the chosen ones cost per person.
+  const catTrek = getTrek(trek.id);
+  const offeredAddons = catTrek ? addonsFor(catTrek) : [];
+  const chosenAddons = catTrek ? addonsPerPerson(catTrek, addons) : [];
+  const addonsPP = chosenAddons.reduce((n, a) => n + a.perPerson, 0);
+  const quoteInput = { pricePerPerson: trek.price, groupSize, privateGuide, addonsPerPerson: addonsPP };
   const qCard = quote({ ...quoteInput, method: "card" });
   const qBank = quote({ ...quoteInput, method: "bank" });
   const q = payMethod === "bank" ? qBank : qCard;
@@ -203,6 +209,12 @@ function BookInner() {
 
   // ── Calendar cells ──
   const today = useMemo(() => new Date(), []);
+  // Open the calendar on the current month (set after mount so the server render matches).
+  useEffect(() => {
+    const now = new Date();
+    setCalYear(now.getFullYear());
+    setCalMonth(now.getMonth());
+  }, []);
   const calendarCells = useMemo(() => {
     const cells: Array<{ key: string; empty: boolean; day?: number; dateStr?: string; classes: string; title?: string; selectable: boolean }> = [];
     const firstDay = new Date(calYear, calMonth, 1).getDay();
@@ -238,6 +250,14 @@ function BookInner() {
   // ── Handlers ──
   function selectTrekOption(t: Trek) {
     setTrek(t);
+    // Keep only upgrades the newly chosen trek offers.
+    const cat = getTrek(t.id);
+    const ids = cat ? addonsFor(cat).map((a) => a.id) : [];
+    setAddons((prev) => prev.filter((id) => ids.includes(id)));
+  }
+
+  function toggleAddon(id: string) {
+    setAddons((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   }
 
   function selectDate(dateStr: string) {
@@ -264,7 +284,7 @@ function BookInner() {
   }
 
   function changeSize(delta: number) {
-    setGroupSize((s) => Math.max(1, Math.min(8, s + delta)));
+    setGroupSize((s) => Math.max(1, Math.min(MAX_GROUP_SIZE, s + delta)));
   }
 
   function toggleGear(id: string) {
@@ -303,7 +323,7 @@ function BookInner() {
   // ── Payment ──
   function saveDraft() {
     const draft: BookingDraft = {
-      date, groupSize, selectedGear, privateGuide, firstName, lastName, email, phone,
+      date, groupSize, selectedGear, privateGuide, addons, firstName, lastName, email, phone,
       nationality, experience, medical, insurance, specialReqs, termsChecked, payMethod,
     };
     try {
@@ -328,6 +348,7 @@ function BookInner() {
       if (typeof d.groupSize === "number") setGroupSize(d.groupSize);
       if (Array.isArray(d.selectedGear)) setSelectedGear(d.selectedGear);
       if (typeof d.privateGuide === "boolean") setPrivateGuide(d.privateGuide);
+      if (Array.isArray(d.addons)) setAddons(d.addons.filter((x): x is string => typeof x === "string"));
       setFirstName(d.firstName ?? "");
       setLastName(d.lastName ?? "");
       setEmail(d.email ?? "");
@@ -365,6 +386,7 @@ function BookInner() {
           startDate: date,
           groupSize,
           privateGuide,
+          addons,
           method: payMethod,
           contact: { firstName, lastName, email, phone, nationality, experience, insurance, specialRequests: specialReqs },
         }),
@@ -379,7 +401,7 @@ function BookInner() {
   }
 
   // Step indicator: completed when its index < currentStep - 1
-  const stepLabels = ["Choose Trek", "Pick Dates", "Group & Gear", "Your Info", "Payment"];
+  const stepLabels = ["Choose Trek", "Pick Dates", "Group & Upgrades", "Your Info", "Payment"];
 
   return (
     <div className="booking-page">
@@ -392,7 +414,7 @@ function BookInner() {
           <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.8rem,4vw,2.8rem)", color: "var(--white)", marginBottom: "0.5rem" }}>
             Book Your Himalayan Trek
           </h1>
-          <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "0.95rem" }}>
+          <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.95rem" }}>
             {depositPct}% deposit secures your spot · Balance paid in cash on arrival in Kathmandu
           </p>
         </div>
@@ -472,9 +494,7 @@ function BookInner() {
                           <div className="trek-option-region">{g.info.name}</div>
                           <div className="trek-option-name">{t.title}</div>
                           <div className="trek-option-meta">
-                            <span className={`difficulty-badge ${d.cls}`} style={{ fontSize: "0.7rem", padding: "0.2rem 0.6rem" }}>
-                              <span className="diff-icon">{d.icon}</span> {d.label}
-                            </span>
+                            <DifficultyBadge level={t.difficulty} size="sm" />
                             <span className="meta-item"><Icon name="calendar" /> {t.days} Days</span>
                             <span className="meta-item"><Icon name="pin" /> {altLabel(t.maxAlt)}</span>
                           </div>
@@ -599,14 +619,14 @@ function BookInner() {
             <div className="step-card">
               <h2 className="step-title">Group Size</h2>
               <p className="step-subtitle">
-                How many people will be trekking? Maximum group size is 8 for a quality experience. Private groups available.
+                How many people will be trekking? Groups are up to 12 people. Private treks are available too.
               </p>
               <div className="size-selector">
                 <button className="size-btn" onClick={() => changeSize(-1)} type="button">−</button>
                 <div className="size-display" id="groupSizeDisplay">{groupSize}</div>
                 <button className="size-btn" onClick={() => changeSize(1)} type="button">+</button>
               </div>
-              <div className="size-note">1–8 people · Private guide for up to 4, 2 guides for 5–8</div>
+              <div className="size-note">Group treks are up to {MAX_GROUP_SIZE} people</div>
               <div style={{ marginTop: "1.5rem" }}>
                 <label style={{ display: "flex", alignItems: "center", gap: "0.75rem", cursor: "pointer", fontSize: "0.9rem" }}>
                   <input
@@ -617,12 +637,39 @@ function BookInner() {
                     onChange={(e) => setPrivateGuide(e.target.checked)}
                   />
                   <div>
-                    <div style={{ fontWeight: 700 }}>Request Private Guide (Solo/Couple)</div>
-                    <div style={{ fontSize: "0.82rem", color: "var(--stone)" }}>Fully private experience — +$200/person</div>
+                    <div style={{ fontWeight: 700 }}>Make it a private trek</div>
+                    <div style={{ fontSize: "0.82rem", color: "var(--stone)" }}>A guide just for your group, on your own dates · +{fmtMoney(PRIVATE_GUIDE_PER_PERSON)} per person</div>
                   </div>
                 </label>
               </div>
             </div>
+
+            {offeredAddons.length > 0 && (
+              <div className="step-card">
+                <h2 className="step-title">
+                  Upgrades{" "}
+                  <span style={{ fontSize: "0.85rem", fontWeight: 500, color: "var(--stone)" }}>(Optional)</span>
+                </h2>
+                <p className="step-subtitle">Add any of these to your trek. Prices are per person and go into your total and deposit.</p>
+                <div className="addon-list">
+                  {offeredAddons.map((a) => {
+                    const on = addons.includes(a.id);
+                    const pp = chosenAddons.find((c) => c.id === a.id)?.perPerson ?? a.pricePerPerson;
+                    return (
+                      <label key={a.id} className={`addon-option${on ? " selected" : ""}`}>
+                        <input type="checkbox" checked={on} onChange={() => toggleAddon(a.id)} />
+                        <span className="addon-body">
+                          <span className="addon-name">{a.name}</span>
+                          <span className="addon-desc">{a.description}</span>
+                          {a.note && <span className="addon-note">{a.note}</span>}
+                        </span>
+                        <span className="addon-price">+{fmtMoney(pp)}<small>{a.unit}</small></span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             <div className="step-card">
               <h2 className="step-title">
@@ -630,7 +677,8 @@ function BookInner() {
                 <span style={{ fontSize: "0.85rem", fontWeight: 500, color: "var(--stone)" }}>(Optional — Add to Your Booking)</span>
               </h2>
               <p className="step-subtitle">
-                Pick up in Kathmandu, return after your trek. All gear is professional grade and properly sanitized between rentals.
+                A heavy-weight down jacket, sleeping bag, duffel bag, trekking poles and microspikes are included free on every trek.
+                If you need anything else, rent it here: pick up in Kathmandu and return it after your trek.
               </p>
               <div className="gear-grid" id="gearGrid">
                 {GEAR_ITEMS.map((g) => (
@@ -892,12 +940,18 @@ function BookInner() {
               </div>
               {privateGuide && (
                 <div className="summary-row">
-                  <span className="summary-label">Private guide</span>
+                  <span className="summary-label">Private trek</span>
                   <span className="summary-val">+{fmtMoney(PRIVATE_GUIDE_PER_PERSON)} / person</span>
                 </div>
               )}
+              {chosenAddons.map((a) => (
+                <div className="summary-row" key={a.id}>
+                  <span className="summary-label">{a.name}</span>
+                  <span className="summary-val">+{fmtMoney(a.perPerson)} / person</span>
+                </div>
+              ))}
               <div className="summary-total-row">
-                <span className="summary-total-label">Total</span>
+                <span className="summary-total-label">Total (USD)</span>
                 <span className="summary-total-val" id="summaryTotal">{totalLabel}</span>
               </div>
               <div className="summary-deposit-row">
@@ -919,8 +973,8 @@ function BookInner() {
           </div>
           <div style={{ marginTop: "1rem", background: "var(--white)", borderRadius: "var(--radius)", padding: "1.25rem", boxShadow: "var(--shadow-sm)", border: "1px solid var(--border-dark)" }}>
             <div style={{ fontWeight: 700, fontSize: "0.85rem", marginBottom: "0.75rem", color: "var(--navy)" }}>Need Help?</div>
-            <a href="https://wa.me/9779841000000" style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.87rem", color: "var(--stone-dark)", padding: "0.5rem 0", borderBottom: "1px solid var(--border-dark)" }}>
-              <span><Icon name="chat" /></span> WhatsApp our guide
+            <a href="https://wa.me/9779851173143" style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.87rem", color: "var(--stone-dark)", padding: "0.5rem 0", borderBottom: "1px solid var(--border-dark)" }}>
+              <span><Icon name="chat" /></span> WhatsApp us
             </a>
             <a href="mailto:namaste@peakpursuit.com" style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.87rem", color: "var(--stone-dark)", padding: "0.5rem 0" }}>
               <span><Icon name="mail" /></span> namaste@peakpursuit.com

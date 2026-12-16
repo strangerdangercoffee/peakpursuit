@@ -163,7 +163,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Syabrubesi to Lama Hotel",
+        "title": "Syabrubesi to Lama Hotel",
         "sleepAlt": 2500,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -174,7 +174,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Lama Hotel to Ghoda Tabela",
+        "title": "Lama Hotel to Ghoda Tabela",
         "sleepAlt": 3000,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -185,7 +185,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Ghoda Tabela to Langtang Village",
+        "title": "Ghoda Tabela to Langtang Village",
         "sleepAlt": 3430,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -196,7 +196,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Langtang Village to Kyanjin Gompa",
+        "title": "Langtang Village to Kyanjin Gompa",
         "sleepAlt": 3870,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -229,7 +229,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Kyanjin Gompa to Lama Hotel",
+        "title": "Kyanjin Gompa to Lama Hotel",
         "sleepAlt": 2500,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -240,7 +240,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Lama Hotel to Syabrubesi",
+        "title": "Lama Hotel to Syabrubesi",
         "sleepAlt": 1500,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -401,7 +401,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Syabrubesi to Lama Hotel",
+        "title": "Syabrubesi to Lama Hotel",
         "sleepAlt": 2500,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -412,7 +412,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Lama Hotel to Ghoda Tabela",
+        "title": "Lama Hotel to Ghoda Tabela",
         "sleepAlt": 3000,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -423,7 +423,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Ghoda Tabela to Langtang Village",
+        "title": "Ghoda Tabela to Langtang Village",
         "sleepAlt": 3430,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -434,7 +434,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Langtang Village to Kyanjin Gompa",
+        "title": "Langtang Village to Kyanjin Gompa",
         "sleepAlt": 3870,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -456,7 +456,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Kyanjin Gompa to Lama Hotel",
+        "title": "Kyanjin Gompa to Lama Hotel",
         "sleepAlt": 2500,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -467,7 +467,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Lama Hotel to Thulo Syabru",
+        "title": "Lama Hotel to Thulo Syabru",
         "sleepAlt": 2250,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -478,7 +478,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Thulo Syabru to Dhunche",
+        "title": "Thulo Syabru to Dhunche",
         "sleepAlt": 1960,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -489,7 +489,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Dhunche to Deurali",
+        "title": "Dhunche to Deurali",
         "sleepAlt": 2550,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -500,7 +500,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Deurali to Sing Gompa (Chandanbari)",
+        "title": "Deurali to Sing Gompa (Chandanbari)",
         "sleepAlt": 3300,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -511,7 +511,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Sing Gompa to Cholangpati",
+        "title": "Sing Gompa to Cholangpati",
         "sleepAlt": 3650,
         "activity": "Trek",
         "duration": "2–3 hrs trek",
@@ -522,7 +522,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Cholangpati to Laurebina Yak",
+        "title": "Cholangpati to Laurebina Yak",
         "sleepAlt": 3900,
         "activity": "Trek",
         "duration": "2–3 hrs trek",
@@ -533,7 +533,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Laurebina Yak to Gosaikunda",
+        "title": "Laurebina Yak to Gosaikunda",
         "sleepAlt": 4380,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -566,7 +566,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 17,
-        "title": "Trek from Ghopte to Kutumsang",
+        "title": "Ghopte to Kutumsang",
         "sleepAlt": 2470,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -577,7 +577,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 18,
-        "title": "Trek from Kutumsang to Chisapani",
+        "title": "Kutumsang to Chisapani",
         "sleepAlt": 2215,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -588,7 +588,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 19,
-        "title": "Trek from Chisapani to Sundarijal and drive to Kathmandu",
+        "title": "Chisapani to Sundarijal and drive to Kathmandu",
         "sleepAlt": 1350,
         "activity": "Trek",
         "duration": "4–5 hrs trek, then drive",
@@ -735,7 +735,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Dhunche to Deurali",
+        "title": "Dhunche to Deurali",
         "sleepAlt": 2550,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -746,7 +746,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Deurali to Sing Gompa (Chandanbari)",
+        "title": "Deurali to Sing Gompa (Chandanbari)",
         "sleepAlt": 3300,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -757,7 +757,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Sing Gompa to Cholangpati",
+        "title": "Sing Gompa to Cholangpati",
         "sleepAlt": 3650,
         "activity": "Trek",
         "duration": "2–3 hrs trek",
@@ -768,7 +768,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Cholangpati to Laurebina Yak",
+        "title": "Cholangpati to Laurebina Yak",
         "sleepAlt": 3900,
         "activity": "Trek",
         "duration": "2–3 hrs trek",
@@ -779,7 +779,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Laurebina Yak to Gosaikunda",
+        "title": "Laurebina Yak to Gosaikunda",
         "sleepAlt": 4380,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -801,7 +801,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Gosaikunda to Sing Gompa",
+        "title": "Gosaikunda to Sing Gompa",
         "sleepAlt": 3300,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -812,7 +812,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Sing Gompa to Dhunche",
+        "title": "Sing Gompa to Dhunche",
         "sleepAlt": 1960,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -945,7 +945,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Syabrubesi to Gatlang",
+        "title": "Syabrubesi to Gatlang",
         "sleepAlt": 2240,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -967,7 +967,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Gatlang to Tatopani",
+        "title": "Gatlang to Tatopani",
         "sleepAlt": 2607,
         "activity": "Trek",
         "duration": "5–7 hrs trek",
@@ -978,7 +978,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tatopani to Thuman via Nagthali",
+        "title": "Tatopani to Thuman via Nagthali",
         "sleepAlt": 2340,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -989,7 +989,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Thuman to Briddim",
+        "title": "Thuman to Briddim",
         "sleepAlt": 2230,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1000,7 +1000,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Briddim to Syabrubesi",
+        "title": "Briddim to Syabrubesi",
         "sleepAlt": 1500,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -1114,7 +1114,7 @@ export const treks: Trek[] = [
     "fitness": "You need good aerobic fitness and prior high-altitude trekking experience, ideally a trek above 4,500 m or a previous pass crossing. Expect days of 6 to 10 hours, cold nights in tents at 4,000 m plus and steep snow or ice near the top. Train for at least three months, with long hikes under load, hill repeats and some practice with crampons if you can.",
     "safetyNotes": [
       "Altitude: sleeping heights climb to ~3,870 m at Kyanjin and ~4,200 m at Ngegang before the crossing at ~5,130 m, so we use two acclimatization climbs at Kyanjin and a reserve day at camp. Headache, nausea, breathlessness at rest or confusion mean descend, not continue; this route is remote, and descending can take hours.",
-      "The pass: Ganja La is snow or ice covered much of the year, and conditions change daily. The final approach is steep, and a fixed rope or ladder may be used. The guide decides on the day whether to cross, wait or turn back, and you must be ready to start in the dark and move steadily. Crampons, gaiters, warm gloves, a hooded down jacket and a sleeping bag rated to about -20 C are required.",
+      "The pass: Ganja La is snow or ice covered much of the year, and conditions change daily. The final approach is steep, and a fixed rope or ladder may be used. The guide decides on the day whether to cross, wait or turn back, and you must be ready to start in the dark and move steadily. Crampons, gaiters, warm gloves, a hooded down jacket and a sleeping bag rated to about -20°C are required.",
       "Remoteness: there are no villages, lodges or rescue services between Kyanjin Gompa and Tarkeghyang. Mobile signal is often absent on the camping nights, so we plan for a satellite communicator. Helicopter evacuation is possible only in good weather and must be covered by your insurance.",
       "Conditions after the August 2026 flood: roads and bridges around Syabrubesi were damaged, while the upper Langtang trail was reported largely intact. We confirm road access 48 hours before departure and may change the start to Dhunche or Thulo Syabru. Further rain can still trigger landslides on the lower valley."
     ],
@@ -1155,7 +1155,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Syabrubesi to Lama Hotel",
+        "title": "Syabrubesi to Lama Hotel",
         "sleepAlt": 2500,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1166,7 +1166,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Lama Hotel to Ghoda Tabela",
+        "title": "Lama Hotel to Ghoda Tabela",
         "sleepAlt": 3000,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -1177,7 +1177,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Ghoda Tabela to Langtang Village",
+        "title": "Ghoda Tabela to Langtang Village",
         "sleepAlt": 3430,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -1188,7 +1188,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Langtang Village to Kyanjin Gompa",
+        "title": "Langtang Village to Kyanjin Gompa",
         "sleepAlt": 3870,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -1221,7 +1221,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Kyanjin Gompa to Ngegang camp",
+        "title": "Kyanjin Gompa to Ngegang camp",
         "sleepAlt": 4200,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1254,7 +1254,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Keldang to Dukpu camp",
+        "title": "Keldang to Dukpu camp",
         "sleepAlt": 4040,
         "activity": "Trek",
         "duration": "5–7 hrs trek",
@@ -1265,7 +1265,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Dukpu to Tarkeghyang",
+        "title": "Dukpu to Tarkeghyang",
         "sleepAlt": 2740,
         "activity": "Trek",
         "duration": "5–7 hrs trek",
@@ -1276,7 +1276,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Tarkeghyang to Shermathang",
+        "title": "Tarkeghyang to Shermathang",
         "sleepAlt": 2620,
         "activity": "Trek",
         "duration": "4–5 hrs trek",

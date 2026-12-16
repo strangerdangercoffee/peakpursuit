@@ -60,7 +60,7 @@
   transition: all var(--transition);
 }
 .gear-add-btn:hover { background: var(--amber); }
-.gear-add-btn.added { background: #059669; }
+.gear-add-btn.added { background: #047857; }
 
 .gear-filter { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 3rem; }
 .gear-filter-btn {

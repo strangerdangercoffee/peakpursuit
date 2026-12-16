@@ -70,9 +70,10 @@ Use these as written, or trim them. Keep facts accurate; don't add claims we can
 
 **Founder bio** (website About / "Meet your guide", brochures, press)
 
-> Rajendra "Raj" founded Peak Pursuit in 2026 and is still its lead guide. He has more than 20 years of experience in the Himalaya. He started out as a porter, worked his way up to lead guide and has trained other guides along the way. He speaks Nepali, Hindi, English and French. Walk with him for a day and you'll see how many teahouse owners know him by name, and how often other guides and porters stop to say hi. Because he started as a porter himself, looking after our own team is the part of the business he's proudest of.
+> Rajendra "Raj" Karki founded Peak Pursuit in 2026 and is still its lead guide. He was born in Solukhumbu, the district that includes Everest, and has more than 20 years of experience in the Himalaya. He started out as a porter, worked his way up to lead guide and has trained other guides along the way. He speaks Nepali, Hindi, English and French. Walk with him for a day and you'll see how many teahouse owners know him by name, and how often other guides and porters stop to say hi. Because he started as a porter himself, looking after our own team is the part of the business he's proudest of.
 
 The building blocks for the About page (facts and components, not final copy) are in [`about-page.md`](./about-page.md).
+Raj's full original bio is in [`raj-bio-original.md`](./raj-bio-original.md). What every trek includes (group size, deposit, meals, water, gear) is in [`trip-details.md`](./trip-details.md).
 
 ### Tagline
 
@@ -237,7 +238,10 @@ publishing, read it aloud and cut anything that sounds like generic marketing or
 text (see Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)):
 
 - **Be specific.** Name the trek, the teahouse, the pass, the person. Specific details beat
-  big claims ("world-class", "unforgettable", "breathtaking").
+  vague claims ("world-class", "unforgettable").
+- **Sell the adventure.** We're selling a trip of a lifetime, so vivid adjectives are welcome
+  ("legendary", "dramatic", "one of the great walks on Earth"). Pair each one with a real
+  detail so it lands, and keep safety and logistics copy plain.
 - **Use plain verbs.** "Is" and "has", not "serves as", "boasts", "offers" or "features".
 - **Skip the stock phrases:** "every step of the way", "the time of your life", "nestled",
   "in the heart of", "rich tapestry", "a testament to", "embark on a journey".
@@ -271,19 +275,34 @@ The website's existing CSS variable names map onto the brand palette:
 | `--midnight` | Deep Denim `#164A7A` (dark sections, footer) |
 | `--blue-light` | Himalayan Sky `#6CB4EE` |
 | `--amber-light`, `--gold-light` | Marigold `#FFC85C` |
-| `--amber` | Marigold for white text `#B26A00` (badges, active states) |
+| `--amber` | Deep Marigold `#8A5200` (labels, links, badges; changed from `#B26A00` in Dec 2026 to pass contrast) |
 | `--amber-deep`, `--earth` | Deep Marigold `#8A5200` |
 | `--cream` | Glacier `#EEF6FD` |
 | `--font-display`, `--font-accent` | Fraunces |
 | `--font-body` | Source Sans 3 |
+
+### Trek difficulty
+
+Treks use a 4-level scale shown as 1–4 small peaks plus a name. It replaced the ski-slope
+symbols (green circle to double black diamond), which only skiers read at a glance. Names and
+descriptions live in `lib/difficulty.ts`; the badge is `components/DifficultyBadge.tsx`.
+
+| Level | Name | Means |
+|---|---|---|
+| 1 | Easy-going | Shorter days on good trails, mostly below 4,000 m |
+| 2 | Moderate | 5–6 hours a day, some steep climbs, often up to 4,000–5,000 m |
+| 3 | Challenging | Long days at high altitude, often above 5,000 m, on rough trail |
+| 4 | Expedition | Glaciated high passes or a summit, sometimes with crampons and an ice axe |
 
 ---
 
 ## 8. Open items
 
 - [x] Tagline pair chosen: *Himalayan Guiding, With Care* + *We've Got Your Back, All the Way Up.*
-- [ ] Confirm Raj's full name for the founder bio.
-- [ ] Fill in the missing items in `about-page.md` (marked in brackets), then write the final About page.
+- [x] Raj's full name confirmed: Rajendra Karki.
+- [ ] Official company name is **Peak Pursuit Trekking** (Dec 2026). Decide where the full name is used (footer ©, About, legal pages, structured data) vs the short brand name "Peak Pursuit" (logo, headings).
+- [ ] Confirm Raj's languages (Hindi or not) and years of experience (since 2008 vs "20+ years"). See `raj-bio-original.md`.
+- [x] First version of the About page is live at `/about` (`app/(site)/about/page.tsx`). Still needed: a real photo of Raj, and real trip stories for the "small touches".
 - [ ] Update the website to match: the hero says "Est. 2018", and the About section describes a Sherpa guide with 12+ years who speaks Sherpa. The facts here are 2026, 20+ years, and Nepali, Hindi, English and French.
 - [ ] Confirm the homepage hero video is licensed for commercial use, or replace it with our own footage.
 - [ ] Update the guide portal (`/admin`) text logo to the new `<Logo />` component.

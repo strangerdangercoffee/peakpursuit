@@ -26,6 +26,7 @@ export const region: Region = {
     {
       "src": "/images/landing.JPG",
       "alt": "The runway threshold marked 24 at Lukla airport, with sunbeams breaking through cloud over the valley",
+      "caption": "The airstrip at Lukla, where most Everest treks start.",
       "credit": null,
       "license": null,
       "sourceUrl": null
@@ -33,6 +34,7 @@ export const region: Region = {
     {
       "src": "/images/yak_shrine.JPG",
       "alt": "A white stupa and a resting yak in a high Khumbu valley beneath snow-covered peaks",
+      "caption": "Stupas, prayer flags and yaks line the trails between Sherpa villages.",
       "credit": null,
       "license": null,
       "sourceUrl": null
@@ -40,6 +42,7 @@ export const region: Region = {
     {
       "src": "/images/sunset_everest.jpeg",
       "alt": "The summit pyramid of Everest glowing orange at sunset beside a lower ridge",
+      "caption": "Everest catches the last light of the day.",
       "credit": null,
       "license": null,
       "sourceUrl": null
@@ -67,7 +70,7 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 690,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
     "seasonBadge": "Year-Round",
     "bestSeasons": "Namche can be visited in any month, but October–November and March–May give the clearest views and most reliable flights. Winter is cold in the evenings, and the June–August monsoon often delays flights to Lukla.",
@@ -121,7 +124,7 @@ export const treks: Trek[] = [
     ],
     "hero": {
       "src": "/images/trek_namche.jpg",
-      "alt": "Namche Bazaar's tiered, colourful rooftops spread across a steep hillside bowl in the Khumbu",
+      "alt": "Namche Bazaar's tiered, colorful rooftops spread across a steep hillside bowl in the Khumbu",
       "credit": null,
       "license": null,
       "sourceUrl": null
@@ -149,7 +152,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -171,7 +174,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -218,9 +221,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 1290,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct–Nov · Mar–May",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October–November gives the sharpest views of Ama Dablam against deep blue sky; March–May is warmer, with rhododendron forest in flower below Tengboche. Both are also the seasons when climbing teams are camped at the base camp.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -300,7 +303,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -322,7 +325,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -333,7 +336,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tengboche to Pangboche",
+        "title": "Tengboche to Pangboche",
         "sleepAlt": 3930,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -355,7 +358,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Pangboche to Tengboche",
+        "title": "Pangboche to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "3 hrs trek",
@@ -366,7 +369,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Tengboche to Namche Bazaar",
+        "title": "Tengboche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -377,7 +380,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -424,9 +427,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 1490,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct–Nov · Mar–May",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October–November brings the clearest air for views from Gokyo Ri, though nights at Gokyo are very cold. March–May is milder, and the lakes are often partly frozen into April. Snow can linger on the upper trail early in the season.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -506,7 +509,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -528,7 +531,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Phortse via Khumjung",
+        "title": "Namche Bazaar to Phortse via Khumjung",
         "sleepAlt": 3810,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -539,7 +542,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Phortse to Dole",
+        "title": "Phortse to Dole",
         "sleepAlt": 4040,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -550,7 +553,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Dole to Machhermo",
+        "title": "Dole to Machhermo",
         "sleepAlt": 4470,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -561,14 +564,14 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Machhermo to Gokyo",
+        "title": "Machhermo to Gokyo",
         "sleepAlt": 4790,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Gokyo",
-        "description": "The path climbs onto the huge moraine wall of the Ngozumpa Glacier and passes the first two lakes, Longponga and Taujung. Gokyo village sits on the shore of the third lake, Dudh Pokhari, with the cone of Gokyo Ri rising behind it. The turquoise colour changes by the hour with the light and the cloud."
+        "description": "The path climbs onto the huge moraine wall of the Ngozumpa Glacier and passes the first two lakes, Longponga and Taujung. Gokyo village sits on the shore of the third lake, Dudh Pokhari, with the cone of Gokyo Ri rising behind it. The turquoise color changes by the hour with the light and the cloud."
       },
       {
         "day": 8,
@@ -594,7 +597,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Gokyo to Dole",
+        "title": "Gokyo to Dole",
         "sleepAlt": 4040,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -605,7 +608,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Dole to Namche Bazaar",
+        "title": "Dole to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -616,7 +619,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -651,52 +654,52 @@ export const treks: Trek[] = [
     "id": "ebc",
     "region": "everest",
     "title": "Everest Base Camp",
-    "tagline": "The world's most legendary trek. Stand at the foot of the world's highest mountain, feel the thin air at 5,364m, and look up at the Khumbu Icefall.",
+    "tagline": "The legendary two-week walk through Sherpa villages to the foot of the world's highest mountain.",
     "difficulty": "black",
     "tags": [
       "cultural"
     ],
     "days": 14,
     "walkingDays": 9,
-    "maxAlt": 5364,
-    "maxAltName": "Everest Base Camp (the Kalapathar viewpoint on Day 11 reaches about 5,545 m)",
+    "maxAlt": 5545,
+    "maxAltName": "Kalapathar, above Everest Base Camp",
     "distanceKm": 130,
     "startPoint": "Lukla (flight from Kathmandu or Manthali)",
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 1890,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "The price is per person for a group trek.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct–Nov · Mar–May",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October–November has the clearest skies and the most settled weather, with cold nights. March–May is warmer and is the season when expedition tents fill Everest Base Camp. In autumn the camp itself is mostly empty, which some trekkers prefer.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
-      "This is the classic: a fortnight up the Khumbu valley from Lukla to the foot of the Khumbu Icefall and back, sleeping in teahouses in Sherpa villages the whole way. You pass the monasteries at Tengboche and Pangboche, climb above the treeline to Dingboche and Lobuche, walk beside the Khumbu Glacier and finish with Everest Base Camp itself and the pre-dawn summit of Kalapathar, the best ground-level view of Everest.",
-      "The pace is deliberately unhurried. There are two full days in Namche and two at Dingboche, each with a walk higher than where you sleep, so the body has time to adapt before the thin-air days at Lobuche and Gorak Shep. You will probably still feel the altitude, but this is the structure that gives most healthy trekkers a good chance of reaching the top.",
-      "It is a demanding trek rather than a technical one: long days on rocky trails, cold nights above 4,900 m, basic rooms at Gorak Shep and a very early start for Kalapathar. If you are fit, prepared and flexible about weather, it is one of the most rewarding walks in the world."
+      "You fly into Lukla's hillside airstrip and follow the Dudh Kosi river up to Namche Bazaar, the Sherpa market town that's home for your first three nights. From there the trail climbs past the monastery at Tengboche, above the treeline to Dingboche, and along the Khumbu Glacier to Gorak Shep, the last teahouses before base camp.",
+      "On day 10 you reach base camp, with the Khumbu Icefall towering above. Before dawn the next day you climb Kalapathar to watch the sun come up over Everest.",
+      "We take the climb slowly, with three nights each in Namche and Dingboche, so your body has time to adjust to the thin air. It's a hard trek, but you don't need climbing experience."
     ],
     "highlights": [
-      "Reach legendary Everest Base Camp at 5,364m",
-      "Summit Kalapathar (5,545m) for best Everest sunrise",
-      "Fly into Lukla — one of the world's most dramatic airports",
-      "Two acclimatization stops, in Namche and Dingboche, each with a hike higher than where you sleep",
-      "Tengboche and Pangboche monasteries beneath Ama Dablam"
+      "Stand at Everest Base Camp (5,364 m), where Everest expeditions begin",
+      "Watch sunrise over Everest from Kalapathar (5,545 m), the best view of the summit you can walk to",
+      "Fly into Lukla, one of the most dramatic airstrips in the world",
+      "Three nights in Namche Bazaar, with its bakeries, gear shops and views of Thamserku",
+      "Visit the monasteries at Tengboche and Pangboche, beneath Ama Dablam"
     ],
     "permits": [
       {
         "name": "Sagarmatha National Park entry permit",
-        "note": "NPR 3,000 per foreign visitor (some operators add 13% VAT), roughly US$22–27. Buy at the Nepal Tourism Board / DNPWC counter in Kathmandu or at the Monjo park gate; it is charged once per entry."
+        "note": "Included. About NPR 3,000 (roughly US$22) per person, paid once when we enter the park at Monjo."
       },
       {
         "name": "Khumbu Pasang Lhamu Rural Municipality trek card",
-        "note": "NPR 2,000–3,000 per person depending on length of stay (published rates vary by source), paid in rupees at Lukla or Monjo; it cannot be prepaid in Kathmandu. This local card replaced TIMS in the Khumbu, so a separate TIMS card is not needed."
+        "note": "Included. The local municipality's trekking card, about NPR 2,000–3,000 per person depending on how long you stay. We pick it up in Lukla or Monjo. It replaced the old TIMS card in the Khumbu, so you don't need one."
       }
     ],
     "included": [
-      "Experienced certified guide",
-      "Porter service",
+      "A licensed, trained guide",
+      "Porters (one for every two trekkers)",
       "All required permits (see the permit list above)",
       "Teahouse accommodation along the route",
       "Airport transfers",
@@ -707,20 +710,20 @@ export const treks: Trek[] = [
       "Nepal visa",
       "Travel insurance (mandatory)",
       "Personal gear",
-      "Alcoholic beverages",
+      "Snacks and other drinks",
       "Tips"
     ],
-    "fitness": "Strong aerobic fitness and comfort walking 5–8 hours a day for two weeks. No technical skills, but previous multi-day trekking and ideally some time above 3,000 m help. Train with hills and a loaded pack for 8–12 weeks; Kalapathar and base camp days are long, cold and at 5,000 m or more.",
+    "fitness": "You'll walk 5–8 hours most days, on rocky trail, for two weeks. No climbing skills are needed, but a multi-day trek before, ideally above 3,000 m, helps a lot. Train on hills with a loaded pack for 8–12 weeks before you go.",
     "safetyNotes": [
-      "Altitude sickness is the main risk. The schedule includes two acclimatization stops, but you can still be affected at Lobuche and Gorak Shep. Report headache, nausea, breathlessness at rest or unsteady walking immediately. Never ascend with symptoms; if they worsen, descend.",
-      "Sleeping gains on the Tengboche–Dingboche and Dingboche–Lobuche days are a little over 500 m. Stick to the planned stops, drink 3–4 litres a day and do not add extra height on rest days.",
-      "Lukla flights are often delayed by weather. Keep a spare day or two before your international flight and check that your insurance covers helicopter evacuation above 5,000 m.",
-      "Gorak Shep nights are very cold and sleep can be poor. Start Kalapathar in the dark only when your guide says conditions are safe; winds and temperatures near -20 C are possible in the main seasons."
+      "Altitude sickness is the main risk. The schedule has two acclimatization stops, but you can still feel it at Lobuche and Gorak Shep. Tell your guide straight away about a headache, nausea, breathlessness at rest or unsteady walking. We never go higher with symptoms, and if they get worse, we go down.",
+      "On the Tengboche to Dingboche and Dingboche to Lobuche days, you sleep a little over 500 m higher than the night before. We stick to the planned stops, and you'll want to drink 3–4 liters of water a day.",
+      "Nights at Gorak Shep are very cold, and most people sleep badly. We only set off for Kalapathar in the dark when your guide says it's safe. Expect wind and temperatures near -20°C in the main seasons."
     ],
     "hero": {
-      "src": "/images/trek_ebc.jpg",
-      "alt": "A steep rock-and-snow Himalayan peak rising above a glacier in the Khumbu under a blue sky",
-      "credit": null,
+      "src": "/images/ebc/hero-everest-from-kalapathar.jpg",
+      "alt": "Everest's dark summit pyramid and the sharp snow peak of Nuptse above the Khumbu Glacier, seen from Kalapathar on a clear morning",
+      "position": "center 12%",
+      "credit": "Peak Pursuit",
       "license": null,
       "sourceUrl": null
     },
@@ -747,7 +750,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -780,7 +783,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -791,7 +794,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -809,7 +812,7 @@ export const treks: Trek[] = [
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Dingboche",
-        "description": "Climb the ridge behind the village toward Nangkartshang (about 5,000–5,100 m), as high as feels comfortable, for views of Makalu, Lhotse and Ama Dablam. Return to sleep at 4,410 m: climb high, sleep low. The night sky above Dingboche can be spectacular if the clouds stay away."
+        "description": "Climb the ridge behind the village toward Nangkartshang (about 5,000–5,100 m), as high as feels comfortable, for views of Makalu, Lhotse and Ama Dablam. Return to sleep at 4,410 m: climb high, sleep low. On a clear night the sky above Dingboche is full of stars."
       },
       {
         "day": 8,
@@ -824,7 +827,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Dingboche to Lobuche",
+        "title": "Dingboche to Lobuche",
         "sleepAlt": 4940,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -857,7 +860,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Pheriche to Namche Bazaar",
+        "title": "Pheriche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -868,7 +871,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -914,7 +917,7 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 1790,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
     "seasonBadge": "Full Moon Specials",
     "bestSeasons": "The Kalapathar climb works best in October–November and March–May, when mornings are clearest. Full-moon dates add a silver light on the peaks; nights are coldest in late autumn, and cloud can still hide the view in any season.",
@@ -962,7 +965,7 @@ export const treks: Trek[] = [
     "fitness": "Strong aerobic fitness and the stamina for several 5–7 hour days. No technical skills, but you will climb in sub-zero darkness at over 5,000 m, so previous trekking at altitude helps. Train with hills and a loaded pack for 8–12 weeks beforehand.",
     "safetyNotes": [
       "Kalapathar is climbed at 5,100–5,545 m after a night at Gorak Shep. If you wake with a headache, nausea or poor balance, say so and skip the climb; descending is the right call.",
-      "Pre-dawn temperatures can reach -20 C with wind. Frostbite risk is real: carry insulated mittens, a warm hat, goggles or glasses and chemical hand warmers, and keep your water bottle inside your jacket.",
+      "Pre-dawn temperatures can reach -20°C with wind. Frostbite risk is real: carry insulated mittens, a warm hat, goggles or glasses and chemical hand warmers, and keep your water bottle inside your jacket.",
       "A full-moon night climb is only attempted in settled weather, on the guide's decision; headlamps are still carried and the descent is often slower than the ascent.",
       "Sleeping altitude gains on the Tengboche–Dingboche and Dingboche–Lobuche days are slightly more than 500 m. Stay with the planned stops and do not skip the Dingboche rest days. Make sure your insurance covers helicopter evacuation above 5,000 m."
     ],
@@ -996,7 +999,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1018,7 +1021,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1029,7 +1032,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1062,7 +1065,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Dingboche to Lobuche",
+        "title": "Dingboche to Lobuche",
         "sleepAlt": 4940,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -1095,7 +1098,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Pheriche to Namche Bazaar",
+        "title": "Pheriche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -1106,7 +1109,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1155,9 +1158,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 1690,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct–Nov · Mar–May",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October–November is the most reliable window for crossing the pass, with settled weather and little snow; March–May is also good, though snow can linger on the climb early in spring. Avoid the monsoon and midwinter, when the pass can be iced and cloudy.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -1237,7 +1240,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1259,7 +1262,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Thame",
+        "title": "Namche Bazaar to Thame",
         "sleepAlt": 3800,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -1281,7 +1284,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Thame to Lungden",
+        "title": "Thame to Lungden",
         "sleepAlt": 4380,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1336,7 +1339,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Gokyo to Dole",
+        "title": "Gokyo to Dole",
         "sleepAlt": 4040,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1347,7 +1350,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Dole to Namche Bazaar",
+        "title": "Dole to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1358,7 +1361,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Namche Bazaar to Phakding",
+        "title": "Namche Bazaar to Phakding",
         "sleepAlt": 2652,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1369,7 +1372,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Phakding to Lukla",
+        "title": "Phakding to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -1418,9 +1421,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 2290,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct–Nov · Mar–May",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October–November has the clearest skies and dry trails in the lower hills; March–May brings warm days and rhododendron blossom on the Solu ridges. The monsoon (June–August) makes the lower trail muddy and leech-prone, and midwinter snow can close the Lamjura La.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -1504,7 +1507,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Jiri to Shivalaya",
+        "title": "Jiri to Shivalaya",
         "sleepAlt": 1790,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1515,7 +1518,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Shivalaya to Bhandar",
+        "title": "Shivalaya to Bhandar",
         "sleepAlt": 2190,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1526,7 +1529,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Bhandar to Sete",
+        "title": "Bhandar to Sete",
         "sleepAlt": 2575,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1537,7 +1540,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Sete to Junbesi over the Lamjura La",
+        "title": "Sete to Junbesi over the Lamjura La",
         "sleepAlt": 2675,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -1559,7 +1562,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Junbesi to Nunthala",
+        "title": "Junbesi to Nunthala",
         "sleepAlt": 2200,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1570,7 +1573,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Nunthala to Bupsa",
+        "title": "Nunthala to Bupsa",
         "sleepAlt": 2360,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1581,7 +1584,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Bupsa to Surke over the Khari La",
+        "title": "Bupsa to Surke over the Khari La",
         "sleepAlt": 2290,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1592,7 +1595,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Surke to Phakding",
+        "title": "Surke to Phakding",
         "sleepAlt": 2652,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1603,7 +1606,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1625,7 +1628,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1636,7 +1639,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1658,7 +1661,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 16,
-        "title": "Trek from Dingboche to Lobuche",
+        "title": "Dingboche to Lobuche",
         "sleepAlt": 4940,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -1691,7 +1694,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 19,
-        "title": "Trek from Pheriche to Namche Bazaar",
+        "title": "Pheriche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -1702,7 +1705,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 20,
-        "title": "Trek from Namche Bazaar to Phakding",
+        "title": "Namche Bazaar to Phakding",
         "sleepAlt": 2652,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1713,7 +1716,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 21,
-        "title": "Trek from Phakding to Lukla",
+        "title": "Phakding to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -1758,9 +1761,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 1990,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct–Nov · Mar–May",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October–November and March–May offer the clearest mornings for the summit panorama. Nights at Chhukung are extremely cold in late autumn; spring is milder but afternoon cloud builds earlier.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -1840,7 +1843,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1862,7 +1865,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1873,7 +1876,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1895,7 +1898,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Dingboche to Chhukung",
+        "title": "Dingboche to Chhukung",
         "sleepAlt": 4730,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -1928,7 +1931,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Chhukung to Pangboche",
+        "title": "Chhukung to Pangboche",
         "sleepAlt": 3930,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1939,7 +1942,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Pangboche to Namche Bazaar",
+        "title": "Pangboche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1950,7 +1953,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -2010,9 +2013,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 2490,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct · Apr–May",
+    "seasonBadge": "Oct, Apr–May",
     "bestSeasons": "October is the best month: post-monsoon skies are clear and passes are mostly free of snow. Late April and May are the spring alternative, with warmer days but a higher chance of afternoon cloud and snow on the passes. November is colder and riskier for the passes, and winter and the monsoon are not recommended.",
     "accommodation": "Mixed",
     "operator": "peakpursuit",
@@ -2092,7 +2095,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2114,7 +2117,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Thame",
+        "title": "Namche Bazaar to Thame",
         "sleepAlt": 3800,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -2125,7 +2128,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Thame to Lungden",
+        "title": "Thame to Lungden",
         "sleepAlt": 4380,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2169,7 +2172,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Gokyo to Thangnak",
+        "title": "Gokyo to Thangnak",
         "sleepAlt": 4700,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -2191,7 +2194,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Dzongla to Lobuche",
+        "title": "Dzongla to Lobuche",
         "sleepAlt": 4940,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -2213,7 +2216,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Gorak Shep to Lobuche",
+        "title": "Gorak Shep to Lobuche",
         "sleepAlt": 4940,
         "activity": "Trek",
         "duration": "2–3 hrs trek",
@@ -2246,7 +2249,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 16,
-        "title": "Trek from Chhukung to Pangboche",
+        "title": "Chhukung to Pangboche",
         "sleepAlt": 3930,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2257,7 +2260,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 17,
-        "title": "Trek from Pangboche to Namche Bazaar",
+        "title": "Pangboche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -2268,7 +2271,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 18,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -2327,9 +2330,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 2090,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct · May",
+    "seasonBadge": "Oct, May",
     "bestSeasons": "October is the best month for the pass, with clear skies and the least snow. May is the spring alternative, although cloud and snow can be heavier. November and the winter months are colder and carry more risk of ice on the pass.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -2409,7 +2412,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2431,7 +2434,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2442,7 +2445,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2464,7 +2467,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Dingboche to Lobuche",
+        "title": "Dingboche to Lobuche",
         "sleepAlt": 4940,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -2486,7 +2489,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Gorak Shep to Dzongla",
+        "title": "Gorak Shep to Dzongla",
         "sleepAlt": 4830,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2508,7 +2511,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Thangnak to Gokyo",
+        "title": "Thangnak to Gokyo",
         "sleepAlt": 4790,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -2530,7 +2533,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Gokyo to Dole",
+        "title": "Gokyo to Dole",
         "sleepAlt": 4040,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -2541,7 +2544,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Dole to Namche Bazaar",
+        "title": "Dole to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -2552,7 +2555,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 15,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -2601,7 +2604,7 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 2890,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
     "seasonBadge": "Peak Climbing",
     "bestSeasons": "Autumn (late September to November) and spring (April–May) are the main climbing windows, with the best chance of stable weather and good snow on the summit ridge. Autumn nights at high camp are very cold; spring has warmer days but more cloud and wind. Winter and monsoon climbs are not recommended.",
@@ -2687,7 +2690,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2709,7 +2712,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2720,7 +2723,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2742,7 +2745,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Dingboche to Lobuche",
+        "title": "Dingboche to Lobuche",
         "sleepAlt": 4940,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -2830,7 +2833,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 15,
-        "title": "Trek from Pheriche to Tengboche",
+        "title": "Pheriche to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2841,7 +2844,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 16,
-        "title": "Trek from Tengboche to Namche Bazaar",
+        "title": "Tengboche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -2852,7 +2855,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 17,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -2901,7 +2904,7 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 3190,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
     "seasonBadge": "Peak Climbing",
     "bestSeasons": "Autumn (late September to November) and spring (April–May) are the main climbing windows. Autumn has the steadiest skies but very cold nights at high camp; spring is warmer, with more cloud and wind. Winter and monsoon attempts are not recommended.",
@@ -2987,7 +2990,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3009,7 +3012,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3020,7 +3023,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3042,7 +3045,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Dingboche to Chhukung",
+        "title": "Dingboche to Chhukung",
         "sleepAlt": 4730,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -3075,7 +3078,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Chhukung to Island Peak Base Camp",
+        "title": "Chhukung to Island Peak Base Camp",
         "sleepAlt": 5100,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -3130,7 +3133,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 15,
-        "title": "Trek from Base Camp to Dingboche",
+        "title": "Base Camp to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3141,7 +3144,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 16,
-        "title": "Trek from Dingboche to Tengboche",
+        "title": "Dingboche to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3152,7 +3155,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 17,
-        "title": "Trek from Tengboche to Namche Bazaar",
+        "title": "Tengboche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -3163,7 +3166,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 18,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -3224,7 +3227,7 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 3490,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
     "seasonBadge": "Peak Climbing",
     "bestSeasons": "Late September to November and April–May are the main windows. Autumn gives clear skies and very cold nights at high camp; spring is a little warmer but windier, with afternoon cloud. Winter is extremely cold, and the monsoon is not recommended.",
@@ -3276,7 +3279,7 @@ export const treks: Trek[] = [
     "fitness": "Excellent fitness and previous trekking above 4,500 m. Expect 5–8 hour days for two weeks, with a summit day of about 8–12 hours in extreme cold. Experience with crampons helps, and basic ice-axe, harness and fixed-line skills are taught at Khare. Technical kit is needed: mountaineering boots, crampons, ice axe, harness, helmet, jumar, carabiners and a very warm sleeping bag; ask us which items are supplied or can be rented.",
     "safetyNotes": [
       "Khare (5,045 m), Mera Base Camp (about 5,350 m) and high camp (5,780 m) are all very high. Headache, nausea or loss of balance means stopping and, if it does not ease, going down. Do not climb through symptoms.",
-      "The days from Chhatra Khola to Kothe and Kothe to Thangnak gain 600–900 m of sleeping altitude, more than the 500 m ideal. The extra rest days at Kothe and Thangnak exist to offset this; do not skip them, and drink 3–4 litres a day.",
+      "The days from Chhatra Khola to Kothe and Kothe to Thangnak gain 600–900 m of sleeping altitude, more than the 500 m ideal. The extra rest days at Kothe and Thangnak exist to offset this; do not skip them, and drink 3–4 liters a day.",
       "The glacier has crevasses, and you will be roped up with crampons between base camp and high camp. Whiteouts, wind and cold above 6,000 m are common; guides set turn-around times, and they are final.",
       "The Hinku valley is remote with no road access. Helicopter evacuation is the only fast way out, and insurance must cover it above 6,000 m and for climbing to 6,500 m."
     ],
@@ -3310,7 +3313,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Paiya to Panggom",
+        "title": "Paiya to Panggom",
         "sleepAlt": 2846,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3321,7 +3324,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Panggom to Ningsow",
+        "title": "Panggom to Ningsow",
         "sleepAlt": 2863,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -3332,7 +3335,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Ningsow to Chhatra Khola",
+        "title": "Ningsow to Chhatra Khola",
         "sleepAlt": 3000,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -3343,7 +3346,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Chhatra Khola to Kothe",
+        "title": "Chhatra Khola to Kothe",
         "sleepAlt": 3600,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -3365,7 +3368,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Kothe to Thangnak",
+        "title": "Kothe to Thangnak",
         "sleepAlt": 4358,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -3387,7 +3390,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Thangnak to Khare",
+        "title": "Thangnak to Khare",
         "sleepAlt": 5045,
         "activity": "Trek",
         "duration": "2–3 hrs trek",
@@ -3409,7 +3412,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Khare to Mera Base Camp (about 5,350 m)",
+        "title": "Khare to Mera Base Camp (about 5,350 m)",
         "sleepAlt": 5350,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -3453,7 +3456,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 15,
-        "title": "Trek from Khare to Kothe",
+        "title": "Khare to Kothe",
         "sleepAlt": 3600,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3464,7 +3467,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 16,
-        "title": "Trek from Kothe to Thuli Kharka",
+        "title": "Kothe to Thuli Kharka",
         "sleepAlt": 4300,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -3475,7 +3478,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 17,
-        "title": "Trek from Thuli Kharka over the Zatrwa La to Lukla",
+        "title": "Thuli Kharka over the Zatrwa La to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",

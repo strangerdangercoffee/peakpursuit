@@ -659,7 +659,7 @@ export const treks: Trek[] = [
       "China group visa fee and processing charges",
       "Travel insurance covering trekking to 5,500 m and emergency evacuation (mandatory)",
       "Lunches and dinners on city and road days (budget roughly US$15-25 per day)",
-      "Sleeping bag rated to about -10 C (can usually be hired; confirm with the agency)",
+      "Sleeping bag rated to about -10°C (can usually be hired; confirm with the agency)",
       "Tips for guide, driver and trek crew"
     ],
     "fitness": "You should be comfortable hiking 5-8 hours a day with a daypack on consecutive days and have experience of a multi-day trek, ideally with nights above 4,000 m. The longest days involve about 600 m of climbing to the passes plus a steep, loose descent. Train with long hikes and hill or stair work for 8-10 weeks and speak to a doctor about altitude medication.",
@@ -718,7 +718,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Ganden to Yama Do via Hepu",
+        "title": "Ganden to Yama Do via Hepu",
         "sleepAlt": 4490,
         "activity": "Trek",
         "duration": "5-6 hrs trek",
@@ -889,7 +889,7 @@ export const treks: Trek[] = [
       "China group visa fee and processing charges",
       "Travel insurance covering high-altitude trekking to 5,500 m and emergency evacuation (mandatory)",
       "Lunches and dinners on city and road days (budget roughly US$15-25 per day)",
-      "Sleeping bag rated to about -15 C (can usually be hired; confirm with the agency)",
+      "Sleeping bag rated to about -15°C (can usually be hired; confirm with the agency)",
       "Tips for guide, driver and trek crew"
     ],
     "fitness": "You should be fit enough for 5-8 hour hiking days back-to-back, including a 21 km day with about 650 m of ascent to a pass above 5,000 m, and you should have experience of camping trips. Previous time above 4,000 m is strongly recommended. Train for at least 8-12 weeks with long hikes and hill work, and talk to your doctor about altitude medication.",
@@ -984,7 +984,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Old Tingri to Lungthang",
+        "title": "Old Tingri to Lungthang",
         "sleepAlt": 4510,
         "activity": "Trek",
         "duration": "5 hrs trek",

@@ -1,0 +1,29 @@
+/* Photo grid + full-screen viewer (TrekGallery). Used on trek pages and region pages.
+   Desktop shows 9 tiles; the 9th opens the viewer for the rest. Phones scroll through all. */
+.tg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 190px; gap: 0.75rem; }
+.tg-item { position: relative; overflow: hidden; border-radius: var(--radius); padding: 0; border: none; cursor: zoom-in; background: var(--midnight); }
+.tg-item-lead { grid-column: span 2; grid-row: span 2; }
+.tg-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.tg-item:hover img { transform: scale(1.04); }
+.tg-item:focus-visible { outline: 3px solid var(--amber-light); outline-offset: 2px; }
+.tg-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem 0.8rem 0.6rem; text-align: left; font-size: 0.85rem; font-weight: 600; color: var(--white); background: linear-gradient(to top, rgba(10,30,52,0.85), transparent); }
+.tg-viewer { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; background: rgba(8,20,34,0.94); }
+.tg-figure { max-width: min(1200px, 92vw); margin: 0; display: flex; flex-direction: column; align-items: center; }
+.tg-figure img { max-width: 100%; max-height: 80vh; object-fit: contain; border-radius: 8px; }
+.tg-figure figcaption { display: flex; gap: 1rem; justify-content: space-between; width: 100%; padding-top: 0.75rem; color: rgba(255,255,255,0.88); font-size: 0.95rem; }
+.tg-count { color: rgba(255,255,255,0.8); flex-shrink: 0; }
+.tg-close, .tg-nav { position: absolute; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; color: var(--white); background: rgba(255,255,255,0.12); font-size: 2rem; line-height: 1; }
+.tg-close:hover, .tg-nav:hover { background: rgba(255,255,255,0.25); }
+.tg-close { top: 1rem; right: 1rem; }
+.tg-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.tg-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+.tg-more { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 1rem; font-weight: 700; font-size: 1.05rem; color: var(--white); background: rgba(10,30,52,0.62); text-align: center; }
+.tg-item-more .tg-cap { display: none; }
+@media (min-width: 901px) { .tg-item-extra { display: none; } }
+@media (max-width: 900px) { .tg-more { display: none; } .tg-item-more .tg-cap { display: block; } }
+@media (max-width: 900px) {
+  .tg-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.75rem; margin: 0 -1.25rem; padding: 0 1.25rem 0.5rem; scrollbar-width: none; }
+  .tg-grid::-webkit-scrollbar { display: none; }
+  .tg-item, .tg-item-lead { flex: 0 0 78%; height: 260px; scroll-snap-align: center; }
+  .tg-nav { display: none; }
+}

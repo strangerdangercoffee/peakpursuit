@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GOOGLE_REVIEWS_URL } from "@/lib/contact";
 import Logo from "@/components/Logo";
 
 export default function Footer() {
@@ -57,10 +58,10 @@ export default function Footer() {
           <div>
             <div className="footer-heading">Company</div>
             <ul className="footer-links">
-              <li><Link href="/#about">About the Guide</Link></li>
+              <li><Link href="/about">About Us</Link></li>
               <li><Link href="/prepare">Prepare for Your Trek</Link></li>
               <li><Link href="/gear">Gear Rental</Link></li>
-              <li><Link href="/#testimonials">Client Stories</Link></li>
+              <li><a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">Google reviews</a></li>
               <li><Link href="/admin">Guide Portal</Link></li>
             </ul>
           </div>
@@ -68,7 +69,7 @@ export default function Footer() {
             <div className="footer-heading">Contact &amp; Book</div>
             <ul className="footer-links" style={{ marginBottom: "1.5rem" }}>
               <li><a href="mailto:namaste@peakpursuit.com">namaste@peakpursuit.com</a></li>
-              <li><a href="tel:+9779841000000">+977 984-100-0000</a></li>
+              <li><a href="tel:+9779851173143">+977 985-1173143</a></li>
               <li><a href="#">Thamel, Kathmandu, Nepal</a></li>
             </ul>
             <Link
@@ -79,7 +80,7 @@ export default function Footer() {
               Book a Trek
             </Link>
             <a
-              href="https://wa.me/9779841000000"
+              href="https://wa.me/9779851173143"
               className="btn btn-outline-amber"
               style={{ width: "100%", justifyContent: "center" }}
             >
@@ -93,9 +94,9 @@ export default function Footer() {
         <div className="footer-bottom">
           <span>© 2026 Peak Pursuit Trekking · Kathmandu, Nepal</span>
           <span style={{ display: "flex", gap: "1.5rem" }}>
-            <a href="#" style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.82rem" }}>Privacy Policy</a>
-            <a href="#" style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.82rem" }}>Terms</a>
-            <a href="#" style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.82rem" }}>Cancellation</a>
+            <a href="#" style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.82rem" }}>Privacy Policy</a>
+            <a href="#" style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.82rem" }}>Terms</a>
+            <a href="#" style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.82rem" }}>Cancellation</a>
           </span>
         </div>
       </div>

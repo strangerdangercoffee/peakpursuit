@@ -129,7 +129,7 @@ export const treks: Trek[] = [
     "excluded": [
       "Flights between Kathmandu and Paro (Drukair or Bhutan Airlines) and any Nepal hotel nights",
       "Travel and medical insurance with helicopter evacuation cover (required)",
-      "Sleeping bag (rated comfortable to about -5 C) and personal clothing and trekking gear",
+      "Sleeping bag (rated comfortable to about -5°C) and personal clothing and trekking gear",
       "Tips for the guide, cook, crew and driver (customary; the operator will advise amounts)",
       "Drinks other than tea and boiled water, laundry, souvenirs and personal expenses",
       "Extra nights caused by flight delays or early finishes: the SDF applies for every night in Bhutan",
@@ -211,7 +211,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Jele Dzong to Jangchulakha",
+        "title": "Jele Dzong to Jangchulakha",
         "sleepAlt": 3770,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -222,7 +222,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Jangchulakha to Jimilang Tsho",
+        "title": "Jangchulakha to Jimilang Tsho",
         "sleepAlt": 3870,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -233,7 +233,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Jimilang Tsho to Simkotra Tsho",
+        "title": "Jimilang Tsho to Simkotra Tsho",
         "sleepAlt": 4100,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -374,7 +374,7 @@ export const treks: Trek[] = [
     "excluded": [
       "Flights between Kathmandu and Paro (Drukair or Bhutan Airlines) and any Nepal hotel nights",
       "Travel and medical insurance with helicopter evacuation cover (required)",
-      "Sleeping bag (rated comfortable to about -10 C for the high camps) and personal clothing and trekking gear",
+      "Sleeping bag (rated comfortable to about -10°C for the high camps) and personal clothing and trekking gear",
       "Tips for the guide, cook, crew and driver (customary; the operator will advise amounts)",
       "Drinks other than tea and boiled water, laundry, souvenirs and personal expenses",
       "Extra nights caused by weather delays or flight changes: the SDF applies for every night in Bhutan",
@@ -427,7 +427,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Drukgyel Dzong to Shana",
+        "title": "Drukgyel Dzong to Shana",
         "sleepAlt": 2870,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -438,7 +438,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Shana to Thongo Zampa",
+        "title": "Shana to Thongo Zampa",
         "sleepAlt": 3250,
         "activity": "Trek",
         "duration": "~4 hrs trek",
@@ -449,7 +449,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Thongo Zampa to Soi Thangthangka",
+        "title": "Thongo Zampa to Soi Thangthangka",
         "sleepAlt": 3600,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -460,7 +460,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Soi Thangthangka to Jangothang",
+        "title": "Soi Thangthangka to Jangothang",
         "sleepAlt": 4040,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -515,7 +515,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Shodu to Barshong",
+        "title": "Shodu to Barshong",
         "sleepAlt": 3650,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -526,7 +526,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Barshong to Dodena, then drive to Thimphu",
+        "title": "Barshong to Dodena, then drive to Thimphu",
         "sleepAlt": 2320,
         "activity": "Trek",
         "duration": "5–6 hrs trek, ~2 hrs drive",
@@ -648,7 +648,7 @@ export const treks: Trek[] = [
     "excluded": [
       "Flights between Kathmandu and Paro (Drukair or Bhutan Airlines) and any Nepal hotel nights",
       "Travel and medical insurance with helicopter evacuation cover (required)",
-      "Sleeping bag (rated comfortable to about -10 C for the high camps) and personal clothing and trekking gear",
+      "Sleeping bag (rated comfortable to about -10°C for the high camps) and personal clothing and trekking gear",
       "Tips for the guide, cook, crew and driver (customary; the operator will advise amounts)",
       "Drinks other than tea and boiled water, laundry, souvenirs and personal expenses",
       "Extra nights caused by weather delays or flight changes: the SDF applies for every night in Bhutan",
@@ -708,7 +708,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Drukgyel Dzong to Shana",
+        "title": "Drukgyel Dzong to Shana",
         "sleepAlt": 2870,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -719,7 +719,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Shana to Thongo Zampa",
+        "title": "Shana to Thongo Zampa",
         "sleepAlt": 3250,
         "activity": "Trek",
         "duration": "~4 hrs trek",
@@ -730,7 +730,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Thongo Zampa to Soi Thangthangka",
+        "title": "Thongo Zampa to Soi Thangthangka",
         "sleepAlt": 3600,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -741,7 +741,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Soi Thangthangka to Jangothang",
+        "title": "Soi Thangthangka to Jangothang",
         "sleepAlt": 4040,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -774,7 +774,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Lingshi to Chebisa",
+        "title": "Lingshi to Chebisa",
         "sleepAlt": 3880,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -829,7 +829,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Limithang to Laya",
+        "title": "Limithang to Laya",
         "sleepAlt": 3800,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -851,7 +851,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 16,
-        "title": "Trek from Laya to Koina",
+        "title": "Laya to Koina",
         "sleepAlt": 3050,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -991,7 +991,7 @@ export const treks: Trek[] = [
     "excluded": [
       "Flights between Kathmandu and Paro (Drukair or Bhutan Airlines) and any Nepal hotel nights",
       "Travel and medical insurance with helicopter evacuation cover (required)",
-      "Sleeping bag (rated comfortable to about -10 C for the high camps) and personal clothing and trekking gear",
+      "Sleeping bag (rated comfortable to about -10°C for the high camps) and personal clothing and trekking gear",
       "Tips for the guide, cook, crew and driver (customary; the operator will advise amounts)",
       "Drinks other than tea and boiled water, laundry, souvenirs and personal expenses",
       "Extra nights caused by weather delays or flight changes: the SDF applies for every night in Bhutan",
@@ -1055,7 +1055,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Genekha to Gur",
+        "title": "Genekha to Gur",
         "sleepAlt": 3290,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -1066,7 +1066,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Gur to Gibze Kebze",
+        "title": "Gur to Gibze Kebze",
         "sleepAlt": 3700,
         "activity": "Trek",
         "duration": "2–3 hrs trek",
@@ -1088,7 +1088,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Wataching to Labatama",
+        "title": "Wataching to Labatama",
         "sleepAlt": 4280,
         "activity": "Trek",
         "duration": "3–5 hrs trek",
@@ -1110,7 +1110,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Labatama to Panka",
+        "title": "Labatama to Panka",
         "sleepAlt": 4000,
         "activity": "Trek",
         "duration": "5–7 hrs trek",
@@ -1121,7 +1121,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Panka to Chamgang, drive to Thimphu",
+        "title": "Panka to Chamgang, drive to Thimphu",
         "sleepAlt": 2320,
         "activity": "Trek",
         "duration": "6–8 hrs trek, ~1 hr drive",
@@ -1238,7 +1238,7 @@ export const treks: Trek[] = [
     "excluded": [
       "Flights between Kathmandu and Paro (Drukair or Bhutan Airlines) and any Nepal hotel nights",
       "Travel and medical insurance with helicopter evacuation cover (required)",
-      "Sleeping bag (rated comfortable to about -5 C) and personal clothing and trekking gear",
+      "Sleeping bag (rated comfortable to about -5°C) and personal clothing and trekking gear",
       "Tips for the guide, cook, crew and driver (customary; the operator will advise amounts)",
       "Drinks other than tea and boiled water, laundry, souvenirs and personal expenses",
       "Extra nights caused by weather delays or flight changes: the SDF applies for every night in Bhutan",
@@ -1354,7 +1354,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Menchugang to Schonath",
+        "title": "Menchugang to Schonath",
         "sleepAlt": 3450,
         "activity": "Trek",
         "duration": "3–4 hrs trek plus short drive",
@@ -1496,7 +1496,7 @@ export const treks: Trek[] = [
       "Flights between Kathmandu and Paro (Drukair or Bhutan Airlines) and any Nepal hotel nights",
       "Travel and medical insurance with helicopter evacuation cover (required; evacuation from Lunana has been quoted at USD 10,000 to 20,000 or more)",
       "Helicopter evacuation, hospital and any other emergency costs",
-      "Sleeping bag (rated comfortable to about -15 C for the highest camps), down jacket, and other personal clothing and trekking gear",
+      "Sleeping bag (rated comfortable to about -15°C for the highest camps), down jacket, and other personal clothing and trekking gear",
       "Tips for the guide, cook, crew and driver (customary; the operator will advise amounts)",
       "Drinks other than tea and boiled water, laundry, souvenirs and personal expenses",
       "Extra nights caused by weather delays or flight changes: the SDF and crew costs apply for every extra night in Bhutan",
@@ -1561,7 +1561,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Drukgyel Dzong to Shana",
+        "title": "Drukgyel Dzong to Shana",
         "sleepAlt": 2870,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1572,7 +1572,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Shana to Thongo Zampa",
+        "title": "Shana to Thongo Zampa",
         "sleepAlt": 3250,
         "activity": "Trek",
         "duration": "~4 hrs trek",
@@ -1583,7 +1583,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Thongo Zampa to Soi Thangthangka",
+        "title": "Thongo Zampa to Soi Thangthangka",
         "sleepAlt": 3600,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -1594,7 +1594,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Soi Thangthangka to Jangothang",
+        "title": "Soi Thangthangka to Jangothang",
         "sleepAlt": 4040,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1627,7 +1627,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Lingshi to Chebisa",
+        "title": "Lingshi to Chebisa",
         "sleepAlt": 3880,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -1671,7 +1671,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Limithang to Laya",
+        "title": "Limithang to Laya",
         "sleepAlt": 3800,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -1693,7 +1693,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 15,
-        "title": "Trek from Laya to Rodophu",
+        "title": "Laya to Rodophu",
         "sleepAlt": 4200,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -1737,7 +1737,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 19,
-        "title": "Trek from Tarina to Woche",
+        "title": "Tarina to Woche",
         "sleepAlt": 3900,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1759,7 +1759,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 21,
-        "title": "Trek from Lhedi to Thanza",
+        "title": "Lhedi to Thanza",
         "sleepAlt": 4100,
         "activity": "Trek",
         "duration": "5–7 hrs trek",
@@ -1781,7 +1781,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 23,
-        "title": "Trek from Thanza to Danji",
+        "title": "Thanza to Danji",
         "sleepAlt": 4540,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -1836,7 +1836,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 28,
-        "title": "Trek from Chukarpo to Tampetsho",
+        "title": "Chukarpo to Tampetsho",
         "sleepAlt": 4330,
         "activity": "Trek",
         "duration": "6–8 hrs trek",
@@ -1858,7 +1858,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 30,
-        "title": "Trek from Maurothang to Nikka Chhu (Sephu)",
+        "title": "Maurothang to Nikka Chhu (Sephu)",
         "sleepAlt": 2630,
         "activity": "Trek",
         "duration": "6–7 hrs trek",

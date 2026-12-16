@@ -107,7 +107,7 @@ export const treks: Trek[] = [
       "International flights and your Nepal visa (currently US$30 for 15 days or US$50 for 30 days on arrival)",
       "Travel and medical insurance, which must include helicopter evacuation up to at least 5,000 m",
       "Hotel nights and meals in Kathmandu before and after the trek",
-      "Personal trekking gear, sleeping bag (rated to about -15 C) and down jacket, which can be rented or bought in Kathmandu",
+      "Personal trekking gear, sleeping bag (rated to about -15°C) and down jacket, which can be rented or bought in Kathmandu",
       "Extra nights or transport caused by cancelled flights, and any helicopter evacuation costs",
       "Bottled drinks, alcohol, hot showers, battery charging and Wi-Fi where charged",
       "Tips for guides and porters"
@@ -141,7 +141,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Num to Seduwa",
+        "title": "Num to Seduwa",
         "sleepAlt": 1500,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -152,7 +152,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Seduwa to Tashigaon",
+        "title": "Seduwa to Tashigaon",
         "sleepAlt": 2100,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -163,7 +163,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Tashigaon to Dada Kharka",
+        "title": "Tashigaon to Dada Kharka",
         "sleepAlt": 2900,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -174,7 +174,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Dada Kharka to Khongma Danda",
+        "title": "Dada Kharka to Khongma Danda",
         "sleepAlt": 3560,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -196,7 +196,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Khongma Danda to Dobate over the ridge passes",
+        "title": "Khongma Danda to Dobate over the ridge passes",
         "sleepAlt": 3800,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -207,7 +207,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Dobate to Yangri Kharka",
+        "title": "Dobate to Yangri Kharka",
         "sleepAlt": 3600,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -229,7 +229,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Yangri Kharka to Langmale Kharka",
+        "title": "Yangri Kharka to Langmale Kharka",
         "sleepAlt": 4400,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -251,7 +251,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Langmale Kharka to Makalu Base Camp",
+        "title": "Langmale Kharka to Makalu Base Camp",
         "sleepAlt": 4870,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -273,7 +273,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Makalu Base Camp down to Yangri Kharka",
+        "title": "Makalu Base Camp down to Yangri Kharka",
         "sleepAlt": 3600,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -284,7 +284,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 15,
-        "title": "Trek from Yangri Kharka to Dobate",
+        "title": "Yangri Kharka to Dobate",
         "sleepAlt": 3800,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -306,7 +306,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 17,
-        "title": "Trek from Dobate to Khongma Danda over the ridge passes",
+        "title": "Dobate to Khongma Danda over the ridge passes",
         "sleepAlt": 3560,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -317,7 +317,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 18,
-        "title": "Trek from Khongma Danda to Tashigaon",
+        "title": "Khongma Danda to Tashigaon",
         "sleepAlt": 2100,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -328,7 +328,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 19,
-        "title": "Trek from Tashigaon to Seduwa",
+        "title": "Tashigaon to Seduwa",
         "sleepAlt": 1500,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -339,7 +339,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 20,
-        "title": "Trek from Seduwa to Num, drive to Tumlingtar",
+        "title": "Seduwa to Num, drive to Tumlingtar",
         "sleepAlt": 450,
         "activity": "Trek",
         "duration": "4–5 hrs trek + 5–6 hrs drive",
@@ -454,7 +454,7 @@ export const treks: Trek[] = [
       "International flights and your Nepal visa (currently US$30 for 15 days or US$50 for 30 days on arrival)",
       "Travel and medical insurance, which must include helicopter evacuation up to at least 5,000 m",
       "Hotel nights and meals in Kathmandu before and after the trek",
-      "Personal trekking gear, sleeping bag (rated to about -15 C) and down jacket, which can be rented or bought in Kathmandu",
+      "Personal trekking gear, sleeping bag (rated to about -15°C) and down jacket, which can be rented or bought in Kathmandu",
       "Extra nights or transport caused by cancelled flights or a closed road, and any helicopter evacuation costs",
       "Bottled drinks, alcohol, hot showers, battery charging and Wi-Fi where charged",
       "Tips for guides and porters"
@@ -488,7 +488,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Seduwa to Tashigaon",
+        "title": "Seduwa to Tashigaon",
         "sleepAlt": 2100,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -499,7 +499,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Tashigaon to Dada Kharka",
+        "title": "Tashigaon to Dada Kharka",
         "sleepAlt": 2900,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -510,7 +510,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Dada Kharka to Khongma Danda",
+        "title": "Dada Kharka to Khongma Danda",
         "sleepAlt": 3560,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -521,7 +521,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Khongma Danda to Dobate over the ridge passes",
+        "title": "Khongma Danda to Dobate over the ridge passes",
         "sleepAlt": 3800,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -532,7 +532,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Dobate to Yangri Kharka",
+        "title": "Dobate to Yangri Kharka",
         "sleepAlt": 3600,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -554,7 +554,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Yangri Kharka to Langmale Kharka",
+        "title": "Yangri Kharka to Langmale Kharka",
         "sleepAlt": 4400,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -565,7 +565,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Langmale Kharka to Makalu Base Camp",
+        "title": "Langmale Kharka to Makalu Base Camp",
         "sleepAlt": 4870,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -587,7 +587,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Makalu Base Camp down to Yangri Kharka",
+        "title": "Makalu Base Camp down to Yangri Kharka",
         "sleepAlt": 3600,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -598,7 +598,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Yangri Kharka to Dobate",
+        "title": "Yangri Kharka to Dobate",
         "sleepAlt": 3800,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -620,7 +620,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Dobate to Khongma Danda over the ridge passes",
+        "title": "Dobate to Khongma Danda over the ridge passes",
         "sleepAlt": 3560,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -631,7 +631,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 15,
-        "title": "Trek from Khongma Danda to Seduwa",
+        "title": "Khongma Danda to Seduwa",
         "sleepAlt": 1500,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -766,7 +766,7 @@ export const treks: Trek[] = [
       "International flights and your Nepal visa (currently US$30 for 15 days or US$50 for 30 days on arrival)",
       "Travel, medical and rescue insurance covering mountaineering and helicopter evacuation up to at least 6,500 m",
       "Personal technical gear: mountaineering boots, crampons, harness, helmet, ice axe, ascender and carabiners (rentable in Kathmandu)",
-      "Sleeping bag rated to -30 C, down jacket and other personal clothing",
+      "Sleeping bag rated to -30°C, down jacket and other personal clothing",
       "Hotel nights and meals in Kathmandu before and after the trek",
       "Extra nights caused by cancelled flights and any helicopter evacuation costs",
       "Bottled drinks, alcohol, hot showers, battery charging and tips"
@@ -794,7 +794,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Num to Seduwa",
+        "title": "Num to Seduwa",
         "sleepAlt": 1500,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -805,7 +805,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Seduwa to Tashigaon",
+        "title": "Seduwa to Tashigaon",
         "sleepAlt": 2100,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -816,7 +816,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Tashigaon to Dada Kharka",
+        "title": "Tashigaon to Dada Kharka",
         "sleepAlt": 2900,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -827,7 +827,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Dada Kharka to Khongma Danda",
+        "title": "Dada Kharka to Khongma Danda",
         "sleepAlt": 3560,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -849,7 +849,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Khongma Danda to Dobate over the ridge passes",
+        "title": "Khongma Danda to Dobate over the ridge passes",
         "sleepAlt": 3800,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -860,7 +860,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Dobate to Yangri Kharka",
+        "title": "Dobate to Yangri Kharka",
         "sleepAlt": 3600,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -882,7 +882,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Yangri Kharka to Langmale Kharka",
+        "title": "Yangri Kharka to Langmale Kharka",
         "sleepAlt": 4400,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -904,7 +904,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Langmale Kharka to Makalu Base Camp",
+        "title": "Langmale Kharka to Makalu Base Camp",
         "sleepAlt": 4870,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -926,7 +926,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Makalu Base Camp to Swiss Base Camp",
+        "title": "Makalu Base Camp to Swiss Base Camp",
         "sleepAlt": 5150,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -948,7 +948,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 16,
-        "title": "Trek from Swiss Base Camp to Sherpani Col Base Camp",
+        "title": "Swiss Base Camp to Sherpani Col Base Camp",
         "sleepAlt": 5690,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1003,7 +1003,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 21,
-        "title": "Trek from Baruntse Base Camp to Amphu Labtsa Base Camp",
+        "title": "Baruntse Base Camp to Amphu Labtsa Base Camp",
         "sleepAlt": 5500,
         "activity": "Trek",
         "duration": "5–7 hrs trek",
@@ -1036,7 +1036,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 24,
-        "title": "Trek from Chhukung to Tengboche",
+        "title": "Chhukung to Tengboche",
         "sleepAlt": 3870,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1047,7 +1047,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 25,
-        "title": "Trek from Tengboche to Namche Bazaar",
+        "title": "Tengboche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -1058,7 +1058,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 26,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2840,
         "activity": "Trek",
         "duration": "6–7 hrs trek",

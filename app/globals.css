@@ -14,7 +14,7 @@
   --blue-deep:  #1E5C96;  /* Denim */
   --blue-sky:   #3A8BD0;
   --blue-light: #6CB4EE;  /* Himalayan Sky */
-  --amber:      #B26A00;  /* marigold, deep enough for white text */
+  --amber:      #8A5200;  /* Deep Marigold: passes 4.5:1 as text on light backgrounds and under white text */
   --amber-deep: #8A5200;  /* Deep Marigold */
   --amber-light:#FFC85C;  /* Marigold */
   --gold:       #F2A922;
@@ -194,13 +194,20 @@
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
-  .diff-green { background: #D1FAE5; color: #065F46; }
-  .diff-green .diff-icon { color: #059669; }
-  .diff-blue { background: #DBEAFE; color: #1E40AF; }
-  .diff-blue .diff-icon { color: #2563EB; }
-  .diff-black { background: #1F2937; color: #F9FAFB; }
-  .diff-double-black { background: var(--midnight); color: var(--amber-light); border: 1px solid rgba(232,114,43,0.4); }
-  .diff-icon { font-size: 1em; }
+  /* Difficulty: 4 levels, shown as 1–4 filled peaks (components/DifficultyBadge.tsx).
+     Colours deepen with the level, all from the brand palette. */
+  .difficulty-badge { white-space: nowrap; }
+  .difficulty-badge-sm { font-size: 0.75rem; padding: 0.2rem 0.6rem; }
+  .diff-peaks { flex-shrink: 0; overflow: visible; }
+  .diff-peaks path { stroke-width: 1.4; }
+  .diff-1 { background: #E5F3FD; color: #1E5C96; }
+  .diff-2 { background: #CFE6FA; color: #164A7A; }
+  .diff-3 { background: #1E5C96; color: #FFFFFF; }
+  .diff-4 { background: #10355A; color: #FFC85C; }
+  .diff-1 .diff-peak-on, .diff-2 .diff-peak-on { fill: #1E5C96; stroke: #1E5C96; }
+  .diff-1 .diff-peak-off, .diff-2 .diff-peak-off { fill: none; stroke: rgba(30,92,150,0.45); }
+  .diff-3 .diff-peak-on, .diff-4 .diff-peak-on { fill: #FFC85C; stroke: #FFC85C; }
+  .diff-3 .diff-peak-off, .diff-4 .diff-peak-off { fill: none; stroke: rgba(255,255,255,0.55); }
 
   /* ── Cards ── */
   .card {
@@ -259,7 +266,7 @@
   .stat-bar { display: flex; gap: 3rem; padding: 2.5rem 3rem; background: var(--navy); border-radius: var(--radius-lg); flex-wrap: wrap; }
   .stat-item { text-align: center; flex: 1; min-width: 120px; }
   .stat-number { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--amber); line-height: 1; }
-  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.4rem; }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.4rem; }
 
   /* ── Testimonial Cards ── */
   .testimonial-card { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; }
@@ -299,7 +306,7 @@
   .form-textarea { resize: vertical; min-height: 120px; }
   .form-input-dark { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: var(--white); }
   .form-input-dark:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(232,114,43,0.2); }
-  .form-input-dark::placeholder { color: rgba(255,255,255,0.4); }
+  .form-input-dark::placeholder { color: rgba(255,255,255,0.8); }
 
   /* ── Tags / Pills ── */
   .tag { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.75rem; border-radius: 100px; font-size: 0.78rem; font-weight: 500; background: rgba(37,99,168,0.12); color: var(--blue-sky); border: 1px solid rgba(37,99,168,0.2); }
@@ -325,7 +332,7 @@
   .info-box { background: rgba(37,99,168,0.08); border: 1px solid rgba(37,99,168,0.2); border-left: 4px solid var(--blue-sky); border-radius: var(--radius-sm); padding: 1.25rem 1.5rem; font-size: 0.9rem; line-height: 1.6; }
   .info-box-amber { background: rgba(232,114,43,0.08); border-color: rgba(232,114,43,0.2); border-left-color: var(--amber); }
   .info-box-red { background: rgba(239,68,68,0.06); border-color: rgba(239,68,68,0.2); border-left-color: #EF4444; }
-  .info-box-green { background: rgba(5,150,105,0.06); border-color: rgba(5,150,105,0.2); border-left-color: #059669; }
+  .info-box-green { background: rgba(5,150,105,0.06); border-color: rgba(5,150,105,0.2); border-left-color: #047857; }
   .info-box-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--navy); }
 
   /* ── Calendar ── */
@@ -356,7 +363,7 @@
   .admin-layout { display: flex; min-height: 100vh; }
   .admin-main { flex: 1; background: #F1F5F9; overflow: auto; }
   .admin-header { background: var(--white); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-dark); box-shadow: var(--shadow-sm); }
-  .admin-nav-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1.5rem; color: rgba(255,255,255,0.7); font-size: 0.9rem; font-weight: 500; transition: all var(--transition); cursor: pointer; border-left: 3px solid transparent; }
+  .admin-nav-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1.5rem; color: rgba(255,255,255,0.8); font-size: 0.9rem; font-weight: 500; transition: all var(--transition); cursor: pointer; border-left: 3px solid transparent; }
   .admin-nav-item:hover { color: var(--white); background: rgba(255,255,255,0.07); }
   .admin-nav-item.active { color: var(--amber-light); border-left-color: var(--amber); background: rgba(232,114,43,0.12); }
   .admin-card { background: var(--white); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); }
@@ -385,17 +392,17 @@
   .altitude-bar-value { min-width: 70px; font-size: 0.8rem; font-weight: 600; color: var(--blue-deep); text-align: right; }
 
   /* ── Footer ── */
-  .footer { background: var(--midnight); color: rgba(255,255,255,0.7); padding: 5rem 2rem 2rem; }
+  .footer { background: var(--midnight); color: rgba(255,255,255,0.8); padding: 5rem 2rem 2rem; }
   .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem; margin-bottom: 3rem; }
   .footer-logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--white); margin-bottom: 1rem; display: block; }
   .footer-desc { font-size: 0.88rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .footer-heading { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--amber); margin-bottom: 1.25rem; }
   .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-  .footer-links a { font-size: 0.88rem; color: rgba(255,255,255,0.65); transition: color var(--transition); }
+  .footer-links a { font-size: 0.88rem; color: rgba(255,255,255,0.8); transition: color var(--transition); }
   .footer-links a:hover { color: var(--amber-light); }
   .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.82rem; }
   .footer-social { display: flex; gap: 1rem; }
-  .footer-social a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.7); transition: all var(--transition); }
+  .footer-social a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.8); transition: all var(--transition); }
   .footer-social a:hover { background: var(--amber); color: var(--white); }
 
   /* ── Reveal animation ── */
@@ -426,10 +433,10 @@
 
   /* ── Stripe Payment ── */
   .stripe-powered { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--stone); margin-top: 1rem; }
-  .lock-icon { color: #059669; }
+  .lock-icon { color: #047857; }
 
   /* ── Badge ── */
-  .badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 100px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 100px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
   .badge-amber { background: rgba(232,114,43,0.15); color: var(--amber-deep); }
   .badge-blue  { background: rgba(37,99,168,0.12);  color: var(--blue-deep); }
   .badge-green { background: rgba(5,150,105,0.12);  color: #065F46; }
@@ -530,7 +537,7 @@
 .gear-card-top, .gear-select-card .icon, .pay-method-icon, .how-step-icon, .gear-category-icon { color: var(--amber); }
 .gear-card-top .icon-svg { width: 3.5rem; height: 3.5rem; }
 .gear-select-card .icon, .pay-method-icon, .how-step-icon, .gear-category-icon { display: flex; justify-content: center; }
-.success-icon { color: #059669; }
+.success-icon { color: #047857; }
 .info-box-title .icon-svg, .deposit-info-title .icon-svg { margin-right: 0.3rem; }
 .day-num .icon-svg { width: 1.1rem; height: 1.1rem; }
 
@@ -557,3 +564,11 @@
 @media (max-width: 768px) {
   .section { padding: 4rem 1.25rem; }
 }
+
+/* ── Accessibility: minimum target size (WCAG 2.2, 24 x 24 px) ── */
+.footer-links a, .footer-bottom a { display: inline-block; padding-block: 3px; min-height: 24px; }
+.nav-links a:not(.nav-cta) { display: inline-block; padding-block: 4px; }
+.tp-crumbs a { display: inline-block; padding-block: 2px; }
+
+/* Trek pages: the section bar has the trek's own Book button, so hide the general one on desktop. */
+@media (min-width: 769px) { .nav-cta-item-trek { display: none; } }

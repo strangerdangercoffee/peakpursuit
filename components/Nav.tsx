@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "@/components/Logo";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // Trek pages have their own "Book from $X" button in the section bar, so on desktop the
+  // general "Book a Trek" button would sit right above it. It stays in the phone menu.
+  const onTrekPage = /^\/treks\/[^/]+/.test(usePathname() ?? "");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -39,16 +43,11 @@ export default function Nav() {
           </Link>
         </li>
         <li>
-          <Link href="/#testimonials" onClick={close}>
-            Stories
-          </Link>
-        </li>
-        <li>
-          <Link href="/#about" onClick={close}>
+          <Link href="/about" onClick={close}>
             About
           </Link>
         </li>
-        <li>
+        <li className={onTrekPage ? "nav-cta-item-trek" : undefined}>
           <Link href="/book" className="nav-cta" onClick={close}>
             Book a Trek
           </Link>

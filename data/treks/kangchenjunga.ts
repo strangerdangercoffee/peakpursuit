@@ -174,7 +174,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Sekathum to Amjilosa",
+        "title": "Sekathum to Amjilosa",
         "sleepAlt": 2500,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -185,7 +185,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Amjilosa to Gyabla",
+        "title": "Amjilosa to Gyabla",
         "sleepAlt": 2750,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -196,7 +196,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Gyabla to Phale",
+        "title": "Gyabla to Phale",
         "sleepAlt": 3240,
         "activity": "Trek",
         "duration": "~4 hrs trek",
@@ -207,7 +207,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Phale to Ghunsa",
+        "title": "Phale to Ghunsa",
         "sleepAlt": 3430,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -229,7 +229,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Ghunsa to Kambachen",
+        "title": "Ghunsa to Kambachen",
         "sleepAlt": 4050,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -251,7 +251,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Kambachen to Lhonak",
+        "title": "Kambachen to Lhonak",
         "sleepAlt": 4790,
         "activity": "Trek",
         "duration": "4–6 hrs trek",
@@ -273,7 +273,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Lhonak to Ghunsa",
+        "title": "Lhonak to Ghunsa",
         "sleepAlt": 3430,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -295,7 +295,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Ghunsa to Amjilosa",
+        "title": "Ghunsa to Amjilosa",
         "sleepAlt": 2500,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -306,7 +306,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 15,
-        "title": "Trek from Amjilosa to Sekathum",
+        "title": "Amjilosa to Sekathum",
         "sleepAlt": 1600,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -477,7 +477,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from the roadhead to Khebang",
+        "title": "the roadhead to Khebang",
         "sleepAlt": 1900,
         "activity": "Trek",
         "duration": "4–6 hrs trek",
@@ -488,7 +488,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Khebang to Yamphudin",
+        "title": "Khebang to Yamphudin",
         "sleepAlt": 2080,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -499,7 +499,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Yamphudin to Omje Khola",
+        "title": "Yamphudin to Omje Khola",
         "sleepAlt": 2400,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -510,7 +510,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Omje Khola to Torontan",
+        "title": "Omje Khola to Torontan",
         "sleepAlt": 2995,
         "activity": "Trek",
         "duration": "4–6 hrs trek",
@@ -521,7 +521,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Torontan to the forest camp",
+        "title": "Torontan to the forest camp",
         "sleepAlt": 3400,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -532,7 +532,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from the forest camp to Tseram",
+        "title": "the forest camp to Tseram",
         "sleepAlt": 3870,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -576,7 +576,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Tseram to Torontan",
+        "title": "Tseram to Torontan",
         "sleepAlt": 2995,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -587,7 +587,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Torontan to Yamphudin",
+        "title": "Torontan to Yamphudin",
         "sleepAlt": 2080,
         "activity": "Trek",
         "duration": "6–8 hrs trek",
@@ -598,7 +598,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Yamphudin to Khebang",
+        "title": "Yamphudin to Khebang",
         "sleepAlt": 1900,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -779,7 +779,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Sekathum to Amjilosa",
+        "title": "Sekathum to Amjilosa",
         "sleepAlt": 2500,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -790,7 +790,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Amjilosa to Gyabla",
+        "title": "Amjilosa to Gyabla",
         "sleepAlt": 2750,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -801,7 +801,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Gyabla to Phale",
+        "title": "Gyabla to Phale",
         "sleepAlt": 3240,
         "activity": "Trek",
         "duration": "~4 hrs trek",
@@ -812,7 +812,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Phale to Ghunsa",
+        "title": "Phale to Ghunsa",
         "sleepAlt": 3430,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -834,7 +834,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Ghunsa to Kambachen",
+        "title": "Ghunsa to Kambachen",
         "sleepAlt": 4050,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -856,7 +856,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Kambachen to Lhonak",
+        "title": "Kambachen to Lhonak",
         "sleepAlt": 4790,
         "activity": "Trek",
         "duration": "4–6 hrs trek",
@@ -878,7 +878,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Lhonak to Ghunsa",
+        "title": "Lhonak to Ghunsa",
         "sleepAlt": 3430,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -900,7 +900,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Ghunsa to Selele",
+        "title": "Ghunsa to Selele",
         "sleepAlt": 4200,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -944,7 +944,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 18,
-        "title": "Trek from Tseram to Torontan",
+        "title": "Tseram to Torontan",
         "sleepAlt": 2995,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -955,7 +955,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 19,
-        "title": "Trek from Torontan to Yamphudin",
+        "title": "Torontan to Yamphudin",
         "sleepAlt": 2080,
         "activity": "Trek",
         "duration": "6–8 hrs trek",
@@ -966,7 +966,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 20,
-        "title": "Trek from Yamphudin to Khebang",
+        "title": "Yamphudin to Khebang",
         "sleepAlt": 1900,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
