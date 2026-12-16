@@ -24,7 +24,7 @@ import DifficultyBadge, { DifficultyPeaks } from "@/components/DifficultyBadge";
 import ReadMore from "@/components/trek/ReadMore";
 import SubnavSpy from "@/components/trek/SubnavSpy";
 import { UnitAlt, UnitDist, UnitText, UnitsProvider, UnitsToggle } from "@/lib/units";
-import { DIFFICULTY, altLabel, getRegion, getTrekBySlug, hasTrekPage, priceLabel, similarTreks, trekHref, trekImageSrc, trekPath, trekSlug } from "@/lib/treks";
+import { DIFFICULTY, altLabel, getRegion, maxAltShort, getTrekBySlug, hasTrekPage, priceLabel, similarTreks, trekHref, trekImageSrc, trekPath, trekSlug } from "@/lib/treks";
 
 // Prototype: only treks listed in TREK_PAGES_LIVE get a page; other slugs 404.
 export const dynamicParams = false;
@@ -37,7 +37,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const t = getTrekBySlug(params.slug);
   if (!t) return {};
   const region = getRegion(t.region);
-  const name = /\btrek$/i.test(t.title) ? t.title : `${t.title} Trek`;
+  // Add "Trek" unless the name already says what kind of trip it is.
+  const name = /\b(trek|walk|climbing|summit)$/i.test(t.title) ? t.title : `${t.title} ${t.tags.includes("peak") ? "Summit" : "Trek"}`;
   const title = `${name}: ${t.days} Days | Peak Pursuit`;
   const description = `${t.days}-day ${name} in the ${region?.name ?? "Himalaya"}, with a Nepali-owned company. Max ${altLabel(
     t.maxAlt
@@ -311,7 +312,7 @@ export default function TrekPage({ params }: { params: { slug: string } }) {
                 <span className="tp-every-icon"><Icon name={x.icon} size="1.3rem" /></span>
                 <div>
                   <strong>{x.title}</strong>
-                  <p>{x.text}</p>
+                  <p><UnitText text={x.text} /></p>
                 </div>
               </div>
             ))}
@@ -323,7 +324,7 @@ export default function TrekPage({ params }: { params: { slug: string } }) {
                 {t.included.map((x, i) => (
                   <li key={i}>
                     <Icon name="check" size="1rem" />
-                    {x.replace(/\s*\(see the permit list above\)/i, "")}
+                    <UnitText text={x.replace(/\s*\(see the permit list above\)/i, "")} />
                   </li>
                 ))}
               </ul>
@@ -334,7 +335,7 @@ export default function TrekPage({ params }: { params: { slug: string } }) {
                 {t.excluded.map((x, i) => (
                   <li key={i}>
                     <Icon name="close" size="0.95rem" />
-                    {x}
+                    <UnitText text={x} />
                   </li>
                 ))}
               </ul>
@@ -350,8 +351,8 @@ export default function TrekPage({ params }: { params: { slug: string } }) {
                 <li key={u.id}>
                   <div className="tp-upgrade-text">
                     <strong>{u.name}</strong>
-                    <p>{u.description}</p>
-                    {u.note && <p className="tp-upgrade-note">{u.note}</p>}
+                    <p><UnitText text={u.description} /></p>
+                    {u.note && <p className="tp-upgrade-note"><UnitText text={u.note} /></p>}
                   </div>
                   <div className="tp-upgrade-side">
                     <span className="tp-upgrade-price">+${u.price.toLocaleString("en-US")}<small>{u.unit}</small></span>
@@ -405,7 +406,7 @@ export default function TrekPage({ params }: { params: { slug: string } }) {
             {effort.longest && (
               <div><dt>Longest day</dt><dd>{effort.longest}</dd><span>Day {effort.longestDay}</span></div>
             )}
-            <div><dt>Highest point</dt><dd><UnitAlt m={t.maxAlt} /></dd><span>{t.maxAltName.split(",")[0]}</span></div>
+            <div><dt>Highest point</dt><dd><UnitAlt m={t.maxAlt} /></dd><span>{maxAltShort(t)}</span></div>
             {effort.highNights > 0 && (
               <div><dt>Nights above <UnitAlt m={4000} /></dt><dd>{effort.highNights}</dd><span>of {t.days - 1}</span></div>
             )}
@@ -455,7 +456,7 @@ export default function TrekPage({ params }: { params: { slug: string } }) {
               <div id="trail">
                 <dt>Where you&apos;ll stay</dt>
                 <dd>
-                  <p>{lodging.text}</p>
+                  <p><UnitText text={lodging.text} /></p>
                 </dd>
               </div>
             )}
@@ -470,7 +471,7 @@ export default function TrekPage({ params }: { params: { slug: string } }) {
                         <tr key={x.name}>
                           <th scope="row">{x.name}</th>
                           <td className="tp-extras-price">{x.price}</td>
-                          <td>{x.note}</td>
+                          <td><UnitText text={x.note} /></td>
                         </tr>
                       ))}
                     </tbody>
@@ -499,7 +500,7 @@ export default function TrekPage({ params }: { params: { slug: string } }) {
                 <ul className="tp-handbook-list">
                   {t.permits.map((p, i) => (
                     <li key={i}>
-                      <strong>{p.name}.</strong> {p.note.replace(/^Included\.\s*/, "")}
+                      <strong>{p.name}.</strong> <UnitText text={p.note.replace(/^Included\.\s*/, "")} />
                     </li>
                   ))}
                 </ul>
@@ -550,7 +551,7 @@ export default function TrekPage({ params }: { params: { slug: string } }) {
             <div className="tp-faqs">
               {faqs.map((f, i) => (
                 <details key={i} className="tp-faq">
-                  <summary>{f.q}</summary>
+                  <summary><UnitText text={f.q} /></summary>
                   <p><FaqAnswer text={f.a} /></p>
                 </details>
               ))}

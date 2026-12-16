@@ -5,6 +5,10 @@
 // Company-wide questions (cancellation, insurance details, visas, tipping) belong on a
 // separate FAQ page, linked from here.
 
+import type { Trek } from "./types";
+import { ALL_TREKS } from "./index";
+import { CLIMBING_GEAR } from "../addons";
+
 export interface Faq {
   q: string;
   a: string;
@@ -147,4 +151,109 @@ export const TREK_FAQS: Record<string, Faq[]> = {
   ],
 };
 
-export const getFaqs = (trekId: string): Faq[] => TREK_FAQS[trekId] ?? [];
+/**
+ * Questions only one trek gets, written for that trek. The standard questions (food, gear,
+ * flights, insurance, groups, booking) are added after them from the trek's own data.
+ */
+export const TREK_SPECIFIC_FAQS: Record<string, Faq[]> = {
+  kalapathar: [
+    { q: "How fit do I need to be?", a: "Fit enough for 5 to 7 hours of walking on most days. You don't need climbing skills, but you climb Kalapathar in the dark at over 5,000 m, so trekking at altitude before helps." },
+    { q: "How is this different from the Everest Base Camp trek?", a: "It's the same route, a day shorter. You visit base camp on day 9, climb Kalapathar for sunrise on day 10 and walk back through Pheriche. [Everest Base Camp](/treks/everest-base-camp) has an extra night in Namche." },
+    { q: "What time do we start the climb?", a: "Around 4 or 5 am, depending on the season, so you reach the top in time for sunrise. It takes about 2 to 3 hours to climb." },
+    { q: "When is the best time to go?", a: "October and November and March to May have the clearest mornings. Nights are coldest in late autumn, and cloud can hide the view in any season." },
+  ],
+  lobuche: [
+    { q: "Do I need climbing experience?", a: "You don't need to be a mountaineer, but you should be very fit, have trekked above 5,000 m, and ideally have worn crampons before. Your guide teaches the rest on the skills day." },
+    { q: "What's summit day like?", a: "You leave high camp around 2 or 3 am, climb rock and snow on fixed ropes to the summit ridge, and come back down the same way. Expect 8 to 11 hours." },
+    { q: "When is the best time to go?", a: "Late September to November and April to May. Autumn is steadier but very cold at high camp. Spring is warmer, with more cloud and wind. We don't climb in winter or the monsoon." },
+  ],
+  island: [
+    { q: "Do I need climbing experience?", a: "You don't need to be a mountaineer, but you should be very fit, have trekked above 5,000 m, and ideally have worn crampons before. Your guide teaches the rest on the skills day." },
+    { q: "What's summit day like?", a: "You leave high camp in the small hours, cross the glacier, climb the steep headwall on fixed ropes to the narrow summit ridge, then come all the way down to base camp. Expect 10 to 12 hours." },
+    { q: "Can I add Everest Base Camp?", a: "Yes, with extra days on the way up. Tell us when you book and we'll adjust the itinerary." },
+    { q: "When is the best time to go?", a: "Late September to November and April to May. Autumn has the steadiest skies but very cold nights at high camp. Spring is warmer, with more cloud and wind. We don't climb in winter or the monsoon." },
+  ],
+  mera: [
+    { q: "Do I need climbing experience?", a: "Mera is a long glacier climb rather than a steep one, but it's very high and very cold. You should have trekked above 4,500 m before. Your guide teaches crampons, ice axe and the fixed line at Khare." },
+    { q: "What's summit day like?", a: "You leave high camp (about 5,780 m) in the dark and walk up the glacier in crampons, with a short fixed-line section near the top. Then you come all the way down to Khare. Expect 10 to 12 hours." },
+    { q: "How do we get there?", a: "You fly to Lukla like the other Everest treks, then walk through Paiya and Panggom into the Hinku valley, a slower way in that helps you adjust. You come back over the Zatrwa La to Lukla." },
+    { q: "When is the best time to go?", a: "Late September to November and April to May. Autumn has clear skies and very cold nights at high camp. Spring is a little warmer but windier. Winter is extremely cold, and we don't climb in the monsoon." },
+  ],
+  namche: [
+    { q: "Is this a good first trek?", a: "Yes. The days are short, the highest night is Namche (3,440 m), and you don't need any trekking experience. You should be comfortable walking 5 to 7 hours, much of it on steep stone steps." },
+    { q: "Will I see Everest?", a: "On a clear day, yes: from the climb into Namche and from the Syangboche ridge on day 3. Cloud often hides it, especially in the afternoon." },
+    { q: "Do we visit Tengboche?", a: "No. Tengboche is a long day beyond Namche and doesn't fit into five days. [Ama Dablam Base Camp](/treks/ama-dablam-base-camp) and [Everest Base Camp](/treks/everest-base-camp) both stay there." },
+    { q: "When is the best time to go?", a: "You can go in any month, but October and November and March to May have the clearest views and the most reliable flights. Winter evenings are cold, and the monsoon (June to August) often delays flights to Lukla." },
+  ],
+  amadablam: [
+    { q: "How fit do I need to be?", a: "Fit enough to walk 5 to 7 hours on most days. You don't need climbing skills, and you never sleep higher than Pangboche (3,930 m)." },
+    { q: "Do we climb Ama Dablam?", a: "No. You walk to the climbers' base camp at about 4,600 m and back in a day. Climbing Ama Dablam itself is a technical expedition." },
+    { q: "Can I add Chhukung or Everest Base Camp?", a: "Yes, with extra days. Tell us when you book and we'll adjust the itinerary." },
+    { q: "When is the best time to go?", a: "October and November have the sharpest views of Ama Dablam. March to May is warmer, with rhododendrons in flower below Tengboche. In both seasons climbing teams are camped at base camp." },
+  ],
+  renjola: [
+    { q: "How fit do I need to be?", a: "Fit enough for 5 to 8 hours a day, with one long pass day above 5,300 m. Some trekking at altitude before helps, but you don't need climbing skills." },
+    { q: "How hard is the pass?", a: "It's a long, steady climb on a clear path, about 7 to 8 hours from Lungden over the top to Gokyo. In snow or ice you'll wear the microspikes we lend you." },
+    { q: "Will I see Everest?", a: "Yes, from the top of Renjo La on day 8 and from Gokyo Ri on day 9." },
+    { q: "When is the best time to go?", a: "October and November are the most reliable for the pass, with settled weather and little snow. March to May is also good, though snow can linger early in spring. We don't recommend the monsoon or midwinter." },
+  ],
+  chola: [
+    { q: "How fit do I need to be?", a: "You should have trekked at altitude before. Expect 5 to 8 hours a day, with one long pass day above 5,400 m." },
+    { q: "How hard is Cho La?", a: "Steep and rocky, with a short glacier crossing near the top where you'll wear microspikes. It isn't a climb, but snow or ice can make it harder, and your guide may wait a day for better conditions." },
+    { q: "Do we climb Kalapathar?", a: "It isn't in the itinerary, so the pass stays the highest point of the trip. If you'd like to add the sunrise climb from Gorak Shep, ask us when you book." },
+    { q: "When is the best time to go?", a: "October is best for the pass, with clear skies and the least snow. May is the spring alternative, though cloud and snow can be heavier. November and winter are colder, with more ice on the pass." },
+  ],
+  chhukung: [
+    { q: "How fit do I need to be?", a: "Fit enough for 5 to 8 hours a day. Summit day is steep and loose near the top, but you don't need ropes, crampons or climbing skills." },
+    { q: "What will I see from the top?", a: "Lhotse and Nuptse close up, Ama Dablam, Makalu on the horizon, and Island Peak and the Imja glacier below you." },
+    { q: "Can I combine it with Everest Base Camp?", a: "Yes, with extra days. Tell us when you book and we'll adjust the itinerary." },
+    { q: "When is the best time to go?", a: "October and November and March to May have the clearest mornings for the view. Nights at Chhukung are very cold in late autumn, and in spring the cloud builds earlier in the day." },
+  ],
+  jiri: [
+    { q: "How fit do I need to be?", a: "It's a long trek with lots of up and down: several days climb and drop 800 to 1,500 m. You should be a strong walker with time to spare, but you don't need altitude experience." },
+    { q: "Why start from Jiri instead of flying to Lukla?", a: "Nine days through the middle hills build your fitness and help you adjust before Namche, and many people sleep better higher up than on a fly-in trek. The first week is also much quieter." },
+    { q: "How do we get to Jiri?", a: "By road from Kathmandu, about 8 to 9 hours. The road can be slow after rain, so we leave time at the start. You fly home from Lukla at the end." },
+    { q: "When is the best time to go?", a: "October and November have the clearest skies and dry trails in the hills. March to May brings warm days and rhododendrons on the Solu ridges. The monsoon makes the lower trail muddy, and midwinter snow can close the Lamjura La." },
+  ],
+};
+
+/** The standard questions, filled in from the trek's data. */
+function standardFaqs(t: Trek): Faq[] {
+  const slug = t.title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const gorakShep = t.itinerary.some((d) => /gorak shep/i.test(d.stay + d.title));
+  const lukla = /lukla/i.test(t.startPoint + t.endPoint);
+  const cover = Math.ceil((t.maxAlt + 1) / 500) * 500;
+  const out: Faq[] = [
+    {
+      q: "What's included for food and water?",
+      a: `Three meals and three cups of tea or coffee a day. Drinking water is included ${gorakShep ? "everywhere except Gorak Shep" : "for the whole trek"}. Snacks, other drinks, showers and charging you pay for in cash ([how much to bring](#essentials)).`,
+    },
+    {
+      q: "What gear do I need to bring?",
+      a: `We lend you the big items: a heavy-weight down jacket, sleeping bag, duffel bag, trekking poles and microspikes. You bring boots, clothing and a daypack. The [packing list](#packing) has the rest, and you can [download it as a PDF](/treks/${slug}/packing-list).`,
+    },
+  ];
+  if (t.tags.includes("peak"))
+    out.push({
+      q: "Do I need my own climbing gear?",
+      a: `You can bring your own, or rent the set from us for $${CLIMBING_GEAR.pricePerPerson} per person: mountaineering boots, crampons, ice axe, harness, helmet, jumar, descender, carabiners and slings. Choose it under [upgrades](#upgrades) when you book.`,
+    });
+  if (lukla)
+    out.push({
+      q: "What if the Lukla flight is delayed?",
+      a: "It happens often, so keep at least one spare day in Kathmandu before your flight home. Helicopters can sometimes fly when planes can't, and you can [upgrade to one](#upgrades) for either flight.",
+    });
+  out.push(
+    { q: "Do I need travel insurance?", a: `Yes. Your policy must cover trekking up to ${cover.toLocaleString("en-US")} m and helicopter evacuation.` },
+    { q: "How big are the groups? Can we go privately?", a: "Groups are up to 12 people. For a guide to yourselves, choose a [private trek](#upgrades) when you book." },
+    { q: "How do I book and pay?", a: "Pick your dates and pay a 50% deposit online, by card or US bank transfer. You pay the rest in cash when you arrive in Kathmandu." }
+  );
+  return out;
+}
+
+export function getFaqs(trekId: string): Faq[] {
+  if (TREK_FAQS[trekId]) return TREK_FAQS[trekId];
+  const specific = TREK_SPECIFIC_FAQS[trekId];
+  const t = ALL_TREKS.find((x) => x.id === trekId);
+  return specific && t ? [...specific, ...standardFaqs(t)] : [];
+}

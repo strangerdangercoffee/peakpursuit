@@ -81,6 +81,11 @@ export default function PackingList({ trekId, slug, groups, provided }: { trekId
                   <span className="pk-chev" aria-hidden="true" />
                 </button>
               </h3>
+              {g.note && (
+                <p className="pk-note" hidden={!isOpen}>
+                  {g.note} <a href="#upgrades">Add it as an upgrade</a>
+                </p>
+              )}
               <ul id={gid} hidden={!isOpen}>
                 {g.items.map((i) => (
                   <li key={i.id}>

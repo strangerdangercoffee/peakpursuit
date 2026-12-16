@@ -207,6 +207,9 @@
 /* ── Gallery ── */
 
 /* ── Packing list ── */
+.pk-note { margin: 0 0 0.75rem; padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--cream); font-size: 0.92rem; line-height: 1.5; color: var(--stone-dark); }
+.pk-note a { font-weight: 700; color: var(--amber-deep); text-decoration: underline; text-underline-offset: 3px; }
+.pk-note a:hover { color: var(--navy); }
 .pk-provided { padding: 1.25rem 1.4rem; border-radius: var(--radius-lg); background: #EAF7EF; border: 1px solid rgba(46,125,79,0.25); margin-bottom: 1.25rem; }
 .pk-provided-title { font-weight: 700; color: #1F5C3A; margin-bottom: 0.6rem; }
 .pk-provided ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }

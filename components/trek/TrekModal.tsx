@@ -4,7 +4,7 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 import type { Trek } from "@/data/treks/types";
-import { DIFFICULTY, altLabel, getRegion, hasTrekPage, num, pad2, priceLabel, trekPath } from "@/lib/treks";
+import { DIFFICULTY, altLabel, getRegion, hasTrekPage, maxAltShort, num, pad2, priceLabel, trekPath } from "@/lib/treks";
 import AltitudeChart from "./AltitudeChart";
 import Photo, { PhotoCredit } from "./Photo";
 
@@ -82,7 +82,7 @@ function TrekDetail({ trek: t, onClose }: { trek: Trek; onClose: () => void }) {
   const shown = photos[photoIdx] ?? t.hero;
   const facts: [string, string][] = [
     [`${t.days} days`, "Duration"],
-    [altLabel(t.maxAlt), t.maxAltName || "Max Altitude"],
+    [altLabel(t.maxAlt), maxAltShort(t) || "Max Altitude"],
     [`From ${priceLabel(t)}`, "Per Person"],
     [t.seasonBadge, "Best Season"],
     [t.accommodation, "Accommodation"],

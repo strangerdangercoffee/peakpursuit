@@ -1,5 +1,5 @@
 import type { Trek } from "@/data/treks/types";
-import { num } from "@/lib/treks";
+import { maxAltShort, num } from "@/lib/treks";
 import { convertText } from "@/lib/unitsCore";
 
 const FT_PER_M = 3.28084;
@@ -70,7 +70,7 @@ export default function AltitudeChart({ trek: t, activeDay = null, onSelectDay, 
         <>
           <line className="alt-max" x1={pl} x2={W - pr} y1={Y(maxV).toFixed(1)} y2={Y(maxV).toFixed(1)} />
           <text className="alt-max-label" x={W - pr} y={(Y(maxV) - 6).toFixed(1)} textAnchor="end">
-            Highest point: {convertText(t.maxAltName || "", units)} {lab(maxV)}
+            Highest point: {maxAltShort(t)} {lab(maxV)}
           </text>
         </>
       ) : (

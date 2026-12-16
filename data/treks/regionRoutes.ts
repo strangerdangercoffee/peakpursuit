@@ -40,7 +40,7 @@ export const KHUMBU: Record<string, MapPlace> = {
   machhermo: { name: "Machhermo", lat: 27.9003, lng: 86.7095 },
   gokyo: { name: "Gokyo", lat: 27.9532, lng: 86.6949, label: true },
   gokyoRi: { name: "Gokyo Ri", lat: 27.9611, lng: 86.6833, kind: "summit" },
-  thagnak: { name: "Thagnak", lat: 27.944, lng: 86.717 },
+  thagnak: { name: "Thangnak", lat: 27.944, lng: 86.717 },
   choLa: { name: "Cho La", lat: 27.963, lng: 86.751, label: true, kind: "pass" },
   dzongla: { name: "Dzongla", lat: 27.953, lng: 86.772 },
   dingboche: { name: "Dingboche", lat: 27.8923, lng: 86.8314, label: true },
@@ -54,8 +54,10 @@ export const KHUMBU: Record<string, MapPlace> = {
   kalapatthar: { name: "Kalapathar", lat: 27.9958, lng: 86.8284, kind: "summit" },
   kongmaLa: { name: "Kongma La", lat: 27.93, lng: 86.844, label: true, kind: "pass" },
   chhukung: { name: "Chhukung", lat: 27.9047, lng: 86.8706, label: true },
+  chhukungRi: { name: "Chhukung Ri", lat: 27.921, lng: 86.873, kind: "summit" }, // estimated, on the ridge north of Chhukung
   imjaTsho: { name: "Imja Tsho", lat: 27.898, lng: 86.925 },
   islandBC: { name: "Island Peak Base Camp", lat: 27.918, lng: 86.915 },
+  islandHC: { name: "Island Peak High Camp", lat: 27.921, lng: 86.926 }, // estimated, on the ridge above base camp
   islandPeak: { name: "Island Peak", lat: 27.9208, lng: 86.9352, label: true, kind: "summit" },
   // Southern approaches: the Jiri walk-in and the Hinku valley to Mera Peak.
   jiri: { name: "Jiri", lat: 27.633, lng: 86.233, label: true },
@@ -98,11 +100,11 @@ export const REGION_MAPS: Record<string, RegionMapData> = {
       kalapathar: [...toEbc, ...ebcBack],
       renjola: ["lukla", "phakding", "namche", "thame", "lungden", "renjoLa", "gokyo", "gokyoRi", "gokyo", "machhermo", "dole", "namche", "phakding", "lukla"],
       jiri: ["jiri", "shivalaya", "bhandar", "sete", "lamjuraLa", "junbesi", "nunthala", "bupsa", "khariLa", "surke", "phakding", "namche", "tengboche", "pangboche", "dingboche", "thukla", "lobuche", "gorakshep", "ebc", ...ebcBack],
-      chhukung: ["lukla", "phakding", "namche", "tengboche", "pangboche", "dingboche", "chhukung", "imjaTsho", "chhukung", "dingboche", "pangboche", "tengboche", "namche", "phakding", "lukla"],
+      chhukung: ["lukla", "phakding", "namche", "tengboche", "pangboche", "dingboche", "chhukung", "chhukungRi", "chhukung", "imjaTsho", "chhukung", "dingboche", "pangboche", "tengboche", "namche", "phakding", "lukla"],
       "3passes": ["lukla", "phakding", "namche", "thame", "lungden", "renjoLa", "gokyo", "gokyoRi", "gokyo", "thagnak", "choLa", "dzongla", "lobuche", "gorakshep", "ebc", "gorakshep", "lobuche", "kongmaLa", "chhukung", "dingboche", "pangboche", "tengboche", "namche", "phakding", "lukla"],
       chola: [...toEbc, "gorakshep", "lobuche", "dzongla", "choLa", "thagnak", "gokyo", "gokyoRi", "gokyo", "machhermo", "dole", "namche", "phakding", "lukla"],
       lobuche: [...toEbc, "gorakshep", "kalapatthar", "gorakshep", "lobuche", "lobucheHC", "lobucheEast", "lobucheHC", "lobuche", "thukla", "pheriche", "pangboche", "tengboche", "namche", "phakding", "lukla"],
-      island: ["lukla", "phakding", "namche", "tengboche", "pangboche", "dingboche", "chhukung", "imjaTsho", "islandBC", "islandPeak", "islandBC", "chhukung", "dingboche", "pangboche", "tengboche", "namche", "phakding", "lukla"],
+      island: ["lukla", "phakding", "namche", "tengboche", "pangboche", "dingboche", "chhukung", "chhukungRi", "chhukung", "imjaTsho", "chhukung", "islandBC", "islandHC", "islandPeak", "islandBC", "chhukung", "dingboche", "pangboche", "tengboche", "namche", "phakding", "lukla"],
       mera: ["lukla", "surke", "paiya", "panggom", "ningsow", "chhatraKhola", "kothe", "hinkuThangnak", "khare", "meraBC", "meraHC", "meraPeak", "meraHC", "khare", "kothe", "thuliKharka", "zatrwaLa", "lukla"],
     },
   },

@@ -10,7 +10,7 @@ import Icon from "@/components/Icon";
 import { REGION_LIST } from "@/data/treks";
 import type { Difficulty } from "@/data/treks/types";
 import { DIFFICULTY, getTrek, hasTrekPage, num, trekPath } from "@/lib/treks";
-import { UnitAlt, UnitsProvider, UnitsToggle } from "@/lib/units";
+import { UnitAlt, UnitText, UnitsProvider, UnitsToggle } from "@/lib/units";
 import { WHATSAPP_URL } from "@/lib/contact";
 import { REGION_PAGES_LIVE, regionGuideName, regionPath } from "@/lib/regions";
 import {
@@ -206,7 +206,7 @@ export function TrekCard({ it, onOpen, showRegion }: { it: BrowseItem; onOpen?: 
             </p>
           )}
           <h3 className="tb-card-title">{it.title}</h3>
-          <p className="tb-card-tagline">{it.tagline}</p>
+          <p className="tb-card-tagline"><UnitText text={it.tagline} /></p>
           <div className="tb-card-foot">
             <span className="tb-card-stats">
               <span><Icon name="calendar" size="0.95rem" /> {it.days} days</span>

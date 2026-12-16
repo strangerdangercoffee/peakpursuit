@@ -124,7 +124,8 @@ export async function GET(req: Request, { params }: { params: { slug: string } }
   let colY = [y, y];
   for (const g of groups) {
     const itemLines = g.items.map((it) => wrap(convertText(it.text, units), regular, 10, colW - 22));
-    const needed = 32 + itemLines.reduce((n, l) => n + l.length * LINE + GAP, 0);
+    const noteLines = g.note ? wrap(`${g.note} Add it as an upgrade when you book.`, regular, 9.5, colW) : [];
+    const needed = 32 + noteLines.length * 12 + (noteLines.length ? 6 : 0) + itemLines.reduce((n, l) => n + l.length * LINE + GAP, 0);
     let col = colY[0] >= colY[1] ? 0 : 1;
     if (colY[col] - needed < bottom) {
       page = pdf.addPage([W, H]);
@@ -136,6 +137,10 @@ export async function GET(req: Request, { params }: { params: { slug: string } }
     page.drawText(g.title, { x, y: cy - 14, size: 13.5, font: display, color: DENIM });
     page.drawLine({ start: { x, y: cy - 20 }, end: { x: x + colW, y: cy - 20 }, thickness: 1, color: MARIGOLD });
     cy -= 34;
+    if (noteLines.length) {
+      noteLines.forEach((l, i) => page.drawText(l, { x, y: cy - i * 12, size: 9.5, font: regular, color: DENIM }));
+      cy -= noteLines.length * 12 + 6;
+    }
     for (const lines of itemLines) {
       page.drawRectangle({ x, y: cy - 2, width: 10, height: 10, borderColor: SKY, borderWidth: 1.2 });
       lines.forEach((l, i) => page.drawText(l, { x: x + 18, y: cy - i * LINE, size: 10, font: regular, color: DARK_DENIM }));

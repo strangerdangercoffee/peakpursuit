@@ -11,7 +11,7 @@ import TrekGallery from "@/components/trek/TrekGallery";
 import { ALL_TREKS } from "@/data/treks";
 import { num, trekHref, treksOf } from "@/lib/treks";
 import { whatsappWith } from "@/lib/contact";
-import { UnitAlt, UnitsProvider, UnitsToggle } from "@/lib/units";
+import { UnitAlt, UnitText, UnitsProvider, UnitsToggle } from "@/lib/units";
 import { REGION_PAGES_LIVE, getRegionPage, regionAboutHeading, regionBestMonths, regionHeading, regionHero, regionPhotos, regionShortName } from "@/lib/regions";
 
 export function generateStaticParams() {
@@ -59,7 +59,7 @@ export default function RegionPage({ params }: { params: { id: string } }) {
             <span aria-current="page">{r.name}</span>
           </nav>
           <h1 className="display-lg" style={{ color: "var(--white)", margin: "0 0 0.5rem" }}>{regionHeading(r)}</h1>
-          <p className="region-hero-lead">{r.tagline}</p>
+          <p className="region-hero-lead"><UnitText text={r.tagline} /></p>
         </div>
       </div>
 
@@ -98,7 +98,7 @@ export default function RegionPage({ params }: { params: { id: string } }) {
           <h2 className="display-md" id="about-title">{regionAboutHeading(r.id)}</h2>
           <div className="region-intro">
             {r.intro.map((p, i) => (
-              <p key={i}>{p}</p>
+              <p key={i}><UnitText text={p} /></p>
             ))}
           </div>
         </div>
@@ -132,21 +132,21 @@ export default function RegionPage({ params }: { params: { id: string } }) {
           <div className="region-plan-grid">
             <div>
               <h3>When to go</h3>
-              <p>{r.bestSeasons}</p>
+              <p><UnitText text={r.bestSeasons} /></p>
             </div>
             <div>
               <h3>Permits</h3>
-              <p>{r.permitsSummary}</p>
+              <p><UnitText text={r.permitsSummary} /></p>
               <p className="region-plan-note">We arrange the permits for every trek, so you don&apos;t need to apply yourself.</p>
             </div>
             <div>
               <h3>Getting there</h3>
-              <p>{r.gettingThere}</p>
+              <p><UnitText text={r.gettingThere} /></p>
             </div>
           </div>
           {r.operatorNote && (
             <p className="region-operator">
-              <strong>How these trips are run.</strong> {r.operatorNote}
+              <strong>How these trips are run.</strong> <UnitText text={r.operatorNote} />
             </p>
           )}
         </div>

@@ -55,7 +55,7 @@ export const treks: Trek[] = [
     "id": "namche",
     "region": "everest",
     "title": "Namche Bazaar Cultural Walk",
-    "tagline": "The gateway to Everest — explore the bustling Sherpa capital, visit the Everest Museum, hike to Khumjung, and acclimatize in comfort.",
+    "tagline": "A short trip up the Dudh Kosi to Namche Bazaar, the Sherpa market town, with a day to explore Khumjung and the Everest views above it.",
     "difficulty": "green",
     "tags": [
       "cultural",
@@ -83,11 +83,11 @@ export const treks: Trek[] = [
       "One honest note on scope: the great monastery at Tengboche lies a long day beyond Namche and does not fit into five days. The monastery visit on this trip is at Khumjung. If Tengboche matters to you, the Ama Dablam Base Camp and Everest Base Camp trips both stay there."
     ],
     "highlights": [
-      "Sherpa culture & Namche Saturday market",
-      "Everest view from Syangboche ridge",
-      "Monastery visits at Tengboche & Khumjung",
-      "Museum and visitor centre at Sagarmatha National Park headquarters above Namche",
-      "A flight into Lukla, one of the most dramatic mountain airstrips anywhere"
+      "Two nights in Namche Bazaar, the Sherpa market town",
+      "Everest and Ama Dablam from the Syangboche ridge, weather permitting",
+      "The monastery and Hillary school in Khumjung",
+      "The Sagarmatha National Park museum above Namche",
+      "Suspension bridges high over the Dudh Kosi"
     ],
     "permits": [
       {
@@ -207,7 +207,7 @@ export const treks: Trek[] = [
     "id": "amadablam",
     "region": "everest",
     "title": "Ama Dablam Base Camp",
-    "tagline": "Trek to the foot of one of the world's most photogenic mountains — the \"matterhorn of the Himalayas.\" A classic route through Sherpa villages.",
+    "tagline": "A moderate trek past the Tengboche monastery to the climbers' base camp below Ama Dablam.",
     "difficulty": "blue",
     "tags": [
       "cultural"
@@ -234,11 +234,11 @@ export const treks: Trek[] = [
       "A note on scope: the Chhukung valley sits a further day up the Imja valley beyond Pangboche, via Dingboche. This 10-day schedule does not include a night there, so ask us about adding days if a sunrise over Lhotse and Nuptse is a priority."
     ],
     "highlights": [
-      "Close-up views of Ama Dablam's dramatic south face",
-      "Tengboche Monastery — highest monastery in Nepal",
-      "Chhukung Valley sunrise over Lhotse and Nuptse",
-      "A rest day in Namche with Everest views from the Syangboche ridge",
-      "Pangboche's old monastery and the yak pastures beneath the mountain"
+      "A day at the climbers' base camp below Ama Dablam",
+      "Nights at Tengboche, beside its monastery, and at Pangboche",
+      "Ama Dablam in view for most of the walk from Namche",
+      "A rest day in Namche, with Everest views from the Syangboche ridge",
+      "Pangboche's old monastery and the yak pastures above it"
     ],
     "permits": [
       {
@@ -905,7 +905,7 @@ export const treks: Trek[] = [
     "id": "kalapathar",
     "region": "everest",
     "title": "Kalapathar Sunrise Summit",
-    "tagline": "Hike before dawn to summit Kalapathar (Black Rock) at 5,545m for the world's most dramatic sunrise view directly over Everest. Bucket-list moment.",
+    "tagline": "Everest Base Camp, then a pre-dawn climb up Kalapathar (5,545 m) to watch the sun rise over Everest.",
     "difficulty": "black",
     "tags": [],
     "days": 13,
@@ -919,22 +919,21 @@ export const treks: Trek[] = [
     "price": 1790,
     "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Full Moon Specials",
-    "bestSeasons": "The Kalapathar climb works best in October–November and March–May, when mornings are clearest. Full-moon dates add a silver light on the peaks; nights are coldest in late autumn, and cloud can still hide the view in any season.",
+    "seasonBadge": "Oct–Nov, Mar–May",
+    "bestSeasons": "The Kalapathar climb works best in October–November and March–May, when mornings are clearest. Nights are coldest in late autumn, and cloud can still hide the view in any season.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
       "Kalapathar means 'black rock', and from its crest above Gorak Shep you look straight at Everest, Nuptse and Lhotse, with the Khumbu Glacier curling away beneath you. Everest Base Camp itself sits in a hollow with no view of the summit, so this scramble is the real payoff of the Everest region trek, and this itinerary is built around being fit, acclimatized and awake for it.",
-      "The route is the classic Khumbu valley: Lukla, Namche, Tengboche, Dingboche, Lobuche and Gorak Shep, with an acclimatization day in Namche and two at Dingboche before the thin-air nights. You also visit Everest Base Camp on the way, then climb Kalapathar the next morning in the dark so that you are on top as the light arrives.",
-      "Full-moon departures offer an extra option: a climb under moonlight, with the peaks glowing in silver. Whether that goes ahead depends on cloud, wind and how everybody is feeling that night, and the guide makes the final decision."
+      "The route is the classic Khumbu valley: Lukla, Namche, Tengboche, Dingboche, Lobuche and Gorak Shep, with an acclimatization day in Namche and two at Dingboche before the thin-air nights. You also visit Everest Base Camp on the way, then climb Kalapathar the next morning in the dark so that you are on top as the light arrives."
     ],
     "highlights": [
-      "Best unobstructed view of Everest summit from ground level",
-      "Also visits Everest Base Camp on the same route",
-      "Full moon night hike option (seasonal)",
-      "Two acclimatization days at Dingboche before the high nights",
-      "Namche, Tengboche and Pangboche on the classic Khumbu trail"
+      "Sunrise over Everest from Kalapathar (5,545 m)",
+      "Everest Base Camp the day before",
+      "Two acclimatization days at Dingboche",
+      "Namche, Tengboche and Pangboche on the classic Khumbu trail",
+      "The walk back down through Pheriche"
     ],
     "permits": [
       {
@@ -966,7 +965,6 @@ export const treks: Trek[] = [
     "safetyNotes": [
       "Kalapathar is climbed at 5,100–5,545 m after a night at Gorak Shep. If you wake with a headache, nausea or poor balance, say so and skip the climb; descending is the right call.",
       "Pre-dawn temperatures can reach -20°C with wind. Frostbite risk is real: carry insulated mittens, a warm hat, goggles or glasses and chemical hand warmers, and keep your water bottle inside your jacket.",
-      "A full-moon night climb is only attempted in settled weather, on the guide's decision; headlamps are still carried and the descent is often slower than the ascent.",
       "Sleeping altitude gains on the Tengboche–Dingboche and Dingboche–Lobuche days are slightly more than 500 m. Stay with the planned stops and do not skip the Dingboche rest days. Make sure your insurance covers helicopter evacuation above 5,000 m."
     ],
     "hero": {
@@ -1094,7 +1092,7 @@ export const treks: Trek[] = [
         "distanceKm": "~15 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Pheriche",
-        "description": "Rise in the small hours and climb Kalapathar (about 5,545 m) by headlamp, aiming to be on the summit as the first light touches Everest, Nuptse and Lhotse. On a full-moon departure the guide may offer an earlier start by moonlight if conditions are good. After a warm breakfast at Gorak Shep, descend to Pheriche, where a much lower night brings welcome relief."
+        "description": "Rise in the small hours and climb Kalapathar (about 5,545 m) by headlamp, aiming to be on the summit as the first light touches Everest, Nuptse and Lhotse. After a warm breakfast at Gorak Shep, descend to Pheriche, where a much lower night brings welcome relief."
       },
       {
         "day": 11,
@@ -1143,7 +1141,7 @@ export const treks: Trek[] = [
     "id": "renjola",
     "region": "everest",
     "title": "Renjo La Pass & Gokyo",
-    "tagline": "Cross the dramatic Renjo La pass at 5,360m with sweeping views of the Everest massif, then descend to the sacred Gokyo Lakes.",
+    "tagline": "Up the quiet Thame valley and over Renjo La (5,360 m) to the Gokyo lakes, with Everest in view from the top.",
     "difficulty": "black",
     "tags": [
       "pass",
@@ -1171,11 +1169,11 @@ export const treks: Trek[] = [
       "You will see far fewer trekkers than on the Everest Base Camp trail, which gives the walk a remote, peaceful feel. It is a challenging trek for fit walkers who enjoy long days and cold nights, not a mountaineering trip."
     ],
     "highlights": [
-      "Renjo La summit — stunning views of Everest & Cho Oyu",
-      "Gokyo Lakes and Gokyo Ri summit",
-      "Less-traveled route with fewer trekkers",
-      "Thame, the Sherpa village famed for its monastery and its mountaineers",
-      "Extra acclimatization days at Thame and Lungden before the pass"
+      "Cross Renjo La (5,360 m), with Everest and Cho Oyu in view",
+      "Two days at the Gokyo lakes, with a climb up Gokyo Ri",
+      "The quiet Thame valley and its monastery",
+      "Rest days at Thame and Lungden before the pass",
+      "Far fewer trekkers than on the base camp trail"
     ],
     "permits": [
       {
@@ -1203,7 +1201,7 @@ export const treks: Trek[] = [
       "Alcoholic beverages",
       "Tips"
     ],
-    "fitness": "Very good aerobic fitness and comfort with 6–8 hour days for two weeks. The pass day involves about 1,000 m of climbing on rocky, sometimes snowy trail followed by a long descent, so previous high-altitude trekking is recommended. Microspikes or light crampons may be needed after snowfall.",
+    "fitness": "Very good aerobic fitness and comfort with 6–8 hour days for two weeks. The pass day involves about 1,000 m of climbing on rocky, sometimes snowy trail followed by a long descent, so previous high-altitude trekking is recommended. You may need microspikes after snowfall, and we lend them to you.",
     "safetyNotes": [
       "The pass is crossed from Lungden (4,380 m) over 5,360 m to Gokyo (4,790 m) in a single, long day. Start before dawn, set a steady pace and be willing to turn back if weather or symptoms demand. Descent is not an option mid-pass, which is why we add acclimatization days before it.",
       "The Thame to Lungden day gains about 580 m of sleeping altitude, a little more than ideal. It follows a rest day at Thame; do not skip it, and report any headache or poor sleep at once.",
@@ -1302,7 +1300,7 @@ export const treks: Trek[] = [
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Lungden",
-        "description": "A quiet day at 4,380 m to adapt before the crossing. Take a short walk on the slopes toward the start of the Renjo La trail, return to the lodge, check crampons or spikes and agree a start time. It also serves as a weather buffer: if the forecast is poor, the crossing can be delayed by a day."
+        "description": "A quiet day at 4,380 m to adapt before the crossing. Take a short walk on the slopes toward the start of the Renjo La trail, return to the lodge, check your microspikes and agree a start time. It also serves as a weather buffer: if the forecast is poor, the crossing can be delayed by a day."
       },
       {
         "day": 8,
@@ -1405,8 +1403,8 @@ export const treks: Trek[] = [
   {
     "id": "jiri",
     "region": "everest",
-    "title": "Jiri to EBC — Classic Route",
-    "tagline": "Walk the same path Hillary & Tenzing walked. Start from Jiri as the original expeditions did — a 3-week journey through remote Nepal before the crowds begin.",
+    "title": "Jiri to Everest Base Camp",
+    "tagline": "Walk in from the road at Jiri through the middle hills, the way trekkers reached the Khumbu before the Lukla airstrip, then on to Everest Base Camp.",
     "difficulty": "black",
     "tags": [
       "cultural",
@@ -1434,11 +1432,11 @@ export const treks: Trek[] = [
       "The trade-off is the up and down: expect 800–1,500 m of climbing and descending on several days. It suits fit walkers who have the time, enjoy village life and want a quieter start, and who do not mind that the first week has fewer comforts than the Everest highway."
     ],
     "highlights": [
-      "The original 1953 expedition approach route",
-      "Remote villages, terraced farms, cultural immersion",
-      "Superb acclimatization — 7+ days before Khumbu entry",
+      "Walk in from the road, the way trekkers reached the Khumbu before the Lukla airstrip",
+      "Rai, Tamang and Sherpa villages and terraced farms in the middle hills",
+      "Nine days mostly below 3,500 m to build fitness before Namche",
       "Junbesi's monastery and the Sherpa villages of Solu",
-      "Crossing the Lamjura La, the high point of the lower trail"
+      "Everest Base Camp, with an optional sunrise climb up Kalapathar"
     ],
     "permits": [
       {
@@ -1749,7 +1747,7 @@ export const treks: Trek[] = [
     "id": "chhukung",
     "region": "everest",
     "title": "Chhukung Ri Summit",
-    "tagline": "Summit Chhukung Ri for one of the highest non-technical viewpoints in the Khumbu — Ama Dablam, Lhotse, Makalu and Island Peak all in one panorama.",
+    "tagline": "A high walking summit above the Imja valley, with Lhotse, Makalu and Island Peak in view and no climbing gear needed.",
     "difficulty": "black",
     "tags": [],
     "days": 14,
@@ -1774,11 +1772,11 @@ export const treks: Trek[] = [
       "It is a good choice if you want a high summit without a technical climb, or if you prefer the quieter Imja valley to the busy path to Everest Base Camp. You can combine it with Everest Base Camp by adding days; ask us if you would like that option."
     ],
     "highlights": [
-      "360° views of four 8,000m+ peaks",
-      "Imja Lake glacier hike (climate-change landmark)",
-      "Option to combine with EBC route",
-      "Three nights in Chhukung, a quiet base at the head of the Imja valley",
-      "Ama Dablam, Lhotse and Nuptse close at hand from Dingboche onward"
+      "Climb Chhukung Ri (about 5,550 m) with no ropes or crampons",
+      "Lhotse, Nuptse, Ama Dablam, Makalu and Island Peak from the top",
+      "A walk to Imja Tsho, a glacial lake watched closely for flood risk",
+      "Three nights at Chhukung, at the head of the Imja valley",
+      "The quieter Imja valley instead of the base camp trail"
     ],
     "permits": [
       {
@@ -2343,11 +2341,11 @@ export const treks: Trek[] = [
       "The route is organized in the classic Khumbu way, with rest days at Namche and Dingboche and plenty of time at Gokyo. Kalapathar is not included, to keep the highest point of the trip to the pass; many trekkers like to add it, and we can discuss that with you."
     ],
     "highlights": [
+      "Everest Base Camp and the Gokyo lakes in one loop",
       "Cross the small glacier on Cho La in microspikes",
-      "Combines EBC & Gokyo Lakes in one route",
-      "Spectacular ice formations on the pass",
-      "Everest Base Camp and the Gokyo lakes in a single loop",
-      "Gokyo Ri sunrise and a quiet return down the Gokyo valley"
+      "Climb Gokyo Ri for Everest, Lhotse, Makalu and Cho Oyu",
+      "Rest days in Namche and Dingboche on the way up",
+      "A quiet walk back down the Gokyo valley"
     ],
     "permits": [
       {
@@ -2588,8 +2586,8 @@ export const treks: Trek[] = [
   {
     "id": "lobuche",
     "region": "everest",
-    "title": "Lobuche Peak Climbing",
-    "tagline": "Also known as \"La Bouche\" — Lobuche East (6,119m) is a classic trekking peak near EBC. Fixed ropes, basic technical climbing, and a summit above the 6,000m mark.",
+    "title": "Lobuche Peak",
+    "tagline": "Everest Base Camp and Kalapathar, then a guided climb of Lobuche East (6,119 m) on fixed ropes.",
     "difficulty": "double",
     "tags": [
       "peak",
@@ -2606,7 +2604,7 @@ export const treks: Trek[] = [
     "price": 2890,
     "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Peak Climbing",
+    "seasonBadge": "Oct–Nov, Apr–May",
     "bestSeasons": "Autumn (late September to November) and spring (April–May) are the main climbing windows, with the best chance of stable weather and good snow on the summit ridge. Autumn nights at high camp are very cold; spring has warmer days but more cloud and wind. Winter and monsoon climbs are not recommended.",
     "accommodation": "Camp+Lodge",
     "operator": "peakpursuit",
@@ -2617,11 +2615,11 @@ export const treks: Trek[] = [
       "A reserve day is built in after the summit day because weather decides everything on this peak. The schedule is realistic but demanding; experience with crampons or alpine travel, strong fitness and previous time above 5,000 m are highly recommended."
     ],
     "highlights": [
-      "Summit above 6,000m with full EBC approach",
-      "Crampon, harness, ice axe experience required",
-      "High camp night above 5,600m",
-      "Everest Base Camp and Kalapathar included on the approach",
-      "A reserve day after the summit day to absorb weather delays"
+      "Summit Lobuche East (6,119 m) on fixed ropes",
+      "Everest Base Camp and Kalapathar on the way",
+      "A skills day at Lobuche before the climb",
+      "A night at high camp, about 5,400 m",
+      "A reserve day for weather on the mountain"
     ],
     "permits": [
       {
@@ -2653,7 +2651,7 @@ export const treks: Trek[] = [
       "Alcoholic beverages",
       "Tips"
     ],
-    "fitness": "Excellent fitness, previous trekking above 5,000 m and, ideally, some experience with crampons and fixed rope. Summit day is typically 8–11 hours from high camp. Technical kit is needed: mountaineering boots that fit crampons, crampons, ice axe, harness, helmet, jumar, descender or belay device, carabiners and slings, plus a very warm sleeping bag; ask us which items are supplied or can be rented.",
+    "fitness": "Excellent fitness, previous trekking above 5,000 m and, ideally, some experience with crampons and fixed rope. Summit day is typically 8–11 hours from high camp. Technical kit is needed: mountaineering boots that fit crampons, crampons, ice axe, harness, helmet, jumar, descender or belay device, carabiners and slings, plus a very warm sleeping bag Bring your own, or rent the set from us as an upgrade.",
     "safetyNotes": [
       "High camp is around 5,400 m (operators place it between about 5,400 and 5,600 m depending on conditions), reached after a rock scramble. Sleep there only if you are acclimatized and well; headache, nausea or poor balance mean going down, not up.",
       "Summit day starts in the small hours in extreme cold, with fixed ropes, a narrow ridge and steep snow and ice. Descent is often the more dangerous part, with tired legs and altitude. Turn-around times are set by the guide and are not negotiable.",
@@ -2889,7 +2887,7 @@ export const treks: Trek[] = [
     "id": "island",
     "region": "everest",
     "title": "Island Peak (Imja Tse)",
-    "tagline": "Nepal's most popular trekking peak — so-named because it appears as an \"island\" above the Chhukung glacier. Technical summit with ropes, crampons, and ice axe.",
+    "tagline": "A guided climb of Island Peak (6,189 m) from the Imja valley, with fixed ropes up the headwall and a narrow summit ridge.",
     "difficulty": "double",
     "tags": [
       "peak",
@@ -2906,7 +2904,7 @@ export const treks: Trek[] = [
     "price": 3190,
     "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Peak Climbing",
+    "seasonBadge": "Oct–Nov, Apr–May",
     "bestSeasons": "Autumn (late September to November) and spring (April–May) are the main climbing windows. Autumn has the steadiest skies but very cold nights at high camp; spring is warmer, with more cloud and wind. Winter and monsoon attempts are not recommended.",
     "accommodation": "Camp+Lodge",
     "operator": "peakpursuit",
@@ -2917,11 +2915,11 @@ export const treks: Trek[] = [
       "Though a trekking peak, it is a genuine mountaineering day. You need to be comfortable in crampons, to move well on fixed rope with a jumar and to handle a long, cold summit day. Previous experience is an advantage but not essential if you are strong and willing to learn at base camp. If you would like Everest Base Camp added to the approach, ask us about extra days."
     ],
     "highlights": [
-      "Summit ridge with ropes — genuine mountaineering",
-      "Sunrise from the summit over Lhotse and Makalu",
-      "Option to add EBC on the approach route",
-      "Chhukung Ri and Imja Tsho as acclimatization days before the climb",
-      "A skills day and a reserve day built in at base camp"
+      "Summit Island Peak (6,189 m), below the south face of Lhotse",
+      "Fixed ropes on the headwall and a narrow summit ridge",
+      "Chhukung Ri and Imja Tsho to acclimatize before the climb",
+      "A skills day at base camp before summit day",
+      "Reserve days at base camp and Lukla for weather"
     ],
     "permits": [
       {
@@ -2953,7 +2951,7 @@ export const treks: Trek[] = [
       "Alcoholic beverages",
       "Tips"
     ],
-    "fitness": "Excellent fitness and previous trekking at altitude, ideally above 5,000 m. Summit day is typically 10–12 hours with a steep fixed-rope section. Technical kit is needed: mountaineering boots that fit crampons, crampons, ice axe, harness, helmet, jumar, descender or belay device, carabiners and slings, plus a very warm sleeping bag; ask us which items are supplied or can be rented.",
+    "fitness": "Excellent fitness and previous trekking at altitude, ideally above 5,000 m. Summit day is typically 10–12 hours with a steep fixed-rope section. Technical kit is needed: mountaineering boots that fit crampons, crampons, ice axe, harness, helmet, jumar, descender or belay device, carabiners and slings, plus a very warm sleeping bag Bring your own, or rent the set from us as an upgrade.",
     "safetyNotes": [
       "High camp is about 5,500 m and the summit 6,189 m. Altitude sickness can strike at any stage; any headache, nausea, confusion or loss of balance must be reported and treated as serious. Descent is the cure.",
       "The summit day starts in the dark with temperatures well below freezing. The headwall is steep and exposed and crevasses are crossed by ladder, so your guide may turn the group round for cold, wind, snow conditions or fatigue. Accept that decision.",
@@ -3211,7 +3209,7 @@ export const treks: Trek[] = [
     "id": "mera",
     "region": "everest",
     "title": "Mera Peak",
-    "tagline": "The highest trekking peak in Nepal. From the summit you can see five of the world's six highest mountains — Everest, Kangchenjunga, Cho Oyu, Lhotse, and Makalu.",
+    "tagline": "Nepal's highest trekking peak (6,476 m), reached through the quiet Hinku valley, with five of the world's six highest mountains in view from the top.",
     "difficulty": "double",
     "tags": [
       "peak",
@@ -3229,7 +3227,7 @@ export const treks: Trek[] = [
     "price": 3490,
     "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Peak Climbing",
+    "seasonBadge": "Oct–Nov, Apr–May",
     "bestSeasons": "Late September to November and April–May are the main windows. Autumn gives clear skies and very cold nights at high camp; spring is a little warmer but windier, with afternoon cloud. Winter is extremely cold, and the monsoon is not recommended.",
     "accommodation": "Camp+Lodge",
     "operator": "peakpursuit",
@@ -3240,11 +3238,11 @@ export const treks: Trek[] = [
       "The schedule is generous, with extra nights at Kothe, Thangnak and Khare to help your body adapt, a skills day, a night at Mera Base Camp and a reserve day after the summit. It suits fit, determined trekkers with previous experience above 4,500 m who want a real expedition feel without fixed-rope climbing."
     ],
     "highlights": [
-      "5 of world's 6 highest peaks visible from the summit",
-      "Nepal's highest trekking peak — a true expedition",
-      "Hinku Valley approach through pristine wilderness",
-      "Quiet forest villages of Paiya and Panggom instead of the busy Everest trail",
-      "Extra acclimatization stops at Kothe, Thangnak and Khare, plus a reserve day"
+      "Summit Mera Peak (6,476 m), Nepal's highest trekking peak",
+      "Everest, Kangchenjunga, Lhotse, Makalu and Cho Oyu from the top",
+      "The quiet Hinku valley, through the forest villages of Paiya and Panggom",
+      "Acclimatization days at Kothe, Thangnak and Khare",
+      "A training day at Khare and a reserve day for weather"
     ],
     "permits": [
       {
@@ -3276,7 +3274,7 @@ export const treks: Trek[] = [
       "Alcoholic beverages",
       "Tips"
     ],
-    "fitness": "Excellent fitness and previous trekking above 4,500 m. Expect 5–8 hour days for two weeks, with a summit day of about 8–12 hours in extreme cold. Experience with crampons helps, and basic ice-axe, harness and fixed-line skills are taught at Khare. Technical kit is needed: mountaineering boots, crampons, ice axe, harness, helmet, jumar, carabiners and a very warm sleeping bag; ask us which items are supplied or can be rented.",
+    "fitness": "Excellent fitness and previous trekking above 4,500 m. Expect 5–8 hour days for two weeks, with a summit day of about 8–12 hours in extreme cold. Experience with crampons helps, and basic ice-axe, harness and fixed-line skills are taught at Khare. Technical kit is needed: mountaineering boots, crampons, ice axe, harness, helmet, jumar, carabiners and a very warm sleeping bag Bring your own, or rent the set from us as an upgrade.",
     "safetyNotes": [
       "Khare (5,045 m), Mera Base Camp (about 5,350 m) and high camp (5,780 m) are all very high. Headache, nausea or loss of balance means stopping and, if it does not ease, going down. Do not climb through symptoms.",
       "The days from Chhatra Khola to Kothe and Kothe to Thangnak gain 600–900 m of sleeping altitude, more than the 500 m ideal. The extra rest days at Kothe and Thangnak exist to offset this; do not skip them, and drink 3–4 liters a day.",

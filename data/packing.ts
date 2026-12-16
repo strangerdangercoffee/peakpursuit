@@ -1,9 +1,13 @@
 // Packing lists for trek pages. Adapted from the Prepare page's list (Dec 2026), with the gear
 // Peak Pursuit now provides at no charge taken out (see docs/brand/trip-details.md).
 
+import { CLIMBING_GEAR } from "./addons";
+
 export interface PackGroup {
   title: string;
   items: { id: string; text: string }[];
+  /** A line shown under the group's title, e.g. how to rent the items. */
+  note?: string;
 }
 
 /** Provided on every trek at no extra cost. */
@@ -84,6 +88,7 @@ const STANDARD: PackGroup[] = [
 
 const TECHNICAL: PackGroup = {
   title: "Climbing gear (peak climbs)",
+  note: `Rent everything here from us for $${CLIMBING_GEAR.pricePerPerson} per person, or bring your own.`,
   items: [
     { id: "crampons", text: "Crampons (12-point)" },
     { id: "axe", text: "Ice axe" },

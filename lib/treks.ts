@@ -63,7 +63,7 @@ export const trekSlug = (t: Trek): string =>
  * Treks that already have their own page. Rolling out region by region: add ids here as each
  * trek gets its route map, overview headline, safety points and FAQs.
  */
-export const TREK_PAGES_LIVE: string[] = ["ebc", "gokyo", "3passes"];
+export const TREK_PAGES_LIVE: string[] = ["ebc", "gokyo", "3passes", "namche", "amadablam", "renjola", "chola", "chhukung", "jiri", "kalapathar", "lobuche", "island", "mera"];
 
 export const hasTrekPage = (t: Trek): boolean => TREK_PAGES_LIVE.includes(t.id);
 export const trekPath = (t: Trek): string => `/treks/${trekSlug(t)}`;
@@ -92,3 +92,15 @@ export function similarTreks(t: Trek, n = 3): Trek[] {
     .slice(0, n)
     .map((x) => x.o);
 }
+
+/**
+ * The highest point's name, short enough for a label: drops notes in brackets that carry a
+ * height ("(about 4,600 m)", "(the optional Kalapathar viewpoint, about 5,545 m, is higher)")
+ * and anything after ", " ("Kalapathar, above Everest Base Camp" → "Kalapathar").
+ * Commas inside numbers (4,600) are left alone.
+ */
+export const maxAltShort = (t: Pick<Trek, "maxAltName">): string =>
+  (t.maxAltName || "")
+    .replace(/\s*\([^)]*\d[^)]*\)/g, "")
+    .split(/,\s/)[0]
+    .trim();

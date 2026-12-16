@@ -28,6 +28,256 @@ export interface TrekExtras {
 }
 
 export const TREK_EXTRAS: Record<string, TrekExtras> = {
+  kalapathar: {
+    headline: "Everest Base Camp, then sunrise over Everest from Kalapathar",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Two rest days at Dingboche",
+        text: "Three nights at Dingboche, with walks higher than where you sleep, give your body time to adjust before Lobuche and Gorak Shep.",
+      },
+      {
+        icon: "warning",
+        title: "We never push through altitude sickness",
+        text: "Tell your guide about a headache, nausea or breathlessness. We never go higher with symptoms, and if they get worse, we go down.",
+      },
+      {
+        icon: "headlamp",
+        title: "A slow climb in the dark",
+        text: "You climb Kalapathar before dawn in deep cold. You'll have our heavy-weight down jacket, and your guide sets a slow, steady pace.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Rescue helicopters fly in the Khumbu, so make sure your travel insurance covers trekking up to 6,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  lobuche: {
+    headline: "Everest Base Camp and Kalapathar, then the summit of Lobuche East",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Base camp and Kalapathar first",
+        text: "You go to Everest Base Camp and up Kalapathar before the climb, so you're well adjusted by the time you reach high camp.",
+      },
+      {
+        icon: "climber",
+        title: "Skills day before the summit",
+        text: "On day 10 your guide practices crampons, the jumar and descending on fixed rope with you, and checks every piece of gear.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "Summit day starts in the small hours. If the weather turns or anyone is struggling with the altitude, we turn back, and a reserve day gives us a second chance.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Rescue helicopters fly in the Khumbu, so make sure your travel insurance covers climbing up to 6,200 m and helicopter evacuation.",
+      },
+    ],
+  },
+  island: {
+    headline: "Up the Imja valley to the summit ridge of Island Peak",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Chhukung Ri first",
+        text: "Rest days in Namche and Dingboche and a climb of Chhukung Ri (about 5,550 m) come before you move up to base camp.",
+      },
+      {
+        icon: "climber",
+        title: "Skills day at base camp",
+        text: "On day 11 your guide practices crampons, the jumar and abseiling on fixed rope with you, and checks every piece of gear.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "Summit day is long, steep and cold. If the weather turns or anyone is struggling with the altitude, we turn back, and a reserve day gives us a second chance.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Rescue helicopters fly in the Khumbu, so make sure your travel insurance covers climbing up to 6,200 m and helicopter evacuation.",
+      },
+    ],
+  },
+  mera: {
+    headline: "Through the Hinku valley to the summit of Nepal's highest trekking peak",
+    safety: [
+      {
+        icon: "mountain",
+        title: "A slow climb up the Hinku valley",
+        text: "Rest days at Kothe, Thangnak and Khare mean you climb slowly, over nine days, to the foot of the mountain.",
+      },
+      {
+        icon: "climber",
+        title: "Training at Khare",
+        text: "On day 10 your guide teaches you crampons, ice axe, harness and the fixed line, and checks every piece of gear.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "Summit day is very long and very cold. If the weather turns or anyone is struggling with the altitude, we turn back, and a reserve day gives us a second chance.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Rescue helicopters fly in the Khumbu, so make sure your travel insurance covers climbing up to 6,500 m and helicopter evacuation.",
+      },
+    ],
+  },
+  namche: {
+    headline: "A short walk into the Khumbu, with a full day in Namche Bazaar",
+    safety: [
+      {
+        icon: "mountain",
+        title: "An easy first night",
+        text: "You sleep low at Phakding (2,652 m) before the climb to Namche, then take a rest day there with short walks.",
+      },
+      {
+        icon: "warning",
+        title: "We never push through altitude sickness",
+        text: "Tell your guide about a headache, nausea or breathlessness. We never go higher with symptoms, and if they get worse, we go down.",
+      },
+      {
+        icon: "plane",
+        title: "Spare days for Lukla flights",
+        text: "Cloud and wind often delay Lukla flights, so keep a spare day in Kathmandu after the trek.",
+      },
+      {
+        icon: "team",
+        title: "Safe on the bridges",
+        text: "Yak and mule trains share the trails and suspension bridges. Your guide shows you where to wait: always on the uphill side.",
+      },
+    ],
+  },
+  amadablam: {
+    headline: "Past Tengboche to the climbers' base camp below Ama Dablam",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Climb high, sleep low",
+        text: "You walk up to base camp (about 4,600 m) as a day trip and sleep at Pangboche (3,930 m), which makes it easier to adjust.",
+      },
+      {
+        icon: "warning",
+        title: "We never push through altitude sickness",
+        text: "Tell your guide about a headache, nausea or breathlessness. We never go higher with symptoms, and if they get worse, we go down.",
+      },
+      {
+        icon: "headlamp",
+        title: "Early start on base camp day",
+        text: "Afternoon cloud often rolls in on the upper trail, so we start early and turn back if the weather closes in.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Rescue helicopters fly in the Khumbu, so make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  renjola: {
+    headline: "Over Renjo La from the Thame valley to the Gokyo lakes",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Time to adjust before the pass",
+        text: "Rest days in Namche and Thame and a preparation day at Lungden come before Renjo La.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "The pass is one long day above 5,300 m. We leave before dawn, and if the weather turns or anyone shows signs of altitude sickness, we wait or go back down.",
+      },
+      {
+        icon: "crampons",
+        title: "Microspikes when it's icy",
+        text: "Snow and ice can make the pass slippery. You'll wear the microspikes we lend you.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Rescue helicopters fly in the Khumbu, so make sure your travel insurance covers trekking up to 5,500 m and helicopter evacuation.",
+      },
+    ],
+  },
+  chola: {
+    headline: "Everest Base Camp and the Gokyo lakes, joined by the Cho La",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Base camp first",
+        text: "You go to Everest Base Camp first, with rest days in Namche and Dingboche, so you cross Cho La when you're best adjusted to the altitude.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "The pass is one long day above 5,400 m. We leave before dawn, and if the weather turns or anyone shows signs of altitude sickness, we wait or go back down.",
+      },
+      {
+        icon: "crampons",
+        title: "Microspikes on Cho La",
+        text: "Cho La crosses a small glacier that's often icy. You'll wear the microspikes we lend you, and your guide picks the safest line across.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Rescue helicopters fly in the Khumbu, so make sure your travel insurance covers trekking up to 5,500 m and helicopter evacuation.",
+      },
+    ],
+  },
+  chhukung: {
+    headline: "Up the Imja valley to a summit view of Lhotse, Makalu and Island Peak",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Two rest days on the way up",
+        text: "Rest days in Namche and Dingboche come before Chhukung, and you spend a night there before the summit.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "The climb to about 5,550 m is steep and loose near the top. If it's windy or cloudy, or anyone is struggling with the altitude, we turn back.",
+      },
+      {
+        icon: "snowflake",
+        title: "Ready for the cold",
+        text: "Nights at Chhukung (4,730 m) are very cold, especially in late autumn. You'll have our heavy-weight down jacket and sleeping bag.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Rescue helicopters fly in the Khumbu, so make sure your travel insurance covers trekking up to 6,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  jiri: {
+    headline: "Three weeks on foot from the middle hills to Everest Base Camp",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Fitter before the altitude",
+        text: "Nine days through the middle hills, mostly below 3,500 m, build your fitness before Namche, with more rest days at Namche and Dingboche.",
+      },
+      {
+        icon: "warning",
+        title: "We never push through altitude sickness",
+        text: "Tell your guide about a headache, nausea or breathlessness. We never go higher with symptoms, and if they get worse, we go down.",
+      },
+      {
+        icon: "poles",
+        title: "Easy on your knees",
+        text: "Many days climb and drop 800 to 1,500 m. We lend you trekking poles, and your guide sets a steady pace.",
+      },
+      {
+        icon: "plane",
+        title: "Help if you need it",
+        text: "Between Jiri and Phakding, hospitals and airstrips are far away. Your guide plans the way out, and your insurance must cover helicopter evacuation.",
+      },
+    ],
+  },
   gokyo: {
     headline: "Up the Gokyo valley to a chain of turquoise lakes below Cho Oyu",
     // Photos from Peak Pursuit's own trips (Dec 2026, location data stripped). Confirm everyone pictured is happy to appear.

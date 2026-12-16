@@ -4,7 +4,8 @@
 // approximate). The route LINE joins villages in straight segments, so it is approximate:
 // replace `path` with a real GPS track (GPX from Raj's phone, or OpenStreetMap) before launch.
 
-import { KHUMBU } from "./regionRoutes";
+import { KHUMBU, REGION_MAPS } from "./regionRoutes";
+import { ALL_TREKS } from "./index";
 
 export type StopKind = "start" | "overnight" | "highlight";
 
@@ -86,6 +87,62 @@ function khumbuRoute(trekId: string, stops: StopSpec[], path: string[], fly: str
   };
 }
 
+/**
+ * Build a route from a trek's itinerary: each night's stop comes from the day's "stay", the line
+ * from the trek's path on the region map, and viewpoints/passes are listed by hand.
+ */
+type Highlight = { key: string; day: number; alt: number; note?: string; major?: boolean };
+const STAY_ALIASES: Record<string, string> = { thangnak: "thagnak" };
+function itineraryRoute(
+  trekId: string,
+  highlights: Highlight[],
+  opts: { major?: string[]; fly?: string[]; bearing?: number; aliases?: Record<string, string> } = {}
+): TrekRoute {
+  const trek = ALL_TREKS.find((t) => t.id === trekId);
+  const path = REGION_MAPS.everest.paths[trekId];
+  if (!trek || !path) throw new Error(`No trek or region path for ${trekId}`);
+  const byName = (name: string) => {
+    const n = name.toLowerCase();
+    const alias = opts.aliases?.[n] ?? STAY_ALIASES[n];
+    if (alias) return alias;
+    return Object.keys(KHUMBU).find((k) => KHUMBU[k].name.toLowerCase() === n) ?? null;
+  };
+  const nights = new Map<string, { alt: number; days: number[] }>();
+  const dayFocus: Record<number, string> = {};
+  for (const d of trek.itinerary) {
+    const place = d.stay.split(",").slice(1).join(",").trim();
+    const key = byName(place);
+    if (key) {
+      const n = nights.get(key) ?? { alt: d.sleepAlt ?? 0, days: [] };
+      n.days.push(d.day);
+      nights.set(key, n);
+      dayFocus[d.day] = key;
+    }
+  }
+  const ends = new Set([path[0], path[path.length - 1]]);
+  for (const h of highlights) dayFocus[h.day] = h.key;
+  // The flight home ends the trip: focus the last day on where it starts.
+  const last = trek.itinerary[trek.itinerary.length - 1];
+  if (!dayFocus[last.day]) dayFocus[last.day] = path[path.length - 1];
+  const major = new Set(opts.major ?? []);
+  const stops: StopSpec[] = [];
+  for (const k of path) {
+    if (stops.some((s) => s.key === k)) continue;
+    const n = nights.get(k);
+    if (ends.has(k)) stops.push({ key: k, kind: "start", alt: n?.alt ?? 0, days: n?.days ?? [], note: k === "lukla" ? "Flights to and from Kathmandu" : undefined, major: true });
+    else if (n) stops.push({ key: k, kind: "overnight", alt: n.alt, days: n.days, major: major.has(k) });
+  }
+  for (const h of highlights) {
+    const at = stops.findIndex((s) => s.days.includes(h.day));
+    const spec: StopSpec = { key: h.key, kind: "highlight", alt: h.alt, days: [h.day], note: h.note, major: h.major };
+    stops.splice(at >= 0 ? at + 1 : stops.length, 0, spec);
+  }
+  // Fly the route up to the highest point.
+  const top = highlights.reduce<Highlight | null>((m, h) => (!m || h.alt > m.alt ? h : m), null);
+  const fly = opts.fly ?? (top ? path.slice(0, path.indexOf(top.key) + 1) : path);
+  return khumbuRoute(trekId, stops, path, fly, dayFocus, opts.bearing);
+}
+
 const GOKYO_OUT = ["lukla", "phakding", "namche", "khumjung", "phortse", "dole", "machhermo", "gokyo", "gokyoRi"];
 const PASSES_LOOP = [
   "lukla", "phakding", "namche", "thame", "lungden", "renjoLa", "gokyo", "gokyoRi", "gokyo", "thagnak", "choLa", "dzongla",
@@ -146,7 +203,7 @@ export const ROUTES: Record<string, TrekRoute> = {
       { key: "renjoLa", kind: "highlight", alt: 5360, days: [7], note: "First pass", major: true },
       { key: "gokyo", kind: "overnight", alt: 4790, days: [7, 8], major: true },
       { key: "gokyoRi", kind: "highlight", alt: 5357, days: [8], note: "Viewpoint above the lakes" },
-      { key: "thagnak", name: "Thangnak", kind: "overnight", alt: 4700, days: [9] },
+      { key: "thagnak", kind: "overnight", alt: 4700, days: [9] },
       { key: "choLa", kind: "highlight", alt: 5420, days: [10], note: "Second pass, with a glacier crossing", major: true },
       { key: "dzongla", kind: "overnight", alt: 4830, days: [10] },
       { key: "lobuche", kind: "overnight", alt: 4940, days: [11, 13] },
@@ -163,6 +220,75 @@ export const ROUTES: Record<string, TrekRoute> = {
       1: "phakding", 2: "namche", 3: "namche", 4: "thame", 5: "lungden", 6: "lungden", 7: "renjoLa", 8: "gokyoRi", 9: "thagnak", 10: "choLa",
       11: "lobuche", 12: "ebc", 13: "kalapatthar", 14: "kongmaLa", 15: "chhukung", 16: "pangboche", 17: "namche", 18: "lukla", 19: "lukla", 20: "lukla",
     }
+  ),
+  namche: itineraryRoute("namche", [{ key: "khumjung", day: 3, alt: 3790, note: "Day walk above Namche" }], { major: ["namche"] }),
+  amadablam: itineraryRoute("amadablam", [{ key: "amaDablamBC", day: 6, alt: 4600, note: "Day walk from Pangboche", major: true }], { major: ["namche", "tengboche"] }),
+  renjola: itineraryRoute(
+    "renjola",
+    [
+      { key: "renjoLa", day: 8, alt: 5360, note: "The pass", major: true },
+      { key: "gokyoRi", day: 9, alt: 5357, note: "Viewpoint above the lakes" },
+    ],
+    { major: ["namche", "thame", "gokyo"], bearing: 0 }
+  ),
+  chola: itineraryRoute(
+    "chola",
+    [
+      { key: "ebc", day: 8, alt: 5364, note: "Day visit from Gorak Shep", major: true },
+      { key: "choLa", day: 10, alt: 5420, note: "The pass, with a glacier crossing", major: true },
+      { key: "gokyoRi", day: 12, alt: 5357, note: "Viewpoint above the lakes" },
+    ],
+    { major: ["namche", "dingboche", "gokyo"] }
+  ),
+  chhukung: itineraryRoute(
+    "chhukung",
+    [
+      { key: "chhukungRi", day: 8, alt: 5550, note: "Summit viewpoint", major: true },
+      { key: "imjaTsho", day: 9, alt: 5010, note: "Glacial lake" },
+    ],
+    { major: ["namche", "dingboche", "chhukung"] }
+  ),
+  jiri: itineraryRoute(
+    "jiri",
+    [
+      { key: "lamjuraLa", day: 5, alt: 3530, note: "Highest point of the lower trail" },
+      { key: "ebc", day: 17, alt: 5364, note: "Day visit from Gorak Shep", major: true },
+    ],
+    { major: ["junbesi", "namche", "dingboche"] }
+  ),
+  kalapathar: itineraryRoute(
+    "kalapathar",
+    [
+      { key: "ebc", day: 9, alt: 5364, note: "Day visit from Gorak Shep", major: true },
+      { key: "kalapatthar", day: 10, alt: 5545, note: "Sunrise viewpoint", major: true },
+    ],
+    { major: ["namche", "dingboche"] }
+  ),
+  lobuche: itineraryRoute(
+    "lobuche",
+    [
+      { key: "ebc", day: 8, alt: 5364, note: "Day visit from Gorak Shep", major: true },
+      { key: "kalapatthar", day: 9, alt: 5545, note: "Sunrise viewpoint" },
+      { key: "lobucheEast", day: 12, alt: 6119, note: "Summit", major: true },
+    ],
+    { major: ["namche", "dingboche"] }
+  ),
+  island: itineraryRoute(
+    "island",
+    [
+      { key: "chhukungRi", day: 8, alt: 5550, note: "Acclimatization climb" },
+      { key: "imjaTsho", day: 9, alt: 5010, note: "Glacial lake" },
+      { key: "islandPeak", day: 13, alt: 6189, note: "Summit", major: true },
+    ],
+    { major: ["namche", "dingboche", "chhukung"] }
+  ),
+  mera: itineraryRoute(
+    "mera",
+    [
+      { key: "meraPeak", day: 13, alt: 6476, note: "Summit", major: true },
+      { key: "zatrwaLa", day: 17, alt: 4600, note: "Pass back to Lukla" },
+    ],
+    { major: ["kothe", "khare"], aliases: { thangnak: "hinkuThangnak" } }
   ),
 };
 

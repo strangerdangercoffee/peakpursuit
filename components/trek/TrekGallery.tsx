@@ -1,6 +1,7 @@
 "use client";
 
 import "./trek-gallery.css";
+import { UnitText } from "@/lib/units";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { TrekPhoto } from "@/data/treks/extras";
 
@@ -54,7 +55,7 @@ export default function TrekGallery({ photos }: { photos: TrekPhoto[] }) {
             <button type="button" key={p.src} className={cls} onClick={() => show(i)} aria-label={isMore ? `See all ${photos.length} photos` : `Open photo: ${p.caption || p.alt}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.src} alt={p.alt} loading="lazy" decoding="async" style={p.position ? { objectPosition: p.position } : undefined} />
-              {p.caption && <span className="tg-cap">{p.caption}</span>}
+              {p.caption && <span className="tg-cap"><UnitText text={p.caption} /></span>}
               {isMore && <span className="tg-more" aria-hidden="true">See all {photos.length} photos</span>}
             </button>
           );
@@ -84,7 +85,7 @@ export default function TrekGallery({ photos }: { photos: TrekPhoto[] }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={cur.src} alt={cur.alt} />
             <figcaption>
-              {cur.caption && <span>{cur.caption}</span>}
+              {cur.caption && <span><UnitText text={cur.caption} /></span>}
               <span className="tg-count">{(open ?? 0) + 1} / {photos.length}</span>
             </figcaption>
           </figure>

@@ -52,16 +52,28 @@ export const HELI_OUT: AddOn = {
   unit: "per person",
 };
 
+// Includes boots for now (Dec 2026); confirm with Raj what the $150 set covers.
+export const CLIMBING_GEAR: AddOn = {
+  id: "climbing-gear",
+  name: "Climbing gear rental",
+  description: "The technical kit for summit day: mountaineering boots, crampons, ice axe, harness, helmet, jumar, descender, carabiners and slings. Bring your own instead if you prefer.",
+  pricePerPerson: 150,
+  unit: "per person",
+};
+
+type AddOnTrek = { id: string; startPoint: string; tags?: string[] };
+
 /** Upgrades available for a trek. */
-export function addonsFor(trek: { id: string; startPoint: string }): AddOn[] {
+export function addonsFor(trek: AddOnTrek): AddOn[] {
   const list: AddOn[] = [SINGLE_ROOM];
+  if (trek.tags?.includes("peak")) list.push(CLIMBING_GEAR);
   if (trek.id === "ebc") list.push(LODGE_UPGRADE);
   if (/lukla/i.test(trek.startPoint)) list.push(HELI_IN, HELI_OUT);
   return list;
 }
 
 /** Cost per person of the chosen upgrades (ids not offered for this trek are ignored). */
-export function addonsPerPerson(trek: { id: string; startPoint: string }, chosen: string[]): { id: string; name: string; perPerson: number }[] {
+export function addonsPerPerson(trek: AddOnTrek, chosen: string[]): { id: string; name: string; perPerson: number }[] {
   const offered = addonsFor(trek);
   const single = chosen.includes(SINGLE_ROOM.id);
   return offered
