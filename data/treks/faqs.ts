@@ -156,6 +156,41 @@ export const TREK_FAQS: Record<string, Faq[]> = {
  * flights, insurance, groups, booking) are added after them from the trek's own data.
  */
 export const TREK_SPECIFIC_FAQS: Record<string, Faq[]> = {
+  "langtang-valley": [
+    { q: "How fit do I need to be?", a: "Fit enough for 5 to 7 hours a day on uneven trail, and a steady 3 to 4 hour climb on the Tserko Ri day. You don't need any technical experience. Weekly hikes with a pack and some stair or hill work for 8 to 12 weeks beforehand will help." },
+    { q: "Is it safe to go after the 2026 flood?", a: "The flood came down the Bhote Koshi, not the Langtang Khola, and the trail from Syabrubesi to Kyanjin Gompa was reported undamaged. The August 2026 flood damaged the road and bridges around Syabrubesi, so access has been changing. We confirm it 48 hours before departure and start from Dhunche or Thulo Syabru if we need to." },
+    { q: "Do I have to climb Tserko Ri?", a: "No. It's a long day of 7 to 8 hours. You can rest at Kyanjin Gompa instead, or take a shorter walk with your guide." },
+    { q: "How do we get to the start?", a: "A private jeep from Kathmandu takes 7 to 8 hours to Syabrubesi. We confirm it 48 hours before departure and start from Dhunche or Thulo Syabru if we need to." },
+    { q: "When is the best time to go?", a: "October and November have the clearest skies. March to May is warmer, with rhododendrons in the lower forest. Winter brings snow above 3,000 m, and the monsoon brings leeches and landslides." },
+  ],
+  "langtang-gosaikunda-helambu": [
+    { q: "How fit do I need to be?", a: "Fit enough for 6 to 8 hours a day on consecutive days, with long descents of 1,000 m or more. You should have done a multi-day trek before. Train with long hikes and back-to-back days for at least three months." },
+    { q: "Why does it take 19 days?", a: "Shorter versions climb more than 1,000 m to Gosaikunda in one day. We walk back down to Dhunche after Kyanjin Gompa and climb to the lakes in short stages, with a rest day there before the pass." },
+    { q: "How hard is the Laurebina La day?", a: "It's 7 to 8 hours from Gosaikunda, over the pass at about 4,610 m and down to Ghopte, with steep and exposed sections." },
+    { q: "How do we get there and back?", a: "A private jeep takes you from Kathmandu to Syabrubesi, 7 to 8 hours. You finish at Sundarijal on the edge of the Kathmandu Valley, a short drive from the city. The August 2026 flood damaged the road and bridges around Syabrubesi, so access has been changing. We confirm it 48 hours before departure and start from Dhunche or Thulo Syabru if we need to." },
+    { q: "When is the best time to go?", a: "October and November are the most reliable. In spring, Laurebina La can hold snow into April. We don't recommend winter or the monsoon." },
+  ],
+  "langtang-gosaikunda": [
+    { q: "Is this a good first trek at altitude?", a: "Yes, if you can walk 3 to 6 hours a day on steep, rocky trail. The slow schedule is built for people who haven't been this high before." },
+    { q: "Why is Gosaikunda sacred?", a: "Hindus say Shiva made the lake to cool his throat after swallowing poison, and Buddhists also hold it sacred. At the Janai Purnima full moon in August, thousands of pilgrims come to bathe." },
+    { q: "Can I add the Langtang Valley?", a: "Yes. [Langtang, Gosaikunda and Helambu](/treks/langtang-gosaikunda-and-helambu) goes up the Langtang Valley first, then over Laurebina La and down through Helambu." },
+    { q: "How do we get to the start?", a: "A private jeep from Kathmandu to Dhunche takes 6 to 7 hours. Since the August 2026 flood, Dhunche has been the more reliable road. We confirm it 48 hours before departure." },
+    { q: "When is the best time to go?", a: "October and November have the clearest views. March to May is good too, though the lakes can still be frozen in early spring. In winter there's snow above 3,000 m." },
+  ],
+  "langtang-tamang-heritage": [
+    { q: "Is this a good first trek?", a: "Yes. You never sleep above about 2,600 m. Days are 5 to 7 hours with long climbs and descents, so regular hill walking for 4 to 6 weeks beforehand helps." },
+    { q: "What are the homestays like?", a: "You stay with Tamang families in their homes or small village lodges, eat what the family cooks and sleep in simple rooms. Bathrooms are basic." },
+    { q: "Was the trail affected by the 2026 flood?", a: "Yes, in places. Thuman and Briddim were among the villages damaged, and the road to Syabrubesi was cut. We check trails, bridges and homestays with local contacts before every departure and may change the route." },
+    { q: "Can I do it in winter?", a: "Yes. It's low enough to walk from December to February, though the Nagthali ridge can have snow." },
+    { q: "When is the best time to go?", a: "October to November and March to May. Winter works too. We don't recommend the monsoon, when trails are muddy and landslides are common." },
+  ],
+  "langtang-ganja-la": [
+    { q: "How fit do I need to be?", a: "Very fit, with previous trekking above 4,500 m or a pass crossing behind you. Expect 6 to 10 hour days, cold nights in tents above 4,000 m and steep snow near the top of the pass." },
+    { q: "What's the camping like?", a: "Four nights in tents at Ngegang, Keldang and Dukpu, with a cook and camp crew. We bring the tents, mattresses and kitchen. Nights are well below freezing." },
+    { q: "Do I need crampons?", a: "Yes. Ganja La is usually snowy or icy near the top, and there may be a short fixed rope. Tell us when you book whether you're bringing your own." },
+    { q: "What if the weather is bad?", a: "There's a spare day at Ngegang camp. If the pass still isn't safe, your guide decides whether to wait or turn back down the Langtang Valley." },
+    { q: "When is the best time to go?", a: "Mid-October to November is the most reliable. April and May are possible, but the pass usually has more snow. We don't run it in winter or the monsoon." },
+  ],
   "annapurna-poon-hill": [
     { q: "Is this a good first trek?", a: "Yes. You never sleep higher than 2,860 m and you don't need any trekking experience. Expect 4 to 6 hours of walking a day, with one long climb on stone steps." },
     { q: "How hard is the climb to Ghorepani?", a: "It's the big day: about 1,300 m up a long stone staircase through Ulleri, 5 to 6 hours of walking. A few weeks of stair practice beforehand makes it much easier." },

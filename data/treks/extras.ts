@@ -28,6 +28,131 @@ export interface TrekExtras {
 }
 
 export const TREK_EXTRAS: Record<string, TrekExtras> = {
+  "langtang-valley": {
+    headline: "Up the Langtang Khola to Kyanjin Gompa, below Langtang Lirung",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Climbing slowly",
+        text: "Nights at Ghoda Tabela (3,000 m), Langtang Village (3,430 m) and Kyanjin Gompa (3,870 m) keep each step to about 500 m, and both summit days bring you back to sleep at Kyanjin Gompa.",
+      },
+      {
+        icon: "headlamp",
+        title: "An early start on Tserko Ri",
+        text: "The Tserko Ri trail is steep, rocky and exposed. We leave before dawn, and your guide turns back if there's ice or poor visibility.",
+      },
+      {
+        icon: "warning",
+        title: "Checking the road before you go",
+        text: "The August 2026 flood damaged the road and bridges around Syabrubesi. We confirm access 48 hours before departure and start from Dhunche or Thulo Syabru if we need to.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above the trailhead, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "langtang-gosaikunda-helambu": {
+    headline: "From Kyanjin Gompa to the Gosaikunda lakes and down through Helambu",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Small steps to Gosaikunda",
+        text: "After Kyanjin you drop to Dhunche and climb back up in short stages, with a rest day at the lakes before the pass.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "Laurebina La is a long day with steep, exposed sections, and snow outside autumn. We start early, and your guide may wait or turn back in bad weather.",
+      },
+      {
+        icon: "warning",
+        title: "Checking the road before you go",
+        text: "The August 2026 flood damaged the road and bridges around Syabrubesi. We confirm access 48 hours before departure and start from Dhunche or Thulo Syabru if we need to.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above the trailhead, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "langtang-gosaikunda": {
+    headline: "Five short climbs from Dhunche to the sacred lakes",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Five short climbs",
+        text: "Most groups reach the lakes from Dhunche in two days. We take five, with nothing bigger than the 750 m from Deurali to Sing Gompa, and spend a full day at the lakes.",
+      },
+      {
+        icon: "snowflake",
+        title: "Ready for the cold",
+        text: "Above 3,900 m it's cold and windy, and the lodges aren't heated. You'll have our heavy-weight down jacket and sleeping bag.",
+      },
+      {
+        icon: "poles",
+        title: "Narrow paths",
+        text: "The trail to the lakes is narrow in places, with drops beside it. Walk at your guide's pace and use the trekking poles we lend you.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above the trailhead, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "langtang-tamang-heritage": {
+    headline: "Tamang villages, homestays and hot springs near the Tibetan border",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Gentle on altitude",
+        text: "Nights stay between 1,500 m and 2,600 m, and the Nagthali ridge reaches about 3,300 m, so altitude sickness is unlikely.",
+      },
+      {
+        icon: "warning",
+        title: "Checking the villages first",
+        text: "The August 2026 flood hit Thuman and Briddim hard. We check trails, bridges and homestays with local contacts before we confirm, and may change the route.",
+      },
+      {
+        icon: "poles",
+        title: "Steep and muddy in places",
+        text: "Trails climb and drop steeply between valleys. We lend you trekking poles, and you cross river bridges only when your guide says they're safe.",
+      },
+      {
+        icon: "pin",
+        title: "Help close by",
+        text: "Dirt roads reach parts of the route, so the quickest way out is usually a jeep from the nearest road, with a helicopter as the fallback.",
+      },
+    ],
+  },
+  "langtang-ganja-la": {
+    headline: "Over Ganja La from the Langtang Valley to Helambu",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Acclimatizing first",
+        text: "Two climbs from Kyanjin Gompa and a spare day at Ngegang camp (4,200 m) come before the pass.",
+      },
+      {
+        icon: "crampons",
+        title: "Crampons on the pass",
+        text: "Ganja La is usually snowy or icy near the top, and there may be a short fixed rope. Your guide decides on the day whether to cross, wait or turn back.",
+      },
+      {
+        icon: "warning",
+        title: "Far from help",
+        text: "There are no villages between Kyanjin Gompa and Tarkeghyang, and usually no phone signal at camp, so we carry a satellite communicator.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above the trailhead, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,500 m and helicopter evacuation.",
+      },
+    ],
+  },
   "annapurna-poon-hill": {
     headline: "A four-day loop through Gurung villages to the Poon Hill sunrise",
     safety: [

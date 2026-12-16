@@ -176,7 +176,7 @@ export default function PreparePage() {
                   <button className="btn btn-outline-amber btn-sm" onClick={() => window.print()}>Print List</button>
                 </div>
                 <p className="section-card-lead">
-                  Click items to check them off. Items marked <span className="gear-rental-tag">Available to Rent</span> can be rented in Kathmandu — saving you baggage fees and shipping hassle.
+                  Click items to check them off. We lend every trekker a down jacket, sleeping bag, duffel bag, trekking poles and microspikes, so you don't need to bring those.
                 </p>
 
                 <div className="tab-nav">
@@ -189,7 +189,7 @@ export default function PreparePage() {
                   <div className="gear-cat-title">Clothing — Layering System</div>
                   <GearItem id="s1">Base layer (moisture-wicking, 2×) — top & bottom</GearItem>
                   <GearItem id="s2">Mid-layer fleece or softshell jacket</GearItem>
-                  <GearItem id="s3">Down jacket (rated to -10°C minimum) <span className="gear-rental-tag">Available to Rent</span></GearItem>
+                  <GearItem id="s3">Down jacket (rated to -10°C minimum) <span className="gear-lent-tag">We lend this</span></GearItem>
                   <GearItem id="s4">Waterproof shell jacket (breathable, Gore-Tex recommended)</GearItem>
                   <GearItem id="s5">Waterproof shell pants</GearItem>
                   <GearItem id="s6">Trekking pants (2 pairs, zip-off useful)</GearItem>
@@ -201,14 +201,14 @@ export default function PreparePage() {
                   <GearItem id="s12">Gaiters (helpful in snow)</GearItem>
 
                   <div className="gear-cat-title">Footwear</div>
-                  <GearItem id="s13">Waterproof trekking boots (broken in!) <span className="gear-rental-tag">Available to Rent</span></GearItem>
+                  <GearItem id="s13">Waterproof trekking boots (broken in!)</GearItem>
                   <GearItem id="s14">Camp sandals / flip-flops</GearItem>
                   <GearItem id="s15">Gaiters</GearItem>
 
                   <div className="gear-cat-title">Pack & Sleep</div>
-                  <GearItem id="s16">Daypack (25–35L) + rain cover <span className="gear-rental-tag">Available to Rent</span></GearItem>
-                  <GearItem id="s17">Duffel bag for porter (max 10 kg) <span className="gear-rental-tag">Available to Rent</span></GearItem>
-                  <GearItem id="s18">Sleeping bag (rated -15°C / 5°F) <span className="gear-rental-tag">Available to Rent</span></GearItem>
+                  <GearItem id="s16">Daypack (25–35L) + rain cover</GearItem>
+                  <GearItem id="s17">Duffel bag for porter (max 10 kg) <span className="gear-lent-tag">We lend this</span></GearItem>
+                  <GearItem id="s18">Sleeping bag (rated -15°C / 5°F) <span className="gear-lent-tag">We lend this</span></GearItem>
                   <GearItem id="s19">Sleeping bag liner (adds warmth, good hygiene)</GearItem>
 
                   <div className="gear-cat-title">Nutrition & Hydration</div>
@@ -228,9 +228,9 @@ export default function PreparePage() {
                   <GearItem id="s31">Prescription medications + extra supply</GearItem>
 
                   <div className="gear-cat-title">Gear & Tech</div>
-                  <GearItem id="s32">Trekking poles (highly recommended) <span className="gear-rental-tag">Available to Rent</span></GearItem>
+                  <GearItem id="s32">Trekking poles (highly recommended) <span className="gear-lent-tag">We lend this</span></GearItem>
                   <GearItem id="s33">Headlamp + spare batteries</GearItem>
-                  <GearItem id="s34">Glacier sunglasses (UV400 Category 4) <span className="gear-rental-tag">Available to Rent</span></GearItem>
+                  <GearItem id="s34">Glacier sunglasses (UV400 Category 4)</GearItem>
                   <GearItem id="s35">Portable charger / power bank</GearItem>
                   <GearItem id="s36">Camera (cold drains batteries — keep warm)</GearItem>
                   <GearItem id="s37">Universal power adapter</GearItem>
@@ -250,16 +250,16 @@ export default function PreparePage() {
                     These additional items are required for Lobuche Peak, Island Peak, Mera Peak, and any pass crossing (Cho La, Renjo La, Kongma La).
                   </div>
                   <div className="gear-cat-title">Technical Mountaineering</div>
-                  <GearItem id="t1">Crampons (12-point) <span className="gear-rental-tag">Available to Rent</span></GearItem>
-                  <GearItem id="t2">Ice axe <span className="gear-rental-tag">Available to Rent</span></GearItem>
-                  <GearItem id="t3">Climbing harness <span className="gear-rental-tag">Available to Rent</span></GearItem>
-                  <GearItem id="t4">Helmet <span className="gear-rental-tag">Available to Rent</span></GearItem>
-                  <GearItem id="t5">Jumar / ascender <span className="gear-rental-tag">Available to Rent</span></GearItem>
-                  <GearItem id="t6">Carabiners (4× locking) <span className="gear-rental-tag">Available to Rent</span></GearItem>
+                  <GearItem id="t1">Crampons (12-point)</GearItem>
+                  <GearItem id="t2">Ice axe</GearItem>
+                  <GearItem id="t3">Climbing harness</GearItem>
+                  <GearItem id="t4">Helmet</GearItem>
+                  <GearItem id="t5">Jumar / ascender</GearItem>
+                  <GearItem id="t6">Carabiners (4× locking)</GearItem>
                   <GearItem id="t7">Slings / cordage</GearItem>
-                  <GearItem id="t8">Double boots (for 6,000m+) <span className="gear-rental-tag">Available to Rent</span></GearItem>
+                  <GearItem id="t8">Double boots (for 6,000m+)</GearItem>
                   <GearItem id="t9">Mountaineering gaiters (waterproof, high)</GearItem>
-                  <GearItem id="t10">Expedition sleeping bag (-25°C) <span className="gear-rental-tag">Available to Rent</span></GearItem>
+                  <GearItem id="t10">Expedition sleeping bag (-25°C)</GearItem>
                 </div>
 
                 <div className={`tab-panel${tab === "cultural" ? " active" : ""}`} id="tab-cultural">
@@ -272,7 +272,7 @@ export default function PreparePage() {
                   <GearItem id="c2">Fleece mid-layer</GearItem>
                   <GearItem id="c3">Light trekking boots</GearItem>
                   <GearItem id="c4">20–25L daypack</GearItem>
-                  <GearItem id="c5">3-season sleeping bag (-5°C) <span className="gear-rental-tag">Available to Rent</span></GearItem>
+                  <GearItem id="c5">3-season sleeping bag (-5°C)</GearItem>
                   <GearItem id="c6">Sunscreen & hat</GearItem>
                   <GearItem id="c7">Small day first aid kit</GearItem>
                 </div>

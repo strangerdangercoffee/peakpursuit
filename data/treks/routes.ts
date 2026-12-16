@@ -343,6 +343,41 @@ export const ROUTES: Record<string, TrekRoute> = {
     ],
     { major: ["chame", "manang", "muktinath"], bearing: 210 }
   ),
+  "langtang-valley": itineraryRoute(
+    "langtang-valley",
+    [
+      { key: "kyanjinRi", day: 6, alt: 4773, note: "Acclimatization climb" },
+      { key: "tserkoRi", day: 7, alt: 4984, note: "Dawn climb", major: true },
+    ],
+    { major: ["lamaHotel", "langtangVillage", "kyanjin"], bearing: 20 }
+  ),
+  "langtang-gosaikunda-helambu": itineraryRoute(
+    "langtang-gosaikunda-helambu",
+    [
+      { key: "kyanjinRi", day: 6, alt: 4773, note: "Acclimatization climb" },
+      { key: "laurebinaLa", day: 16, alt: 4610, note: "The pass", major: true },
+    ],
+    { major: ["kyanjin", "dhunche", "gosaikunda", "kutumsang"], bearing: 0 }
+  ),
+  "langtang-gosaikunda": itineraryRoute("langtang-gosaikunda", [], {
+    major: ["singGompa", "gosaikunda"],
+    fly: ["dhunche", "deurali", "singGompa", "cholangpati", "laurebinaYak", "gosaikunda"],
+    bearing: 60,
+  }),
+  "langtang-tamang-heritage": itineraryRoute(
+    "langtang-tamang-heritage",
+    [{ key: "nagthali", day: 5, alt: 3300, note: "Ridge viewpoint", major: true }],
+    { major: ["gatlang", "tatopani", "briddim"], bearing: 0 }
+  ),
+  "langtang-ganja-la": itineraryRoute(
+    "langtang-ganja-la",
+    [
+      { key: "kyanjinRi", day: 6, alt: 4773, note: "Acclimatization climb" },
+      { key: "tserkoRi", day: 7, alt: 4984, note: "Dawn climb" },
+      { key: "ganjaLa", day: 10, alt: 5130, note: "The pass", major: true },
+    ],
+    { major: ["kyanjin", "ngegang", "tarkeghyang"], bearing: 0 }
+  ),
 };
 
 export const getRoute = (trekId: string): TrekRoute | null => ROUTES[trekId] ?? null;

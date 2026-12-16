@@ -64,7 +64,8 @@ export const trekSlug = (t: Trek): string =>
  * trek gets its route map, overview headline, safety points and FAQs.
  */
 export const TREK_PAGES_LIVE: string[] = ["ebc", "gokyo", "3passes", "namche", "amadablam", "renjola", "chola", "chhukung", "jiri", "kalapathar", "lobuche", "island", "mera",
-  "annapurna-poon-hill", "annapurna-mardi-himal", "annapurna-khopra-ridge", "annapurna-base-camp", "annapurna-circuit", "annapurna-tilicho-lake"];
+  "annapurna-poon-hill", "annapurna-mardi-himal", "annapurna-khopra-ridge", "annapurna-base-camp", "annapurna-circuit", "annapurna-tilicho-lake",
+  "langtang-valley", "langtang-gosaikunda-helambu", "langtang-gosaikunda", "langtang-tamang-heritage", "langtang-ganja-la"];
 
 export const hasTrekPage = (t: Trek): boolean => TREK_PAGES_LIVE.includes(t.id);
 export const trekPath = (t: Trek): string => `/treks/${trekSlug(t)}`;

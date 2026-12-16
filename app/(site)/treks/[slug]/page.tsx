@@ -39,7 +39,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!t) return {};
   const region = getRegion(t.region);
   // Add "Trek" unless the name already says what kind of trip it is.
-  const name = /\b(trek|walk|climbing|summit)$|\bcircuit\b/i.test(t.title) ? t.title : `${t.title} ${t.tags.includes("peak") ? "Summit" : "Trek"}`;
+  const name = /\b(trek|trail|walk|climbing|summit)$|\bcircuit\b/i.test(t.title) ? t.title : `${t.title} ${t.tags.includes("peak") ? "Summit" : "Trek"}`;
   const title = `${name}: ${t.days} Days | Peak Pursuit`;
   const description = `${t.days}-day ${name} in the ${region?.name ?? "Himalaya"}, with a Nepali-owned company. Max ${altLabel(
     t.maxAlt

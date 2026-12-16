@@ -2,7 +2,8 @@
 //
 // APPROXIMATE. Like the Everest Base Camp route in routes.ts, each line joins villages,
 // passes and summits with straight segments. Coordinates: Wikipedia where it lists them
-// (Khumjung, Thame, Gokyo Ri, Island Peak, Lobuche, Mera Peak, Jiri, Ama Dablam), the EBC
+// (Khumjung, Thame, Gokyo Ri, Island Peak, Lobuche, Mera Peak, Jiri, Ama Dablam; see each
+// region's list for the rest), the EBC
 // route's checked villages, and otherwise placed from the surrounding landmarks. Replace
 // each `path` with a real GPS track (GPX from Raj, or OpenStreetMap) before launch.
 
@@ -140,6 +141,45 @@ export const ANNAPURNA: Record<string, MapPlace> = {
   jomsom: { name: "Jomsom", lat: 28.7833, lng: 83.7306, label: true, kind: "airstrip" },
 };
 
+// Langtang, Gosaikunda and Helambu. Wikipedia anchors: Gosaikunda, Dhunche. Everything else is
+// placed from maps and trail descriptions and is approximate.
+export const LANGTANG: Record<string, MapPlace> = {
+  syabrubesi: { name: "Syabrubesi", lat: 28.1597, lng: 85.3436, label: true, alt: 1500 },
+  lamaHotel: { name: "Lama Hotel", lat: 28.1628, lng: 85.4291, label: true },
+  ghodaTabela: { name: "Ghoda Tabela", lat: 28.1955, lng: 85.4874 },
+  langtangVillage: { name: "Langtang Village", lat: 28.2153, lng: 85.5225, label: true },
+  kyanjin: { name: "Kyanjin Gompa", lat: 28.2112, lng: 85.5638, label: true },
+  kyanjinRi: { name: "Kyanjin Ri", lat: 28.2275, lng: 85.5677, kind: "summit" },
+  tserkoRi: { name: "Tserko Ri", lat: 28.2096, lng: 85.6186, label: true, kind: "summit" },
+  thuloSyabru: { name: "Thulo Syabru", lat: 28.1558, lng: 85.3733 },
+  dhunche: { name: "Dhunche", lat: 28.1117, lng: 85.2978, label: true, alt: 1960 },
+  deurali: { name: "Deurali", lat: 28.103, lng: 85.327 },
+  singGompa: { name: "Sing Gompa", lat: 28.1025, lng: 85.3565, label: true },
+  cholangpati: { name: "Cholangpati", lat: 28.1018, lng: 85.3785 },
+  laurebinaYak: { name: "Laurebina Yak", lat: 28.0947, lng: 85.3933 },
+  gosaikunda: { name: "Gosaikunda", lat: 28.083, lng: 85.417, label: true },
+  laurebinaLa: { name: "Laurebina La", lat: 28.0745, lng: 85.4345, label: true, kind: "pass" },
+  phedi: { name: "Phedi", lat: 28.066, lng: 85.452 },
+  ghopte: { name: "Ghopte", lat: 28.0575, lng: 85.4725 },
+  tharepati: { name: "Tharepati", lat: 28.033, lng: 85.4785 },
+  kutumsang: { name: "Kutumsang", lat: 27.9888, lng: 85.4802, label: true },
+  chisapani: { name: "Chisapani", lat: 27.8142, lng: 85.4097, label: true },
+  sundarijal: { name: "Sundarijal", lat: 27.761, lng: 85.427, label: true, alt: 1460 },
+  goljung: { name: "Goljung", lat: 28.208, lng: 85.302 },
+  gatlang: { name: "Gatlang", lat: 28.2255, lng: 85.2795, label: true },
+  tatopani: { name: "Tatopani", lat: 28.247, lng: 85.307, label: true },
+  nagthali: { name: "Nagthali", lat: 28.245, lng: 85.322, kind: "summit" },
+  thuman: { name: "Thuman", lat: 28.2275, lng: 85.3295 },
+  briddim: { name: "Briddim", lat: 28.2027, lng: 85.3611, label: true },
+  ngegang: { name: "Ngegang", lat: 28.17, lng: 85.575 },
+  ganjaLa: { name: "Ganja La", lat: 28.1417, lng: 85.5928, label: true, kind: "pass" },
+  keldang: { name: "Keldang", lat: 28.112, lng: 85.585 },
+  dukpu: { name: "Dukpu", lat: 28.075, lng: 85.565 },
+  tarkeghyang: { name: "Tarkeghyang", lat: 28.0006, lng: 85.5485, label: true },
+  shermathang: { name: "Shermathang", lat: 27.9633, lng: 85.5728 },
+  melamchiPul: { name: "Melamchi Pul Bazaar", lat: 27.8303, lng: 85.5815, label: true, alt: 870 },
+};
+
 const toEbc = ["lukla", "phakding", "namche", "tengboche", "pangboche", "dingboche", "thukla", "lobuche", "gorakshep", "ebc"];
 const ebcBack = ["gorakshep", "kalapatthar", "gorakshep", "lobuche", "thukla", "pheriche", "pangboche", "tengboche", "namche", "phakding", "lukla"];
 
@@ -177,6 +217,19 @@ export const REGION_MAPS: Record<string, RegionMapData> = {
       "annapurna-base-camp": ["nayapul", "ghandruk", "chomrong", "bamboo", "himalaya", "deurali", "mbc", "abc", "mbc", "deurali", "himalaya", "bamboo", "chomrong", "jhinuDanda", "nayapul"],
       "annapurna-circuit": ["jagat", "dharapani", "chame", "lowerPisang", "ghyaru", "ngawal", "braga", "manang", "yakKharka", "thorongPhedi", "thorongLa", "muktinath", "jomsom"],
       "annapurna-tilicho-lake": ["jagat", "dharapani", "chame", "lowerPisang", "ghyaru", "ngawal", "manang", "khangsar", "tilichoBC", "tilichoLake", "tilichoBC", "khangsar", "yakKharka", "thorongPhedi", "thorongLa", "muktinath", "jomsom"],
+    },
+  },
+  langtang: {
+    regionId: "langtang",
+    places: LANGTANG,
+    overview: [[85.24, 27.74], [85.66, 28.27]],
+    labelPriority: ["kyanjin", "gosaikunda", "ganjaLa", "laurebinaLa", "tserkoRi", "langtangVillage", "syabrubesi", "dhunche", "gatlang", "tarkeghyang", "sundarijal", "melamchiPul", "singGompa", "lamaHotel"],
+    paths: {
+      "langtang-valley": ["syabrubesi", "lamaHotel", "ghodaTabela", "langtangVillage", "kyanjin", "kyanjinRi", "kyanjin", "tserkoRi", "kyanjin", "langtangVillage", "ghodaTabela", "lamaHotel", "syabrubesi"],
+      "langtang-gosaikunda-helambu": ["syabrubesi", "lamaHotel", "ghodaTabela", "langtangVillage", "kyanjin", "kyanjinRi", "kyanjin", "langtangVillage", "ghodaTabela", "lamaHotel", "thuloSyabru", "dhunche", "deurali", "singGompa", "cholangpati", "laurebinaYak", "gosaikunda", "laurebinaLa", "phedi", "ghopte", "tharepati", "kutumsang", "chisapani", "sundarijal"],
+      "langtang-gosaikunda": ["dhunche", "deurali", "singGompa", "cholangpati", "laurebinaYak", "gosaikunda", "laurebinaYak", "cholangpati", "singGompa", "deurali", "dhunche"],
+      "langtang-tamang-heritage": ["syabrubesi", "goljung", "gatlang", "tatopani", "nagthali", "thuman", "briddim", "syabrubesi"],
+      "langtang-ganja-la": ["syabrubesi", "lamaHotel", "ghodaTabela", "langtangVillage", "kyanjin", "kyanjinRi", "kyanjin", "tserkoRi", "kyanjin", "ngegang", "ganjaLa", "keldang", "dukpu", "tarkeghyang", "shermathang", "melamchiPul"],
     },
   },
 };
