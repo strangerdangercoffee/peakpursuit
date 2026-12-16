@@ -326,6 +326,7 @@
 
 /* On the trail */
 .tp-every.tp-trail { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 0; }
+.tp-every.tp-every-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* Visa */
 .tp-visa { margin-top: 1.5rem; padding: 1.2rem 1.4rem; border-radius: var(--radius-lg); background: var(--white); border: 1px solid var(--border-dark); }
@@ -343,12 +344,14 @@
 @media (max-width: 900px) {
   .tp-custom { flex-direction: column; align-items: flex-start; }
   .tp-every.tp-trail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tp-every.tp-every-3 { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .tp-custom { padding: 1.2rem; }
   .tp-custom-buttons { width: 100%; }
   .tp-custom-buttons .btn { flex: 1; justify-content: center; }
   .tp-every.tp-trail { grid-template-columns: 1fr; }
+  .tp-every.tp-every-3 { grid-template-columns: 1fr; }
 }
 
 .tp-trail-upgrade { margin-top: 0.6rem; padding: 0.55rem 0.7rem; border-radius: 8px; background: var(--cream); font-size: 0.9rem !important; color: var(--stone-dark) !important; }

@@ -156,6 +156,118 @@ export const TREK_FAQS: Record<string, Faq[]> = {
  * flights, insurance, groups, booking) are added after them from the trek's own data.
  */
 export const TREK_SPECIFIC_FAQS: Record<string, Faq[]> = {
+  "tibet-everest-north-base-camp": [
+    { q: "How hard is it?", a: "The walking is short and easy. The hard part is altitude: you sleep at about 5,000 m at Rongbuk. Road days can be 7 to 8 hours." },
+    { q: "What permits and visa do I need?", a: "A Tibet Travel Permit, which our partner agency applies for, and a China group visa, processed in Kathmandu before you fly. A visa from your home country isn't valid for entering Tibet from Nepal." },
+    { q: "How do we get there?", a: "You fly from Kathmandu to Lhasa, about 1 hour 20 minutes. The overland border crossings from Nepal have been closed or restricted since the August 2026 flood. You spend a few nights in Kathmandu first while the group visa is processed." },
+    { q: "Do we walk to base camp?", a: "The road goes most of the way. You walk from Rongbuk Monastery toward base camp in the morning, about 2 to 3 hours. For a longer walk, see [Tingri to Everest Base Camp](/treks/tingri-to-everest-base-camp-trek)." },
+    { q: "When is the best time to go?", a: "April to October. May, June, September and early October are usually the most settled. Tibet often closes to foreign visitors for a few weeks around March." },
+  ],
+  "tibet-kailash-kora": [
+    { q: "How fit do I need to be?", a: "Fit enough for several days of 6 to 9 hours in a row, ideally with time above 4,000 m before. Train for 8 to 12 weeks, get a medical check and ask your doctor about altitude medication." },
+    { q: "What permits and visa do I need?", a: "A Tibet Travel Permit, which our partner agency applies for, and a China group visa, processed in Kathmandu before you fly. A visa from your home country isn't valid for entering Tibet from Nepal. Kailash and Lake Manasarovar also need border-area permits, which the agency arranges." },
+    { q: "How hard is the Drolma La day?", a: "It's 22 to 24 km and 8 to 10 hours, climbing about 600 m to the pass at about 5,630 m. You can hire a porter or yak for your bag locally." },
+    { q: "How do we get there?", a: "You fly from Kathmandu to Lhasa, about 1 hour 20 minutes. The overland border crossings from Nepal have been closed or restricted since the August 2026 flood. You spend a few nights in Kathmandu first while the group visa is processed." },
+    { q: "When is the best time to go?", a: "May to early October. Outside that, the Drolma La can hold heavy snow." },
+  ],
+  "tibet-ganden-samye": [
+    { q: "How fit do I need to be?", a: "Fit enough for 5 to 8 hours a day on consecutive days, with climbs of about 600 m and steep, loose descents. You should have done a multi-day trek before, ideally above 4,000 m." },
+    { q: "What permits and visa do I need?", a: "A Tibet Travel Permit, which our partner agency applies for, and a China group visa, processed in Kathmandu before you fly. A visa from your home country isn't valid for entering Tibet from Nepal." },
+    { q: "Where do we sleep?", a: "Hotels in Lhasa, then four nights camping with a camp crew and pack animals, and a guesthouse at Samye. Bring a sleeping bag good to about -10°C." },
+    { q: "How do we get there?", a: "You fly from Kathmandu to Lhasa, about 1 hour 20 minutes. The overland border crossings from Nepal have been closed or restricted since the August 2026 flood. You spend a few nights in Kathmandu first while the group visa is processed." },
+    { q: "When is the best time to go?", a: "May to October. Snow, hail and rain are possible on the passes in any month." },
+  ],
+  "tibet-tingri-everest-trek": [
+    { q: "How fit do I need to be?", a: "Fit enough for 5 to 8 hour days back to back, including a 21 km pass day above 5,000 m. Camping experience and previous time above 4,000 m are strongly recommended." },
+    { q: "What permits and visa do I need?", a: "A Tibet Travel Permit, which our partner agency applies for, and a China group visa, processed in Kathmandu before you fly. A visa from your home country isn't valid for entering Tibet from Nepal." },
+    { q: "How is it different from driving to base camp?", a: "You walk about 70 km over the Lamna La instead of driving, with four nights camping in yak-herding valleys. The [drive version](/treks/everest-north-base-camp-lhasa-to-rongbuk) is easier." },
+    { q: "How do we get there?", a: "You fly from Kathmandu to Lhasa, about 1 hour 20 minutes. The overland border crossings from Nepal have been closed or restricted since the August 2026 flood. You spend a few nights in Kathmandu first while the group visa is processed." },
+    { q: "When is the best time to go?", a: "May to June and September to October. Streams run higher in the summer rains." },
+  ],
+  "bhutan-druk-path": [
+    { q: "Is this a good first trek in Bhutan?", a: "Yes. The walking days are short, and you don't need altitude experience, though you'll sleep at about 4,000 m. Two to three months of regular hiking beforehand is enough for most people." },
+    { q: "Do I need a visa?", a: "Yes: a Bhutan visa (US$40) and the Sustainable Development Fee of US$100 per adult per night, both paid when the visa is applied for. Our estimated price includes them. Indian, Bangladeshi and Maldivian citizens have different rules." },
+    { q: "How do we get there?", a: "You fly from Kathmandu to Paro, about an hour, on Drukair or Bhutan Airlines. Paro flights depend on visibility, so leave a spare day at each end." },
+    { q: "Where do we sleep?", a: "Hotels in Paro, Haa and Thimphu, and five nights camping with a Bhutanese cook and crew." },
+    { q: "When is the best time to go?", a: "Mid-September to mid-November has the clearest skies. Late March to early June is good too, with rhododendrons in flower." },
+  ],
+  "bhutan-jomolhari": [
+    { q: "How fit do I need to be?", a: "Fit enough for 6 to 9 hours on consecutive days, with climbs of 700 to 900 m. Nights at 3,500 m or higher before help but aren't essential." },
+    { q: "Do I need a visa?", a: "Yes: a Bhutan visa (US$40) and the Sustainable Development Fee of US$100 per adult per night, both paid when the visa is applied for. Our estimated price includes them. Indian, Bangladeshi and Maldivian citizens have different rules." },
+    { q: "Will I see Jomolhari?", a: "From Jangothang, where you spend two nights below Jomolhari (about 7,300 m) and Jichu Drake, if the weather's clear." },
+    { q: "How do we get there?", a: "You fly from Kathmandu to Paro, about an hour, on Drukair or Bhutan Airlines. Paro flights depend on visibility, so leave a spare day at each end." },
+    { q: "When is the best time to go?", a: "Mid-September to November is the main window. April and May are possible, but the passes can hold snow." },
+  ],
+  "bhutan-laya-gasa": [
+    { q: "How fit do I need to be?", a: "Fit enough for 6 to 8 hours a day for 12 trekking days, with several climbs of 700 to 900 m at altitude. Experience above 3,500 m and cold-weather camping are strongly recommended." },
+    { q: "Do I need a visa?", a: "Yes: a Bhutan visa (US$40) and the Sustainable Development Fee of US$100 per adult per night, both paid when the visa is applied for. Our estimated price includes them. Indian, Bangladeshi and Maldivian citizens have different rules." },
+    { q: "What's Laya like?", a: "It's one of Bhutan's highest villages, home to the Layap people, known for their conical bamboo hats. You spend two nights there." },
+    { q: "How do we get there?", a: "You fly from Kathmandu to Paro, about an hour, on Drukair or Bhutan Airlines. Paro flights depend on visibility, so leave a spare day at each end." },
+    { q: "When is the best time to go?", a: "Mid-September to November is the main window. April to June is possible, but the high passes can hold snow into May." },
+  ],
+  "bhutan-dagala-thousand-lakes": [
+    { q: "How fit do I need to be?", a: "Fit enough for 4 to 8 hours a day on rough, sometimes pathless ground, with climbs of 500 to 900 m and a long final day. Three months of regular hill walking is a good base." },
+    { q: "Do I need a visa?", a: "Yes: a Bhutan visa (US$40) and the Sustainable Development Fee of US$100 per adult per night, both paid when the visa is applied for. Our estimated price includes them. Indian, Bangladeshi and Maldivian citizens have different rules." },
+    { q: "Will we see other trekkers?", a: "Very few. You camp by small alpine lakes and pass yak herders' camps rather than other groups." },
+    { q: "How do we get there?", a: "You fly from Kathmandu to Paro, about an hour, on Drukair or Bhutan Airlines. Paro flights depend on visibility, so leave a spare day at each end." },
+    { q: "When is the best time to go?", a: "Mid-September to November has the clearest views. April to June is good for flowers, but snow can close the high ground outside the main seasons." },
+  ],
+  "bhutan-bumthang-owl": [
+    { q: "Is this a good first trek?", a: "Yes. It's three short days of 3 to 6 hours on forest trails, below 3,900 m. You need ordinary walking fitness and to be comfortable on long road days." },
+    { q: "Do I need a visa?", a: "Yes: a Bhutan visa (US$40) and the Sustainable Development Fee of US$100 per adult per night, both paid when the visa is applied for. Our estimated price includes them. Indian, Bangladeshi and Maldivian citizens have different rules." },
+    { q: "How much of the trip is driving?", a: "Quite a lot: four days on the road across central Bhutan to Bumthang, with stops at dzongs and passes, and a flight back to Paro at the end." },
+    { q: "How do we get there?", a: "You fly from Kathmandu to Paro, about an hour, on Drukair or Bhutan Airlines. Paro flights depend on visibility, so leave a spare day at each end." },
+    { q: "When is the best time to go?", a: "Mid-September to November and April to June. Summer is wet, with leeches, and winter can bring snow." },
+  ],
+  "bhutan-snowman": [
+    { q: "What experience do I need?", a: "You should already have done a multi-day trek over a pass above 4,500 m, be used to cold camping and be able to walk 6 to 9 hours a day for weeks. Doing the [Laya Gasa Trek](/treks/laya-gasa-trek) first is a good idea." },
+    { q: "What are the chances of finishing?", a: "We found no official figures, but guides describe a large share of starters stopping early, with some estimates around half. Altitude, cold and snow are the usual reasons." },
+    { q: "Do I need a visa?", a: "Yes: a Bhutan visa (US$40) and the Sustainable Development Fee of US$100 per adult per night, both paid when the visa is applied for. Our estimated price includes them. Indian, Bangladeshi and Maldivian citizens have different rules." },
+    { q: "Why only mid-September to October?", a: "That's the short window when the high passes are most likely to be clear of snow. Outside it, the route is often closed." },
+    { q: "How do we get there?", a: "You fly from Kathmandu to Paro, about an hour, on Drukair or Bhutan Airlines. Paro flights depend on visibility, so leave a spare day at each end." },
+  ],
+  "kangchenjunga-north-base-camp": [
+    { q: "How fit do I need to be?", a: "Fit enough for 6 to 8 hours on consecutive days, including a 1,300 m descent. You don't need technical skills, but trekking above 3,500 m before helps: you sleep above 4,000 m for four nights. Train for 8 to 12 weeks." },
+    { q: "Do I need a special permit?", a: "Yes: a Kangchenjunga restricted area permit and the conservation area permit, and a licensed guide has to be with you. We arrange both. Since March 2026 you no longer need a second trekker to get the permit." },
+    { q: "How do we get to the start?", a: "You fly from Kathmandu to Bhadrapur (about 45 minutes), then spend two days on long, unpaved roads by jeep via Phidim and Taplejung to Sekathum." },
+    { q: "What's the day to Pangpema like?", a: "It's a day hike from Lhonak, 7 to 9 hours there and back, to the north base camp at about 5,140 m below Kangchenjunga's north face. We turn back if the weather closes in." },
+    { q: "When is the best time to go?", a: "Late September to November and March to May are the most settled. The monsoon makes the trails wet and landslide-prone, and in winter heavy snow closes the high passes and many lodges above Ghunsa shut." },
+  ],
+  "kangchenjunga-south-base-camp": [
+    { q: "How fit do I need to be?", a: "Fit enough for 6 to 8 hours a day with a lot of up and down: some days climb 800 to 900 m and drop over 1,000 m. Train for 8 to 12 weeks with hills, stairs and back-to-back days." },
+    { q: "Do I need a special permit?", a: "Yes: a Kangchenjunga restricted area permit and the conservation area permit, and a licensed guide has to be with you. We arrange both. Since March 2026 you no longer need a second trekker to get the permit." },
+    { q: "How do we get to the start?", a: "You fly from Kathmandu to Bhadrapur (about 45 minutes), drive to Ilam for the night, then take a jeep to the Khandembe roadhead." },
+    { q: "Will I be camping?", a: "On at least three nights: near the roadhead, at Omje Khola and at the forest camp halfway to Tseram. The rest are simple lodges and homestays." },
+    { q: "When is the best time to go?", a: "Late September to November and March to May are the most settled. The monsoon makes the trails wet and landslide-prone, and in winter heavy snow closes the high passes and many lodges above Ghunsa shut." },
+  ],
+  "kangchenjunga-circuit": [
+    { q: "How fit do I need to be?", a: "Very fit: 6 to 9 hours on consecutive days, a pass day of 8 to 9 hours and long descents of over 1,000 m. Nothing is technical. Train for 12 weeks or more, ideally after a previous trek above 4,000 m." },
+    { q: "Do I need a special permit?", a: "Yes: a Kangchenjunga restricted area permit and the conservation area permit, and a licensed guide has to be with you. We arrange both. Since March 2026 you no longer need a second trekker to get the permit." },
+    { q: "Why does it take 22 days?", a: "It joins both base camp treks with the pass crossing from Selele to Tseram. The north side comes first, so you're acclimatized before the passes." },
+    { q: "What if the passes are closed?", a: "There's a spare day at Tseram for a one-day delay. If snow keeps them closed, we walk back down the Ghunsa valley to Sekathum and miss the south side." },
+    { q: "When is the best time to go?", a: "Late September to November and March to May are the most settled. The monsoon makes the trails wet and landslide-prone, and in winter heavy snow closes the high passes and many lodges above Ghunsa shut." },
+  ],
+  "makalu-base-camp": [
+    { q: "How fit do I need to be?", a: "Very fit: most days are 5 to 7 hours on steep, rocky or stepped ground, with long descents. You should have done a multi-day trek above 4,000 m, such as Everest Base Camp or Manaslu. Start training three to four months ahead." },
+    { q: "How remote is it?", a: "Very. Only a few hundred trekkers reach the Barun Valley each year. Above Tashigaon there are just a handful of small, simple lodges and little or no phone signal." },
+    { q: "Do I need a special permit?", a: "Yes. You need a Makalu Barun National Park permit and the local municipality fee, and part of the route is a restricted area that needs a licensed guide. We arrange all of them." },
+    { q: "How do we get to the start?", a: "You fly from Kathmandu to Tumlingtar (about 35 minutes) and take a jeep to Num. The road bridge between Num and Seduwa collapsed in February 2026, so we walk that section. If the Tumlingtar flight is cancelled, we fly to Biratnagar or drive instead." },
+    { q: "When is the best time to go?", a: "Late September to November is the most settled. March to May brings rhododendrons, but more cloud and more snow on the ridge passes. The monsoon brings leeches, landslides and cancelled flights, and winter snow closes the passes." },
+  ],
+  "makalu-base-camp-express": [
+    { q: "Is the shorter schedule right for me?", a: "Only if you've trekked above 4,500 m recently and adapted well. It drops two rest days. If you've ever had altitude sickness, choose the 21-day [Makalu Base Camp](/treks/makalu-base-camp) trek instead." },
+    { q: "How fit do I need to be?", a: "Very fit: 5 to 8 hours on steep, rocky ground most days, and a very long descent on day 15. Train for three to four months with long hill walks and back-to-back days." },
+    { q: "Do I need a special permit?", a: "Yes. You need a Makalu Barun National Park permit and the local municipality fee, and part of the route is a restricted area that needs a licensed guide. We arrange all of them." },
+    { q: "How do we get to the start?", a: "You fly from Kathmandu to Tumlingtar (about 35 minutes) and drive to Seduwa. The road bridge between Num and Seduwa collapsed in February 2026; if it's still down, we walk from Num and add a day." },
+    { q: "When is the best time to go?", a: "Late September to November is the most settled. March to May brings rhododendrons, but more cloud and more snow on the ridge passes. The monsoon brings leeches, landslides and cancelled flights, and winter snow closes the passes." },
+  ],
+  "makalu-sherpani-col-amphu-labtsa": [
+    { q: "What experience do I need?", a: "You should have climbed or trekked above 5,500 m before, on a peak such as Island Peak or Mera Peak, and be confident with crampons, an ice axe, a harness, an ascender on fixed ropes and abseiling. We check your experience before we accept a booking." },
+    { q: "Do I need my own climbing gear?", a: "Yes: mountaineering boots, crampons, harness, helmet, ice axe, ascender and carabiners, and a sleeping bag rated to -30°C. Tell us when you book what you already have." },
+    { q: "What if the weather closes the cols?", a: "There are reserve days at Baruntse Base Camp and Amphu Labtsa Base Camp. Before the Sherpani Col, the fallback is to walk back out down the Barun Valley; your guide makes that call at Sherpani Col Base Camp." },
+    { q: "How do we get there and back?", a: "You fly from Kathmandu to Tumlingtar and drive to Num. You finish in the Khumbu and fly home from Lukla." },
+    { q: "When is the best time to go?", a: "October and November are the most reliable. April and May are possible, but the cols usually hold more snow. We don't run it in winter or the monsoon." },
+  ],
   "manaslu-circuit": [
     { q: "How fit do I need to be?", a: "Fit enough for 6 to 8 hours a day and climbs of 800 to 1,000 m. Trekking above 3,500 m before helps but isn't required. Train for 8 to 12 weeks with hills or stairs and some long weekend hikes." },
     { q: "Do I need a special permit?", a: "Yes. Manaslu is a restricted area, so you need a restricted area permit and the Manaslu Conservation Area permit, plus the Annapurna Conservation Area permit for the way out over Larkya La. We arrange them all. A licensed guide has to be with you, but since March 2026 you no longer need a second trekker to get the permit." },
@@ -322,12 +434,33 @@ export const TREK_SPECIFIC_FAQS: Record<string, Faq[]> = {
   ],
 };
 
+/** Standard questions for treks a licensed partner agency runs (Tibet, Bhutan): our own gear loans,
+ *  meal plan and group rules don't apply, so these only say what holds for every partner trip. */
+function partnerFaqs(t: Trek, slug: string, cover: number): Faq[] {
+  return [
+    {
+      q: "Who runs the trip?",
+      a: "A licensed local agency, which holds the permits and provides the guide, driver and crew on the ground. We plan the trip with you and coordinate flights, visas and permits with them.",
+    },
+    {
+      q: "What gear do I need to bring?",
+      a: `Your own down jacket and sleeping bag (see [Not included](#included) for how warm), plus boots, clothing and a daypack. The [packing list](#packing) has the rest, and you can [download it as a PDF](/treks/${slug}/packing-list).`,
+    },
+    { q: "Do I need travel insurance?", a: `Yes. Your policy must cover trekking up to ${cover.toLocaleString("en-US")} m and emergency evacuation.` },
+    {
+      q: "How do I book?",
+      a: "Book online or message us with your dates. Before your trip is confirmed, we check the dates, permits and final price with our partner.",
+    },
+  ];
+}
+
 /** The standard questions, filled in from the trek's data. */
 function standardFaqs(t: Trek): Faq[] {
   const slug = t.title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   const gorakShep = t.itinerary.some((d) => /gorak shep/i.test(d.stay + d.title));
   const lukla = /lukla/i.test(t.startPoint + t.endPoint);
   const cover = Math.ceil((t.maxAlt + 1) / 500) * 500;
+  if (t.operator === "partner") return partnerFaqs(t, slug, cover);
   const out: Faq[] = [
     {
       q: "What's included for food and water?",

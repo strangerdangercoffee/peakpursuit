@@ -48,12 +48,14 @@ export default function PackingList({ trekId, slug, groups, provided }: { trekId
 
   return (
     <div className="pk">
-      <p className="pk-provided">
-        <Icon name="duffel" size="1.25rem" />
-        <span>
-          <strong>Free to borrow from us:</strong> a {provided.map((p) => p.replace(/\s*\(.*\)$/, "").toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}.
-        </span>
-      </p>
+      {provided.length > 0 && (
+        <p className="pk-provided">
+          <Icon name="duffel" size="1.25rem" />
+          <span>
+            <strong>Free to borrow from us:</strong> a {provided.map((p) => p.replace(/\s*\(.*\)$/, "").toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}.
+          </span>
+        </p>
+      )}
 
       <div className="pk-bar">
         <span className="pk-progress" aria-live="polite">{done.size} of {total} packed</span>

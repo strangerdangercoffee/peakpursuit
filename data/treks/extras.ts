@@ -28,6 +28,406 @@ export interface TrekExtras {
 }
 
 export const TREK_EXTRAS: Record<string, TrekExtras> = {
+  "tibet-everest-north-base-camp": {
+    headline: "Across the plateau from Lhasa to the north face of Everest",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Three nights in Lhasa first",
+        text: "You spend three nights at 3,650 m before going higher, then climb by road in steps. The jump from Old Tingri to Rongbuk, about 600 m, is the biggest.",
+      },
+      {
+        icon: "warning",
+        title: "Limited medical care",
+        text: "Clinics are scarce outside Lhasa and Shigatse, and there's no helicopter rescue to rely on. The vehicle carries oxygen, and the way down is by road.",
+      },
+      {
+        icon: "snowflake",
+        title: "Cold at Rongbuk",
+        text: "Nights at Rongbuk, around 5,000 m, are cold even in summer, and snow can fall in any month. Bring a warm sleeping bag and layers.",
+      },
+      {
+        icon: "checkcircle",
+        title: "Insurance that covers it",
+        text: "Your travel insurance must cover trekking up to 5,500 m and emergency evacuation and treatment.",
+      },
+    ],
+  },
+  "tibet-kailash-kora": {
+    headline: "Around Mount Kailash and over the Drolma La",
+    safety: [
+      {
+        icon: "mountain",
+        title: "A slow build-up",
+        text: "Three nights in Lhasa, small steps on the drive west and a rest day at Lake Manasarovar come before the kora. Every night from Saga on is above 4,600 m.",
+      },
+      {
+        icon: "warning",
+        title: "Committed once you start",
+        text: "Turning back is easy on the first kora day and much harder after that. If you feel unwell at Dirapuk, tell your guide before the Drolma La day.",
+      },
+      {
+        icon: "warning",
+        title: "Far from hospitals",
+        text: "Care around Darchen is very basic, and a proper hospital is a long drive away. The vehicles carry oxygen.",
+      },
+      {
+        icon: "checkcircle",
+        title: "Insurance that covers it",
+        text: "Your travel insurance must cover trekking up to 5,700 m and emergency evacuation and treatment.",
+      },
+    ],
+  },
+  "tibet-ganden-samye": {
+    headline: "Over two 5,000 m passes from Ganden to Samye",
+    safety: [
+      {
+        icon: "mountain",
+        title: "The first night at Ganden",
+        text: "Ganden is 700 to 800 m above Lhasa, the biggest step of the trip, so the next days are easy. Anyone whose symptoms get worse goes down with the guide.",
+      },
+      {
+        icon: "snowflake",
+        title: "Weather on the passes",
+        text: "Rain, hail or snow can arrive within an hour on the Shug La and Chitu La. Your guide may wait or turn back.",
+      },
+      {
+        icon: "warning",
+        title: "No clinics on the route",
+        text: "Someone who's ill goes out on horseback or on foot to the nearest road, then by car to Lhasa or Tsetang.",
+      },
+      {
+        icon: "checkcircle",
+        title: "Insurance that covers it",
+        text: "Your travel insurance must cover trekking up to 5,500 m and emergency evacuation and treatment.",
+      },
+    ],
+  },
+  "tibet-tingri-everest-trek": {
+    headline: "On foot from Old Tingri over the Lamna La to Rongbuk",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Building up first",
+        text: "Three nights in Lhasa and nights at 3,840 m, 4,200 m and 4,390 m come before you start walking. Camps are at 4,500 to 4,800 m.",
+      },
+      {
+        icon: "snowflake",
+        title: "The Lamna La",
+        text: "Snow or freezing rain is possible in any month, and the pass day is long and exposed. Streams run higher in the summer rains.",
+      },
+      {
+        icon: "warning",
+        title: "No clinics on the route",
+        text: "Someone who's ill goes out on foot or by pack animal to the road, then many hours by car. There's no helicopter rescue to rely on.",
+      },
+      {
+        icon: "checkcircle",
+        title: "Insurance that covers it",
+        text: "Your travel insurance must cover trekking up to 5,500 m and emergency evacuation and treatment.",
+      },
+    ],
+  },
+  "bhutan-druk-path": {
+    headline: "Along the ridges from Paro to Thimphu",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Settling in first",
+        text: "Tiger's Nest and a night in Haa come before the trek. The highest camp is Simkotra Tsho, at about 4,100 m.",
+      },
+      {
+        icon: "snowflake",
+        title: "Cold nights by the lakes",
+        text: "Nights at the lake camps are below freezing even in spring and autumn, and the weather on the ridges changes fast.",
+      },
+      {
+        icon: "plane",
+        title: "Spare day for Paro flights",
+        text: "Paro flights depend on visibility and are often delayed by cloud or wind, so there's a spare day at the end.",
+      },
+      {
+        icon: "warning",
+        title: "Help is hours away",
+        text: "There are no clinics on the route. Getting someone out means walking or riding down, or a helicopter in good weather, so insurance with evacuation cover is required.",
+      },
+    ],
+  },
+  "bhutan-jomolhari": {
+    headline: "Up the Paro valley to Jangothang, then over two passes to Thimphu",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Five nights above 4,000 m",
+        text: "Short stages, a night at Thongo Zampa and a rest day at Jangothang come before the passes at about 4,700 to 4,900 m.",
+      },
+      {
+        icon: "snowflake",
+        title: "Snow on the passes",
+        text: "Snow can fall on the passes early and late in the season. The rest day at Lingshi is a buffer, and the guide may wait or turn back.",
+      },
+      {
+        icon: "warning",
+        title: "Yaks and ponies on the trail",
+        text: "Pack animals share the trail. Step to the uphill side when they pass.",
+      },
+      {
+        icon: "checkcircle",
+        title: "Insurance that covers it",
+        text: "Your travel insurance must cover trekking up to 5,000 m and emergency evacuation and treatment.",
+      },
+    ],
+  },
+  "bhutan-laya-gasa": {
+    headline: "Over four passes from Jomolhari to Laya and down to Gasa",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Nine nights above 4,000 m",
+        text: "Short early stages and a rest day at Jangothang help, but you cross four passes between about 4,440 m and 5,000 m.",
+      },
+      {
+        icon: "snowflake",
+        title: "Snow and storms",
+        text: "Heavy snow can block the passes. There's a reserve day at Robluthang before the Shinche La, and the guide may wait or turn back.",
+      },
+      {
+        icon: "warning",
+        title: "Yaks and ponies on the trail",
+        text: "Pack animals share the trail. Step to the uphill side when they pass.",
+      },
+      {
+        icon: "checkcircle",
+        title: "Insurance that covers it",
+        text: "Your travel insurance must cover trekking up to 5,500 m and emergency evacuation and treatment.",
+      },
+    ],
+  },
+  "bhutan-dagala-thousand-lakes": {
+    headline: "Lakes and ridges in the Dagala range above Thimphu",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Splitting the big climb",
+        text: "Most groups go from Gur to Labatama in one day, about 1,000 m up. We split it and add a rest day at Labatama, at about 4,280 m.",
+      },
+      {
+        icon: "warning",
+        title: "Faint trails and cloud",
+        text: "Parts of the route follow faint trails over exposed ridges, where cloud can roll in fast. Your guide may shorten or change a day.",
+      },
+      {
+        icon: "snowflake",
+        title: "Cold camps",
+        text: "Every camp from Gibze Kebze on is above 3,600 m, and nights are cold. Bring a sleeping bag good to about -10°C.",
+      },
+      {
+        icon: "checkcircle",
+        title: "Insurance that covers it",
+        text: "Your travel insurance must cover trekking up to 5,000 m and emergency evacuation and treatment.",
+      },
+    ],
+  },
+  "bhutan-bumthang-owl": {
+    headline: "A short forest trek between Bumthang's temples",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Gentle on altitude",
+        text: "The trek stays below 3,900 m, but the camps are higher than any hotel on the trip, so walk slowly on the first day up from Jakar.",
+      },
+      {
+        icon: "warning",
+        title: "Mud and leeches in summer",
+        text: "Rain, mud and leeches are likely in summer, and snow can come in winter. The guide may change the stages.",
+      },
+      {
+        icon: "pin",
+        title: "Help close by",
+        text: "The trek stays near the Bumthang valley, so you can reach a road within hours.",
+      },
+      {
+        icon: "plane",
+        title: "Long drives and Paro flights",
+        text: "Bhutan's roads are narrow, and landslides can close them in the monsoon. Leave a spare day before your flight home.",
+      },
+    ],
+  },
+  "bhutan-snowman": {
+    headline: "Across the Laya and Lunana highlands, two weeks from the nearest road",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Altitude ends most attempts",
+        text: "You sleep above 4,900 m at Narithang and Tshochena and at about 5,050 m at Jichu Dramo. Rest days at Jangothang, Rodophu and Thanza and a reserve at Danji help, but altitude illness can affect anyone.",
+      },
+      {
+        icon: "warning",
+        title: "Many people don't finish",
+        text: "Altitude, cold, snow and injury end a large share of attempts. Your guide decides when to turn back, and from Lunana the way out can take days.",
+      },
+      {
+        icon: "snowflake",
+        title: "Snow on the high passes",
+        text: "Snow can close the passes even in the best weeks, which is why the season is so short: mid-September to October.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation is expensive",
+        text: "Helicopter evacuation from Lunana has been quoted at US$10,000 to 20,000 or more, so your insurance must cover it.",
+      },
+    ],
+  },
+  "kangchenjunga-north-base-camp": {
+    headline: "Up the Ghunsa valley to Pangpema, below Kangchenjunga's north face",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Acclimatization days first",
+        text: "Ghunsa to Kambachen (about 600 m) and Kambachen to Lhonak (about 740 m) are bigger steps than we'd like, so each comes after a rest day with a climb-high hike.",
+      },
+      {
+        icon: "snowflake",
+        title: "Cold nights",
+        text: "Nights at Lhonak drop well below freezing. You'll have our heavy-weight down jacket and sleeping bag, and we turn back from Pangpema if the weather closes in.",
+      },
+      {
+        icon: "warning",
+        title: "Long road days",
+        text: "The drives to and from Sekathum are long, on unpaved tracks that landslides can block. Keep a spare day or two in Kathmandu before your flight home.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above Sekathum and no phone signal beyond Ghunsa. Serious illness or injury means a helicopter, which needs clear weather. Make sure your travel insurance covers trekking up to 5,500 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "kangchenjunga-south-base-camp": {
+    headline: "Through the Yalung forests to Oktang, below Kangchenjunga's south side",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Splitting the big climb",
+        text: "Most groups go from Torontan to Tseram in one day, a climb of over 800 m. We camp halfway and take a full rest day at Tseram before Oktang.",
+      },
+      {
+        icon: "warning",
+        title: "Landslide-prone slopes",
+        text: "Between Yamphudin and Torontan the trail crosses steep slopes that slide after rain. Your guide may wait, detour or turn back, and the roadhead can move as the road changes.",
+      },
+      {
+        icon: "snowflake",
+        title: "Cold nights in tents",
+        text: "You camp on at least three nights, and nights at Tseram are well below freezing. You'll have our heavy-weight down jacket and sleeping bag.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Tseram is about four days' walk from the road, with little or no phone signal. Serious illness or injury means a helicopter, which needs clear weather. Make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "kangchenjunga-circuit": {
+    headline: "Both sides of Kangchenjunga, linked by a chain of high passes",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Acclimatization days first",
+        text: "Ghunsa to Kambachen (about 600 m) and Kambachen to Lhonak (about 740 m) are bigger steps than we'd like, so each comes after a rest day with a climb-high hike.",
+      },
+      {
+        icon: "warning",
+        title: "The pass day",
+        text: "Sinion La, Mirgin La and Sinelapche La are all above 4,400 m, and the day takes 8 to 9 hours. If snow closes them, we walk back down the Ghunsa valley and miss the south side.",
+      },
+      {
+        icon: "snowflake",
+        title: "Cold nights",
+        text: "Nights at Lhonak, Selele and Tseram drop well below freezing. You'll have our heavy-weight down jacket and sleeping bag.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Selele and Tseram are days from any road, and there's no phone signal beyond Ghunsa. Serious illness or injury means a helicopter, which needs clear weather. Make sure your travel insurance covers trekking up to 5,500 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "makalu-base-camp": {
+    headline: "Up the Barun Valley to the foot of Makalu",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Rest days on the way up",
+        text: "Acclimatization days at Khongma Danda, Yangri Kharka and Langmale Kharka follow the biggest climbs, and you get a full day at base camp.",
+      },
+      {
+        icon: "snowflake",
+        title: "Snow on the ridge passes",
+        text: "The passes between Khongma Danda and Dobate can hold snow, especially in spring. There's a reserve day at Dobate, and your guide decides when to cross.",
+      },
+      {
+        icon: "warning",
+        title: "Walking past the broken bridge",
+        text: "The road bridge over the Arun between Num and Seduwa collapsed in February 2026. This schedule walks that stretch, so it doesn't depend on the road.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above Seduwa and little phone signal beyond Tashigaon, so serious illness or injury means a helicopter, which needs clear weather. Make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "makalu-base-camp-express": {
+    headline: "The Barun Valley route to Makalu Base Camp, four days shorter",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Fewer rest days",
+        text: "This schedule drops two rest days, so it's for trekkers who've been above 4,500 m before. If you're not adapting, we go down, not on.",
+      },
+      {
+        icon: "snowflake",
+        title: "Snow on the ridge passes",
+        text: "The passes between Khongma Danda and Dobate can hold snow, especially in spring. The reserve day at Dobate is the only spare day, so leave a couple of days before your flight home.",
+      },
+      {
+        icon: "warning",
+        title: "Checking the road to Seduwa",
+        text: "The road bridge over the Arun between Num and Seduwa collapsed in February 2026. We check it before you go, and if it's still down, we walk from Num and add a day.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above Seduwa and little phone signal beyond Tashigaon, so serious illness or injury means a helicopter, which needs clear weather. Make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "makalu-sherpani-col-amphu-labtsa": {
+    headline: "From the Barun Valley over three high cols to the Khumbu",
+    safety: [
+      {
+        icon: "crampons",
+        title: "Fixed ropes and abseils",
+        text: "The cols mean crevassed glaciers, steep snow and ice, and abseils on the way down. The team fixes the ropes, but you need to climb and descend them on your own.",
+      },
+      {
+        icon: "mountain",
+        title: "Nine nights above 5,000 m",
+        text: "You sleep as high as 6,100 m, after rest days at Langmale Kharka, base camp and Swiss Base Camp. You need to know how you react to altitude before you come.",
+      },
+      {
+        icon: "warning",
+        title: "We decide at Sherpani Col Base Camp",
+        text: "Once you're over the West Col, the quickest way out is forward, so your guide decides there whether to commit. Reserve days are built in for wind and snow.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Helicopters often can't reach the cols or high camps, and there's no road for days in either direction. Your insurance must cover mountaineering to 6,500 m and helicopter rescue.",
+      },
+    ],
+  },
   "manaslu-circuit": {
     headline: "Around Manaslu and over Larkya La",
     safety: [

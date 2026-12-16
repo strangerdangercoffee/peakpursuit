@@ -401,6 +401,123 @@ export const ROUTES: Record<string, TrekRoute> = {
     [{ key: "larkyaLa", day: 20, alt: 5106, note: "The pass", major: true }],
     { major: ["jagat", "muGompa", "samagaun", "samdo", "bimthang"], bearing: 225 }
   ),
+  "makalu-base-camp": itineraryRoute(
+    "makalu-base-camp",
+    [{ key: "shiptonLa", day: 7, alt: 4216, note: "Ridge passes" }],
+    { major: ["tashigaon", "khongmaDanda", "yangriKharka", "makaluBC"], bearing: 320 }
+  ),
+  "makalu-base-camp-express": itineraryRoute(
+    "makalu-base-camp-express",
+    [{ key: "shiptonLa", day: 5, alt: 4216, note: "Ridge passes" }],
+    { major: ["tashigaon", "khongmaDanda", "yangriKharka", "makaluBC"], bearing: 320 }
+  ),
+  "makalu-sherpani-col-amphu-labtsa": itineraryRoute(
+    "makalu-sherpani-col-amphu-labtsa",
+    [
+      { key: "shiptonLa", day: 7, alt: 4216, note: "Ridge passes" },
+      { key: "sherpaniCol", day: 18, alt: 6180, note: "First col", major: true },
+      { key: "westCol", day: 19, alt: 6190, note: "Highest point", major: true },
+      { key: "amphuLabtsa", day: 23, alt: 5845, note: "Last pass", major: true },
+    ],
+    {
+      major: ["khongmaDanda", "makaluBC", "baruntseBC", "chhukung"],
+      aliases: { "plateau between sherpani col and west col": "plateauCamp", "baruntse base camp (hongu basin)": "baruntseBC" },
+      bearing: 0,
+    }
+  ),
+  "kangchenjunga-north-base-camp": itineraryRoute(
+    "kangchenjunga-north-base-camp",
+    [{ key: "pangpema", day: 11, alt: 5143, note: "North base camp, day hike", major: true }],
+    { major: ["ghunsa", "kambachen", "lhonak"], bearing: 20 }
+  ),
+  "kangchenjunga-south-base-camp": itineraryRoute(
+    "kangchenjunga-south-base-camp",
+    [{ key: "oktang", day: 10, alt: 4730, note: "South base camp viewpoint, day hike", major: true }],
+    { major: ["yamphudin", "torontan", "tseram"], aliases: { "forest clearing": "forestCamp", "khandembe area": "khandembe" }, bearing: 20 }
+  ),
+  "kangchenjunga-circuit": itineraryRoute(
+    "kangchenjunga-circuit",
+    [
+      { key: "pangpema", day: 11, alt: 5143, note: "North base camp, day hike", major: true },
+      { key: "mirginLa", day: 15, alt: 4480, note: "Pass day" },
+      { key: "oktang", day: 16, alt: 4730, note: "South base camp viewpoint, day hike", major: true },
+    ],
+    { major: ["ghunsa", "lhonak", "tseram", "yamphudin"], bearing: 20 }
+  ),
+  "tibet-everest-north-base-camp": itineraryRoute(
+    "tibet-everest-north-base-camp",
+    [
+      { key: "yamdrok", day: 4, alt: 4441, note: "Lake on the drive" },
+      { key: "everestNBC", day: 8, alt: 5200, note: "Morning walk", major: true },
+    ],
+    { major: ["shigatse", "oldTingri", "rongbuk"], aliases: { "shegar (new tingri)": "shegar" }, bearing: 200 }
+  ),
+  "tibet-kailash-kora": itineraryRoute(
+    "tibet-kailash-kora",
+    [{ key: "drolmaLa", day: 11, alt: 5630, note: "The pass", major: true }],
+    { major: ["shigatse", "saga", "manasarovar", "darchen"], aliases: { "shegar (new tingri)": "shegar" }, bearing: 0 }
+  ),
+  "tibet-ganden-samye": itineraryRoute(
+    "tibet-ganden-samye",
+    [
+      { key: "shugLa", day: 6, alt: 5250, note: "First pass", major: true },
+      { key: "chituLa", day: 7, alt: 5150, note: "Second pass" },
+    ],
+    {
+      major: ["ganden", "samye"],
+      aliases: { "tsotup chu valley": "tsotup", "herders' pastures": "herders", "samye valley": "samyeValley" },
+      bearing: 0,
+    }
+  ),
+  "tibet-tingri-everest-trek": itineraryRoute(
+    "tibet-tingri-everest-trek",
+    [
+      { key: "lamnaLa", day: 8, alt: 5150, note: "The pass", major: true },
+      { key: "everestNBC", day: 11, alt: 5200, note: "Morning walk", major: true },
+    ],
+    { major: ["shigatse", "oldTingri", "rongbuk"], aliases: { "shegar (new tingri)": "shegar", "lamna valley": "lamnaValley", "rongbuk valley": "rongbukValley" }, bearing: 200 }
+  ),
+  "bhutan-druk-path": itineraryRoute(
+    "bhutan-druk-path",
+    [{ key: "phumeLa", day: 8, alt: 4200, note: "High point", major: true }],
+    { major: ["jeleDzong", "jimilang", "phajoding", "thimphu"], bearing: 0 }
+  ),
+  "bhutan-jomolhari": itineraryRoute(
+    "bhutan-jomolhari",
+    [
+      { key: "nyileLa", day: 8, alt: 4870, note: "First pass" },
+      { key: "yaleLa", day: 10, alt: 4900, note: "Second pass", major: true },
+    ],
+    { major: ["jangothang", "lingshi", "thimphu"], bearing: 0 }
+  ),
+  "bhutan-laya-gasa": itineraryRoute(
+    "bhutan-laya-gasa",
+    [
+      { key: "nyileLa", day: 8, alt: 4870, note: "First pass" },
+      { key: "jareLa", day: 11, alt: 4785, note: "Pass" },
+      { key: "shincheLa", day: 13, alt: 5000, note: "Highest pass", major: true },
+    ],
+    { major: ["jangothang", "lingshi", "laya", "gasa"], aliases: { "camping or guesthouse, gasa": "gasa" }, bearing: 0 }
+  ),
+  "bhutan-dagala-thousand-lakes": itineraryRoute("bhutan-dagala-thousand-lakes", [], {
+    major: ["labatama", "thimphu"],
+    aliases: { "genekha trailhead": "genekha" },
+    bearing: 0,
+  }),
+  "bhutan-bumthang-owl": itineraryRoute("bhutan-bumthang-owl", [], {
+    major: ["jakar", "kitiphu"],
+    aliases: { "kitiphu ridge": "kitiphu" },
+    bearing: 0,
+  }),
+  "bhutan-snowman": itineraryRoute(
+    "bhutan-snowman",
+    [
+      { key: "shincheLa", day: 12, alt: 5000, note: "Pass" },
+      { key: "ganglaKarchung", day: 18, alt: 5120, note: "Pass" },
+      { key: "rinchenZoeLa", day: 27, alt: 5320, note: "Highest pass", major: true },
+    ],
+    { major: ["jangothang", "laya", "thanza", "nikkaChhu"], aliases: { "nikka chhu road head": "nikkaChhu" }, bearing: 0 }
+  ),
 };
 
 export const getRoute = (trekId: string): TrekRoute | null => ROUTES[trekId] ?? null;

@@ -9,7 +9,7 @@ import { ALL_TREKS } from "@/data/treks";
 import { getRoute } from "@/data/treks/routes";
 import { getFaqs } from "@/data/treks/faqs";
 import { getExtras } from "@/data/treks/extras";
-import { PROVIDED_GEAR, packingFor } from "@/data/packing";
+import { packingFor, providedGearFor } from "@/data/packing";
 import { addonsFor } from "@/data/addons";
 import { LUGGAGE, NEPAL_VISA, lodgingFor, quickTipsFor, visaFor } from "@/data/trailInfo";
 import { PRIVATE_GUIDE_PER_PERSON } from "@/lib/pricing";
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!t) return {};
   const region = getRegion(t.region);
   // Add "Trek" unless the name already says what kind of trip it is.
-  const name = /\b(trek|trail|walk|climbing|summit)$|\bcircuit\b/i.test(t.title) ? t.title : `${t.title} ${t.tags.includes("peak") ? "Summit" : "Trek"}`;
+  const name = /\b(trek|trail|walk|climbing|summit|traverse|kora)$|\bcircuit\b/i.test(t.title) ? t.title : `${t.title} ${t.tags.includes("peak") ? "Summit" : "Trek"}`;
   const title = `${name}: ${t.days} Days | Peak Pursuit`;
   const description = `${t.days}-day ${name} in the ${region?.name ?? "Himalaya"}, with a Nepali-owned company. Max ${altLabel(
     t.maxAlt
@@ -116,7 +116,15 @@ export default async function TrekPage({ params }: { params: Promise<{ slug: str
   const customizeWa = `${WHATSAPP}?text=${encodeURIComponent(`Namaste! I'd like a custom version of the ${t.title} trek.`)}`;
   const ask = `${WHATSAPP}?text=${encodeURIComponent(`Namaste! I have a question about the ${t.title} trek.`)}`;
   const hasGorakShep = t.itinerary.some((x) => /gorak shep/i.test(x.stay + x.title));
-  const everyTrek = EVERY_TREK.map((x) => (x.icon === "water" && !hasGorakShep ? { ...x, text: "Included on the trek." } : x));
+  const partner = t.operator === "partner";
+  const partnerWho = region?.country === "Bhutan" ? "Bhutanese" : region?.country === "China" || t.region === "tibet" ? "Tibetan" : "local";
+  const everyTrek = partner
+    ? [
+        { icon: "team" as IconName, title: "A licensed local operator", text: `A licensed ${partnerWho} agency runs the trip on the ground, with its own guide, driver and crew.` },
+        { icon: "calendar" as IconName, title: "Planned with us", text: "We plan the trip with you and arrange flights, visas and permits with our partner." },
+        { icon: "info" as IconName, title: "Price confirmed at booking", text: "We confirm the final price and dates with our partner before your trip." },
+      ]
+    : EVERY_TREK.map((x) => (x.icon === "water" && !hasGorakShep ? { ...x, text: "Included on the trek." } : x));
 
   const structured = [
     {
@@ -194,7 +202,7 @@ export default async function TrekPage({ params }: { params: Promise<{ slug: str
           <div className="tp-hero-cta" id="tp-hero-cta">
             <div className="tp-price">
               <div><span>From</span> <strong>{priceLabel(t)}</strong> <span>USD per person</span></div>
-              <p className="tp-deposit">Book with a 50% deposit. Pay the rest in cash when you arrive in Kathmandu.</p>
+              <p className="tp-deposit">{partner ? "Book with a 50% deposit. We confirm the final price with our partner before your trip." : "Book with a 50% deposit. Pay the rest in cash when you arrive in Kathmandu."}</p>
             </div>
             <div className="tp-hero-buttons">
               <Link href={bookHref} className="btn btn-primary btn-lg">Book this trek</Link>
@@ -307,7 +315,7 @@ export default async function TrekPage({ params }: { params: Promise<{ slug: str
           <div className="tp-head">
             <h2 className="display-sm tp-h2">What&apos;s included</h2>
           </div>
-          <div className="tp-every tp-swipe" tabIndex={0} role="region" aria-label="Included on every trek">
+          <div className={`tp-every tp-swipe${partner ? " tp-every-3" : ""}`} tabIndex={0} role="region" aria-label={partner ? "How this trip is run" : "Included on every trek"}>
             {everyTrek.map((x) => (
               <div className="tp-every-item" key={x.title}>
                 <span className="tp-every-icon"><Icon name={x.icon} size="1.3rem" /></span>
@@ -342,26 +350,28 @@ export default async function TrekPage({ params }: { params: Promise<{ slug: str
               </ul>
             </div>
           </div>
-          <div className="tp-upgrades" id="upgrades">
-            <h3>Optional upgrades</h3>
-            <p className="tp-upgrades-intro">
-              Add any of these when you book. Prices are per person, in US dollars.
-            </p>
-            <ul className="tp-pricelist" aria-label="Optional upgrades">
-              {upgrades.map((u) => (
-                <li key={u.id}>
-                  <div className="tp-upgrade-text">
-                    <strong>{u.name}</strong>
-                    <p><UnitText text={u.description} /></p>
-                    {u.note && <p className="tp-upgrade-note"><UnitText text={u.note} /></p>}
-                  </div>
-                  <div className="tp-upgrade-side">
-                    <span className="tp-upgrade-price">+${u.price.toLocaleString("en-US")}<small>{u.unit}</small></span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {!partner && (
+            <div className="tp-upgrades" id="upgrades">
+              <h3>Optional upgrades</h3>
+              <p className="tp-upgrades-intro">
+                Add any of these when you book. Prices are per person, in US dollars.
+              </p>
+              <ul className="tp-pricelist" aria-label="Optional upgrades">
+                {upgrades.map((u) => (
+                  <li key={u.id}>
+                    <div className="tp-upgrade-text">
+                      <strong>{u.name}</strong>
+                      <p><UnitText text={u.description} /></p>
+                      {u.note && <p className="tp-upgrade-note"><UnitText text={u.note} /></p>}
+                    </div>
+                    <div className="tp-upgrade-side">
+                      <span className="tp-upgrade-price">+${u.price.toLocaleString("en-US")}<small>{u.unit}</small></span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 
@@ -497,7 +507,7 @@ export default async function TrekPage({ params }: { params: Promise<{ slug: str
             <div id="permits">
               <dt>Permits</dt>
               <dd>
-                <p>Both permits are included in your price, and we pick them up on the way.</p>
+                <p>{partner ? "Our partner agency arranges these for you." : t.permits.length === 2 ? "Both permits are included in your price, and we arrange them for you." : "Permits are included in your price, and we arrange them for you."}</p>
                 <ul className="tp-handbook-list">
                   {t.permits.map((p, i) => (
                     <li key={i}>
@@ -534,13 +544,15 @@ export default async function TrekPage({ params }: { params: Promise<{ slug: str
             </div>
             <Link href="/prepare" className="tp-head-link">Full preparation guide</Link>
           </div>
-          <PackingList trekId={t.id} slug={trekSlug(t)} groups={packing} provided={PROVIDED_GEAR} />
-          <aside className="tp-luggage" aria-label="Luggage tip">
-            <Icon name="info" size="1.35rem" />
-            <p>
-              <strong>{LUGGAGE.title}</strong> {LUGGAGE.text}
-            </p>
-          </aside>
+          <PackingList trekId={t.id} slug={trekSlug(t)} groups={packing} provided={providedGearFor(t)} />
+          {!partner && (
+            <aside className="tp-luggage" aria-label="Luggage tip">
+              <Icon name="info" size="1.35rem" />
+              <p>
+                <strong>{LUGGAGE.title}</strong> {LUGGAGE.text}
+              </p>
+            </aside>
+          )}
         </div>
       </section>
 
@@ -675,8 +687,8 @@ function effortStats(t: Trek) {
   let gainDay = 0;
   t.itinerary.forEach((x, i) => {
     const prev = t.itinerary[i - 1]?.sleepAlt;
-    // Skip days that start with a drive: the road does part of the climbing.
-    if (/\b(drive|jeep|bus)\b/i.test(x.duration)) return;
+    // Skip days with a drive or flight: the road or plane does part of the climbing.
+    if (/\b(drive|jeep|bus|flight)\b/i.test(x.duration)) return;
     if (typeof x.sleepAlt === "number" && typeof prev === "number" && x.sleepAlt - prev > gain) {
       gain = x.sleepAlt - prev;
       gainDay = x.day;

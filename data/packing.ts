@@ -100,6 +100,25 @@ const TECHNICAL: PackGroup = {
   ],
 };
 
-export function packingFor(trek: { tags: string[] }): PackGroup[] {
-  return trek.tags.includes("peak") ? [...STANDARD, TECHNICAL] : STANDARD;
+/** Treks run by a partner agency (Tibet, Bhutan): our free gear loans don't apply, so you bring these. */
+const OWN_WARM_GEAR: PackGroup = {
+  title: "Sleeping and warmth",
+  items: [
+    { id: "own-down", text: "Down jacket" },
+    { id: "own-bag", text: "Sleeping bag, warm enough for the coldest night (see Not included)" },
+    { id: "own-duffel", text: "Duffel bag for the pack animals or vehicle" },
+    { id: "own-poles", text: "Trekking poles" },
+  ],
+};
+
+type PackTrek = { tags: string[]; operator?: string };
+
+/** The gear we lend for free. None on partner-run treks. */
+export function providedGearFor(trek: { operator?: string }): string[] {
+  return trek.operator === "partner" ? [] : PROVIDED_GEAR;
+}
+
+export function packingFor(trek: PackTrek): PackGroup[] {
+  const groups = trek.operator === "partner" ? [STANDARD[0], OWN_WARM_GEAR, ...STANDARD.slice(1)] : STANDARD;
+  return trek.tags.includes("peak") ? [...groups, TECHNICAL] : groups;
 }

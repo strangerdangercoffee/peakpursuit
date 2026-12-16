@@ -819,7 +819,7 @@ export const treks: Trek[] = [
   {
     "id": "tibet-tingri-everest-trek",
     "region": "tibet",
-    "title": "Tingri to Everest Base Camp Trek (Lamna La)",
+    "title": "Tingri to Everest Base Camp Trek",
     "tagline": "Walk about 70 km from Old Tingri over the 5,150 m Lamna La to Rongbuk Monastery and the north side of Everest, camping in yak-herding valleys.",
     "difficulty": "black",
     "tags": [
