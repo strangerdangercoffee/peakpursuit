@@ -129,7 +129,7 @@ export default function RegionMap({ data, treks, poster }: { data: RegionMapData
         layer.className = "rgm-labels";
         map.getCanvasContainer().appendChild(layer);
         // When labels overlap, the most useful ones win: the big destinations, then passes and summits.
-        const PRIORITY = ["ebc", "gokyo", "namche", "lukla", "islandPeak", "meraPeak", "jiri"];
+        const PRIORITY = data.labelPriority ?? [];
         const rank = (k: string, kind?: string) => (PRIORITY.includes(k) ? PRIORITY.indexOf(k) : kind === "pass" || kind === "summit" ? 20 : 30);
         const labelled = Object.entries(data.places)
           .filter(([, p]) => p.label)

@@ -8,7 +8,7 @@ export const region: Region = {
   "tagline": "A quiet, restricted-permit corner of Gorkha: the Budhi Gandaki valley, the hidden Tsum Valley and the 5,106 m Larkya La beneath the eighth-highest mountain on Earth.",
   "intro": [
     "Manaslu (8,163 m) is the eighth-highest mountain in the world, and the trails around it follow the Budhi Gandaki river from subtropical gorges up into the high, dry country on the Tibetan side of the Himalaya. In under two weeks of walking you pass from terraced millet fields and waterfalls to stone villages of prayer walls and yak pastures, with the Manaslu massif and the Ganesh and Himalchuli ranges closing in around you. The area sits inside the Manaslu Conservation Area, set up in 1998, which also shelters snow leopard, Himalayan tahr and red panda, though you are far more likely to see blue sheep and a great deal of mani stone than any of those.",
-    "The people are as much the draw as the mountains. Nubri villages such as Lho and Samagaun and the Tsumba communities of the side valley to the east keep Tibetan Buddhist traditions that have changed slowly: monasteries and nunneries still hold daily life together, and the Tsum Valley, long regarded as a sacred hidden valley, only opened to foreign trekkers in 2008. Because the whole region is a restricted area, with permits that must be arranged through a registered agency and a licensed guide with you every step, the lodges are simpler and the trails far quieter than Everest or Annapurna. Expect basic teahouses, early nights and a feeling of really being somewhere."
+    "The people are as much the draw as the mountains. Nubri villages such as Lho and Samagaun and the Tsumba communities of the side valley to the east keep Tibetan Buddhist traditions that have changed slowly: monasteries and nunneries still hold daily life together, and the Tsum Valley, long regarded as a sacred hidden valley, only opened to foreign trekkers in 2008. Because the whole region is a restricted area, with permits that must be arranged through a registered agency and a licensed guide with you every step, the lodges are simpler and the trails far quieter than Everest or Annapurna. Expect basic teahouses and early nights."
   ],
   "bestSeasons": "Late September to November has the clearest skies and the most stable weather for crossing Larkya La; March to May brings rhododendron forest, warmer days and more cloud, and the pass is crossed later in the season when the snow has settled. Monsoon (June to early September) means landslides on the road and trail, and December to February snow often closes the pass.",
   "permitsSummary": "Everyone needs a Manaslu or Tsum Valley Restricted Area Permit (arranged by us through the Department of Immigration; seasonal USD pricing per week), a Manaslu Conservation Area Permit (NPR 3,000), and, for the Larkya La exit, an Annapurna Conservation Area Permit (NPR 3,000). Since March 2026 the old two-trekker minimum no longer applies, but a licensed guide is mandatory and permits are issued only through a registered Nepali agency.",
@@ -52,7 +52,7 @@ export const treks: Trek[] = [
     "id": "manaslu-circuit",
     "region": "manaslu",
     "title": "Manaslu Circuit over Larkya La",
-    "tagline": "A full loop around the eighth-highest mountain on Earth: river gorges, Tibetan-style villages, and a 5,106 m pass that earns its reputation.",
+    "tagline": "Around Manaslu (8,163 m), from the Budhi Gandaki gorge through the Tibetan Buddhist villages of Nubri and over Larkya La (5,106 m) to Bimthang.",
     "difficulty": "black",
     "tags": [
       "pass",
@@ -70,7 +70,7 @@ export const treks: Trek[] = [
     "price": 1990,
     "priceNote": "Estimated per-person price for two trekkers sharing, autumn (Sep–Nov) permit rates. Covers a licensed guide, a porter for every two trekkers, teahouse beds and three meals a day on the trail, private jeeps from and back to Kathmandu, and the restricted-area, conservation-area and local fees (about USD 245 per person in autumn, about USD 55 less outside Sep–Nov). A solo trekker pays a supplement for the guide and jeeps; ask us for a quote. Price will be confirmed before booking.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Sep–Nov",
+    "seasonBadge": "Sep–Nov, Mar–May",
     "bestSeasons": "Late September to mid-November gives the steadiest weather for the pass; April and May also work once the winter snow has settled. The pass is not advisable in the monsoon or in deep winter.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -84,7 +84,7 @@ export const treks: Trek[] = [
       "Samagaun and Samdo: Tibetan-influenced villages beneath Manaslu's north face",
       "Two acclimatization days with optional hikes to Birendra Tal and toward the Rui La viewpoint",
       "Monasteries, mani walls and Nubri culture with very few other trekkers",
-      "A real change of scene: subtropical gorge, pine forest, high pasture, then glacier-side moraine",
+      "Subtropical gorge, pine forest, high pasture and then glacier moraine, all in two weeks",
       "The Bimthang basin and the rhododendron forests of the descent to Tilije"
     ],
     "permits": [
@@ -127,7 +127,7 @@ export const treks: Trek[] = [
       "International flights, Nepal visa fees and any airport transfers outside the trek days",
       "Travel and rescue insurance covering trekking to 5,200 m, including helicopter evacuation (mandatory)",
       "Kathmandu hotel nights before departure, and lunches and dinners in Kathmandu",
-      "Personal equipment: sleeping bag, down jacket, boots, poles (rental can be arranged in Kathmandu)",
+      "Personal gear and clothing",
       "Hot showers, battery or phone charging, wifi and bottled drinks in the teahouses",
       "Tips for the guide and porters (we will explain the usual amounts at your briefing)",
       "Single-room supplements, and any extra nights caused by weather, landslides or illness"
@@ -342,8 +342,8 @@ export const treks: Trek[] = [
   {
     "id": "manaslu-tsum-valley",
     "region": "manaslu",
-    "title": "Tsum Valley Trek",
-    "tagline": "The hidden valley east of the Manaslu trail: cliff-hugging paths, Tibetan villages and the monastery at Mu Gompa, with no pass to cross and a top height of about 3,700 m.",
+    "title": "Tsum Valley",
+    "tagline": "A side valley east of the Manaslu trail, with cliffside paths, Tibetan Buddhist villages and the monastery at Mu Gompa (3,700 m). No pass to cross.",
     "difficulty": "blue",
     "tags": [
       "cultural",
@@ -361,7 +361,7 @@ export const treks: Trek[] = [
     "price": 1650,
     "priceNote": "Estimated per-person price for two trekkers sharing, autumn (Sep–Nov) permit rates. Covers a licensed guide, a porter for every two trekkers, teahouse beds and three meals a day on the trail, private jeeps from and back to Kathmandu, and the Tsum Valley, conservation-area and local fees (about USD 85 per person in autumn, about USD 10 less in other seasons). A solo trekker pays a supplement for the guide and jeeps; ask us for a quote. Price will be confirmed before booking.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Sep–Nov",
+    "seasonBadge": "Sep–Nov, Mar–May",
     "bestSeasons": "Late September to November has the clearest skies; March to May is warmer with rhododendrons. The upper villages are cold and snowy in winter, and the lower valley is wet and slippery in the monsoon.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -414,7 +414,7 @@ export const treks: Trek[] = [
       "International flights, Nepal visa fees and any airport transfers outside the trek days",
       "Travel and rescue insurance covering trekking to 4,000 m, including helicopter evacuation (mandatory)",
       "Kathmandu hotel nights before departure, and lunches and dinners in Kathmandu",
-      "Personal equipment: sleeping bag, down jacket, boots, poles (rental can be arranged in Kathmandu)",
+      "Personal gear and clothing",
       "Hot showers, battery or phone charging, wifi and bottled drinks in the teahouses",
       "Tips for the guide and porters (we will explain the usual amounts at your briefing)",
       "Single-room supplements, and any extra nights caused by weather, landslides or illness"
@@ -597,7 +597,7 @@ export const treks: Trek[] = [
     "days": 13,
     "walkingDays": 11,
     "maxAlt": 4800,
-    "maxAltName": "Manaslu Base Camp (day hike from Samagaun)",
+    "maxAltName": "Manaslu Base Camp",
     "distanceKm": null,
     "startPoint": "Machha Khola (by road from Kathmandu)",
     "endPoint": "Machha Khola, then by road to Kathmandu",
@@ -605,7 +605,7 @@ export const treks: Trek[] = [
     "price": 1690,
     "priceNote": "Estimated per-person price for two trekkers sharing, autumn (Sep–Nov) permit rates. Covers a licensed guide, a porter for every two trekkers, teahouse beds and three meals a day on the trail, private jeeps from and back to Kathmandu, and the restricted-area, conservation-area and local fees (about USD 175 per person in autumn, about USD 40 less outside Sep–Nov). A solo trekker pays a supplement for the guide and jeeps; ask us for a quote. Price will be confirmed before booking.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Sep–Nov",
+    "seasonBadge": "Sep–Nov, Mar–May",
     "bestSeasons": "Late September to November has the clearest views of the glacier and summit; March to May is warmer, with more cloud in the afternoons. Winter is cold and snowy above Samagaun, and the monsoon brings landslides on the lower trail.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -658,7 +658,7 @@ export const treks: Trek[] = [
       "International flights, Nepal visa fees and any airport transfers outside the trek days",
       "Travel and rescue insurance covering trekking to 5,000 m, including helicopter evacuation (mandatory)",
       "Kathmandu hotel nights before departure, and lunches and dinners in Kathmandu",
-      "Personal equipment: sleeping bag, down jacket, boots, poles (rental can be arranged in Kathmandu)",
+      "Personal gear and clothing",
       "Hot showers, battery or phone charging, wifi and bottled drinks in the teahouses",
       "Tips for the guide and porters (we will explain the usual amounts at your briefing)",
       "Single-room supplements, and any extra nights caused by weather, landslides or illness"
@@ -853,7 +853,7 @@ export const treks: Trek[] = [
     "id": "manaslu-circuit-tsum-valley",
     "region": "manaslu",
     "title": "Manaslu Circuit with Tsum Valley",
-    "tagline": "The complete Manaslu journey: the hidden Tsum Valley and Mu Gompa first, then the full Budhi Gandaki circuit over Larkya La, with three acclimatization days and a spare day for weather.",
+    "tagline": "The Tsum Valley and Mu Gompa first, then the full Manaslu Circuit over Larkya La (5,106 m), with three acclimatization days and a spare day for weather.",
     "difficulty": "black",
     "tags": [
       "pass",
@@ -872,7 +872,7 @@ export const treks: Trek[] = [
     "price": 3290,
     "priceNote": "Estimated per-person price for two trekkers sharing, autumn (Sep–Nov) permit rates. Covers a licensed guide, a porter for every two trekkers, teahouse beds and three meals a day on the trail, private jeeps from and back to Kathmandu, and the Tsum Valley, Manaslu, conservation-area and local fees (budgeted at about USD 450 per person in autumn). The Manaslu and Tsum permits may be issued for the full time window of the trip, which would raise permit costs, so this is a cautious estimate to be checked with Immigration. A solo trekker pays a supplement for the guide and jeeps; ask us for a quote. Price will be confirmed before booking.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Sep–Nov",
+    "seasonBadge": "Sep–Nov, Mar–May",
     "bestSeasons": "Late September to mid-November gives the steadiest weather for the pass; April and May also work once the winter snow has settled. We would not plan the combination in the monsoon or deep winter.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -882,7 +882,7 @@ export const treks: Trek[] = [
       "We have planned 24 days so that every stage is sound. There are three acclimatization days (Mu Gompa, Samagaun and Samdo) and a spare day after the pass for weather. It is demanding in length rather than in any one day: you walk 4-7 hours most days for three weeks, with a long pass day at the end. It suits fit trekkers with some previous multi-day experience who want the cultural depth of Tsum and the mountain drama of Manaslu in one trip, and who are happy with simple teahouses and a slow, patient pace."
     ],
     "highlights": [
-      "Two trips in one: the Tsum Valley with Mu Gompa and Rachen Gompa, then the whole Manaslu Circuit",
+      "The Tsum Valley with Mu Gompa and Rachen Gompa, then the whole Manaslu Circuit",
       "Crossing Larkya La (about 5,106 m) with big Himalayan ranges opening up on the far side",
       "Three acclimatization days (Mu Gompa, Samagaun, Samdo) and a spare weather day",
       "Tibetan-influenced villages from Chumling to Samagaun and Samdo, with monasteries and mani walls",
@@ -933,7 +933,7 @@ export const treks: Trek[] = [
       "International flights, Nepal visa fees and any airport transfers outside the trek days",
       "Travel and rescue insurance covering trekking to 5,200 m, including helicopter evacuation (mandatory)",
       "Kathmandu hotel nights before departure, and lunches and dinners in Kathmandu",
-      "Personal equipment: sleeping bag, down jacket, boots, poles (rental can be arranged in Kathmandu)",
+      "Personal gear and clothing",
       "Hot showers, battery or phone charging, wifi and bottled drinks in the teahouses",
       "Tips for the guide and porters (we will explain the usual amounts at your briefing)",
       "Single-room supplements, and any extra nights caused by weather, landslides or illness"

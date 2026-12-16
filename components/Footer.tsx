@@ -73,7 +73,6 @@ export default function Footer() {
             <ul className="footer-links">
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/prepare">Prepare for Your Trek</Link></li>
-              <li><Link href="/gear">Gear Rental</Link></li>
               <li><a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">Google reviews</a></li>
               <li><Link href="/admin">Guide Portal</Link></li>
             </ul>

@@ -28,6 +28,381 @@ export interface TrekExtras {
 }
 
 export const TREK_EXTRAS: Record<string, TrekExtras> = {
+  "manaslu-circuit": {
+    headline: "Around Manaslu and over Larkya La",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Two acclimatization days",
+        text: "Rest days at Samagaun and Samdo come before the pass. The climb to Dharamsala is about 600 m, so we take it slowly and rest early.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "You leave Dharamsala around 4 a.m. for an 8 to 10 hour day in cold and wind. Fresh snow or poor visibility can close the pass, and there's a spare day for that. If it stays shut, we walk back down the valley.",
+      },
+      {
+        icon: "warning",
+        title: "Checking the trail first",
+        text: "Floods in September and October 2026 damaged bridges and parts of the lower trail. We check the route with local officials before every departure and change the start or dates if we need to.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above Machha Khola and little phone signal, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,200 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "manaslu-tsum-valley": {
+    headline: "Up the Tsum Valley to Mu Gompa",
+    safety: [
+      {
+        icon: "warning",
+        title: "Checking the trail first",
+        text: "A flood in October 2026 swept away a bridge between Lokpa and Chumling, and the Tsum Valley was still closed in late October. We'll only take you once it has reopened and our team has checked it.",
+      },
+      {
+        icon: "mountain",
+        title: "Climbing slowly",
+        text: "The climb from Chumling to Chhokangparo is about 640 m, so we take it slowly, and there's a full rest day at Mu Gompa (3,700 m).",
+      },
+      {
+        icon: "poles",
+        title: "Narrow paths",
+        text: "Cliffside paths and suspension bridges get slippery after rain. Keep to the inside of the trail when mules pass, and use the trekking poles we lend you.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above Machha Khola and little phone signal, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 4,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "manaslu-base-camp": {
+    headline: "Three nights in Samagaun beneath Manaslu",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Sleeping low",
+        text: "You never sleep higher than Samagaun (3,530 m). The day hikes to Pungyen Gompa and base camp climb high and come back down to sleep.",
+      },
+      {
+        icon: "warning",
+        title: "A turnaround time on the base camp day",
+        text: "The trail to base camp climbs about 1,270 m on steep, loose moraine with no facilities. We start early, carry food and water and agree a time to turn back.",
+      },
+      {
+        icon: "warning",
+        title: "Checking the trail first",
+        text: "Floods in September and October 2026 damaged bridges and parts of the lower trail. We check the route with local officials before every departure and change the start or dates if we need to.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above Machha Khola and little phone signal, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "manaslu-circuit-tsum-valley": {
+    headline: "The Tsum Valley first, then around Manaslu and over Larkya La",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Three acclimatization days",
+        text: "Rest days at Mu Gompa, Samagaun and Samdo come before the pass, with a spare day for weather at Bimthang.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "You leave Dharamsala around 4 a.m. for an 8 to 10 hour day in cold and wind. Fresh snow or poor visibility can close the pass, and there's a spare day for that. If it stays shut, we walk back down the valley.",
+      },
+      {
+        icon: "warning",
+        title: "Checking the trail first",
+        text: "A flood in October 2026 swept away a bridge between Lokpa and Chumling, and the Tsum Valley was still closed in late October. We'll only take you once it has reopened and our team has checked it.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above Machha Khola and little phone signal, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,200 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "langtang-valley": {
+    headline: "Up the Langtang Khola to Kyanjin Gompa, below Langtang Lirung",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Climbing slowly",
+        text: "Nights at Ghoda Tabela (3,000 m), Langtang Village (3,430 m) and Kyanjin Gompa (3,870 m) keep each step to about 500 m, and both summit days bring you back to sleep at Kyanjin Gompa.",
+      },
+      {
+        icon: "headlamp",
+        title: "An early start on Tserko Ri",
+        text: "The Tserko Ri trail is steep, rocky and exposed. We leave before dawn, and your guide turns back if there's ice or poor visibility.",
+      },
+      {
+        icon: "warning",
+        title: "Checking the road before you go",
+        text: "The August 2026 flood damaged the road and bridges around Syabrubesi. We confirm access 48 hours before departure and start from Dhunche or Thulo Syabru if we need to.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above the trailhead, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "langtang-gosaikunda-helambu": {
+    headline: "From Kyanjin Gompa to the Gosaikunda lakes and down through Helambu",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Small steps to Gosaikunda",
+        text: "After Kyanjin you drop to Dhunche and climb back up in short stages, with a rest day at the lakes before the pass.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "Laurebina La is a long day with steep, exposed sections, and snow outside autumn. We start early, and your guide may wait or turn back in bad weather.",
+      },
+      {
+        icon: "warning",
+        title: "Checking the road before you go",
+        text: "The August 2026 flood damaged the road and bridges around Syabrubesi. We confirm access 48 hours before departure and start from Dhunche or Thulo Syabru if we need to.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above the trailhead, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "langtang-gosaikunda": {
+    headline: "Five short climbs from Dhunche to the sacred lakes",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Five short climbs",
+        text: "Most groups reach the lakes from Dhunche in two days. We take five, with nothing bigger than the 750 m from Deurali to Sing Gompa, and spend a full day at the lakes.",
+      },
+      {
+        icon: "snowflake",
+        title: "Ready for the cold",
+        text: "Above 3,900 m it's cold and windy, and the lodges aren't heated. You'll have our heavy-weight down jacket and sleeping bag.",
+      },
+      {
+        icon: "poles",
+        title: "Narrow paths",
+        text: "The trail to the lakes is narrow in places, with drops beside it. Walk at your guide's pace and use the trekking poles we lend you.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above the trailhead, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "langtang-tamang-heritage": {
+    headline: "Tamang villages, homestays and hot springs near the Tibetan border",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Gentle on altitude",
+        text: "Nights stay between 1,500 m and 2,600 m, and the Nagthali ridge reaches about 3,300 m, so altitude sickness is unlikely.",
+      },
+      {
+        icon: "warning",
+        title: "Checking the villages first",
+        text: "The August 2026 flood hit Thuman and Briddim hard. We check trails, bridges and homestays with local contacts before we confirm, and may change the route.",
+      },
+      {
+        icon: "poles",
+        title: "Steep and muddy in places",
+        text: "Trails climb and drop steeply between valleys. We lend you trekking poles, and you cross river bridges only when your guide says they're safe.",
+      },
+      {
+        icon: "pin",
+        title: "Help close by",
+        text: "Dirt roads reach parts of the route, so the quickest way out is usually a jeep from the nearest road, with a helicopter as the fallback.",
+      },
+    ],
+  },
+  "langtang-ganja-la": {
+    headline: "Over Ganja La from the Langtang Valley to Helambu",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Acclimatizing first",
+        text: "Two climbs from Kyanjin Gompa and a spare day at Ngegang camp (4,200 m) come before the pass.",
+      },
+      {
+        icon: "crampons",
+        title: "Crampons on the pass",
+        text: "Ganja La is usually snowy or icy near the top, and there may be a short fixed rope. Your guide decides on the day whether to cross, wait or turn back.",
+      },
+      {
+        icon: "warning",
+        title: "Far from help",
+        text: "There are no villages between Kyanjin Gompa and Tarkeghyang, and usually no phone signal at camp, so we carry a satellite communicator.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "There's no road above the trailhead, so serious illness or injury means a helicopter. Make sure your travel insurance covers trekking up to 5,500 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "annapurna-poon-hill": {
+    headline: "A four-day loop through Gurung villages to the Poon Hill sunrise",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Gentle on altitude",
+        text: "You never sleep higher than Ghorepani (2,860 m), so serious altitude sickness is unusual. Tell your guide about any headache.",
+      },
+      {
+        icon: "headlamp",
+        title: "A careful climb before dawn",
+        text: "The path up Poon Hill is short, steep and cold in the dark. Bring a headlamp and warm layers, and use the handrails on the steps.",
+      },
+      {
+        icon: "poles",
+        title: "Steady on the steps",
+        text: "The stone stairs above Ulleri and down to Ghandruk get slippery in rain and frost. We lend you trekking poles to save your knees.",
+      },
+      {
+        icon: "pin",
+        title: "Help close by",
+        text: "The road is never far: Ghandruk and Nayapul are a jeep ride from Pokhara, and helicopters can reach Ghorepani if needed.",
+      },
+    ],
+  },
+  "annapurna-mardi-himal": {
+    headline: "Up a forested ridge to the foot of Machhapuchhre",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Slow on the ridge",
+        text: "Separate nights at Low Camp (3,000 m) and Badal Danda (3,250 m) before High Camp mean you never gain more than about 500 m between nights.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "The upper ridge is narrow and can be icy. In poor visibility or strong wind, we skip the viewpoint climb.",
+      },
+      {
+        icon: "snowflake",
+        title: "Ready for the cold",
+        text: "Lodges at Badal Danda and High Camp are basic and cold at night. You'll have our heavy-weight down jacket and sleeping bag.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Helicopters can reach the trail in clear weather, so make sure your travel insurance covers trekking up to 4,500 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "annapurna-khopra-ridge": {
+    headline: "A quiet ridge above Ghandruk, with Dhaulagiri across the valley",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Taking the Dobato climb slowly",
+        text: "The day from Tadapani to Dobato is the biggest climb of the trek, about 740 m. Walk slowly, drink plenty and tell your guide how you feel.",
+      },
+      {
+        icon: "warning",
+        title: "Khayer Lake only in good conditions",
+        text: "The lake day climbs about 900 m and back. We only go if the weather and the group are good, and you can stay at the lodge instead.",
+      },
+      {
+        icon: "snowflake",
+        title: "Ready for the cold",
+        text: "The ridge lodges have no heating and little power. You'll have our heavy-weight down jacket and sleeping bag.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Helicopters can reach the trail in clear weather, so make sure your travel insurance covers trekking up to 5,000 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "annapurna-base-camp": {
+    headline: "Through the Modi Khola gorge into the Annapurna Sanctuary",
+    safety: [
+      {
+        icon: "mountain",
+        title: "A rest day at Deurali",
+        text: "Nights at 2,900 m, 3,230 m and 3,700 m and an extra day at Deurali mean the last climb to base camp is a short morning walk.",
+      },
+      {
+        icon: "warning",
+        title: "Watching for avalanches",
+        text: "After snowfall, slopes above the trail between Himalaya and Machhapuchhre Base Camp can slide. Your guide checks recent snow and may wait at Deurali.",
+      },
+      {
+        icon: "poles",
+        title: "Thousands of steps",
+        text: "The climb to Chomrong and the descent to Bamboo are steep stone stairs. We lend you trekking poles to save your knees.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Helicopters can reach the trail in clear weather, so make sure your travel insurance covers trekking up to 4,500 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "annapurna-circuit": {
+    headline: "Through Manang and over Thorong La to Muktinath",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Two nights in Manang",
+        text: "Two nights in Manang and a spare night at Yak Kharka mean that above 3,000 m you never sleep more than about 500 m higher than the night before.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "Thorong La is cold, windy and exposed. We leave before dawn, and if snow or wind closes in, we wait, using the reserve day.",
+      },
+      {
+        icon: "crampons",
+        title: "Microspikes for the pass",
+        text: "Snow and ice are common on Thorong La. You'll wear the microspikes we lend you.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Helicopters can reach the trail in clear weather, so make sure your travel insurance covers trekking up to 5,500 m and helicopter evacuation.",
+      },
+    ],
+  },
+  "annapurna-tilicho-lake": {
+    headline: "The full Circuit, with a detour to Tilicho Lake",
+    safety: [
+      {
+        icon: "mountain",
+        title: "Climbing slowly to the lake",
+        text: "Two nights in Manang and two at Tilicho Base Camp come before the lake, with a spare night at Yak Kharka before the pass.",
+      },
+      {
+        icon: "warning",
+        title: "We turn back if we need to",
+        text: "The trail to base camp crosses loose, steep slopes, and the lake day climbs about 770 m. We start early, and your guide turns back if conditions are poor.",
+      },
+      {
+        icon: "crampons",
+        title: "Microspikes for the pass",
+        text: "Snow and ice are common on Thorong La. You'll wear the microspikes we lend you.",
+      },
+      {
+        icon: "plane",
+        title: "Evacuation if you need it",
+        text: "Helicopters can reach the trail in clear weather, so make sure your travel insurance covers trekking up to 5,500 m and helicopter evacuation.",
+      },
+    ],
+  },
   kalapathar: {
     headline: "Everest Base Camp, then sunrise over Everest from Kalapathar",
     safety: [

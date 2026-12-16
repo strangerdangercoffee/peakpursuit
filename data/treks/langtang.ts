@@ -51,8 +51,8 @@ export const treks: Trek[] = [
   {
     "id": "langtang-valley",
     "region": "langtang",
-    "title": "Langtang Valley & Kyanjin Gompa",
-    "tagline": "Walk from oak forest to a high yak-pasture village beneath Langtang Lirung, climb Kyanjin Ri and Tserko Ri, and see a valley that has rebuilt itself. Ten days, teahouse to teahouse.",
+    "title": "Langtang Valley and Kyanjin Gompa",
+    "tagline": "From oak forest beside the Langtang Khola to the yak pastures of Kyanjin Gompa below Langtang Lirung, with climbs of Kyanjin Ri and Tserko Ri (4,984 m).",
     "difficulty": "blue",
     "tags": [
       "cultural"
@@ -68,15 +68,15 @@ export const treks: Trek[] = [
     "price": 1090,
     "priceNote": "Estimated 'from' price per person for 2 to 4 trekkers sharing twin rooms. Assumes a private jeep Kathmandu to Syabrubesi and back, one licensed guide, one porter per two trekkers, Langtang National Park entry (about US$25 with VAT), TIMS if it applies, three meals a day and teahouse beds. Hotel nights in Kathmandu, insurance and tips are extra. This is a placeholder price until the owners confirm it, and road or lodge costs after the August 2026 flood may move it.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October and November give the clearest views of Langtang Lirung; March to May is warmer, with rhododendrons in bloom below Ghoda Tabela. Avoid the monsoon (June to August) and expect snow on the upper trail in winter.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
-      "The Langtang Valley is the most accessible high-mountain valley in Nepal. In just over a week of walking you climb from subtropical forest at about 1,500 m to Kyanjin Gompa at about 3,870 m, a tiny settlement of lodges, a monastery and a yak-cheese kitchen sitting in an amphitheatre of glaciers and 6,000 to 7,000 m peaks. Langtang Lirung, at about 7,200 m, fills the head of the valley, and from Kyanjin Ri and Tserko Ri you look straight across at the Langtang Himal and into Tibet.",
+      "The Langtang Valley is the closest high-mountain valley to Kathmandu. In just over a week of walking you climb from subtropical forest at about 1,500 m to Kyanjin Gompa at about 3,870 m, a tiny settlement of lodges, a monastery and a yak-cheese kitchen sitting in an amphitheatre of glaciers and 6,000 to 7,000 m peaks. Langtang Lirung, at about 7,200 m, fills the head of the valley, and from Kyanjin Ri and Tserko Ri you look straight across at the Langtang Himal and into Tibet.",
       "This is also a walk through recent history. The April 2015 earthquake triggered an avalanche that destroyed Langtang village and killed hundreds of people, residents and visitors alike. Today the village has been rebuilt by the community, the Kyanjin Gompa has been restored and the lodges are run by local families. We pass through quietly, stay in locally owned teahouses and give the old village site the respect it deserves.",
-      "The itinerary is deliberately paced. Instead of the common two-night push to Kyanjin, we break the climb at Ghoda Tabela at about 3,000 m, take a full day at Kyanjin for the shorter Kyanjin Ri climb, and only then go for Tserko Ri, so the high day on the schedule comes after you have slept and walked at altitude. The trail is well worn and the teahouses are simple but warm; what makes it blue rather than green is the 1,100 m climb to Tserko Ri and the long descent days."
+      "The itinerary is deliberately paced. Instead of the common two-night push to Kyanjin, we break the climb at Ghoda Tabela at about 3,000 m, take a full day at Kyanjin for the shorter Kyanjin Ri climb, and only then go for Tserko Ri, so the high day on the schedule comes after you have slept and walked at altitude. The trail is well worn and the teahouses are simple but warm; what makes it moderate rather than easy-going is the 1,100 m climb to Tserko Ri and the long descent days."
     ],
     "highlights": [
       "Forest trail beside the Langtang Khola, with suspension bridges and a chance of langur monkeys",
@@ -114,7 +114,7 @@ export const treks: Trek[] = [
       "International flights and Nepal entry visa",
       "Travel insurance (mandatory) with helicopter evacuation cover up to at least 5,000 m",
       "Hotel nights and most meals in Kathmandu",
-      "Personal gear, sleeping bag hire and laundry",
+      "Personal gear and laundry",
       "Drinks, bottled water, hot showers, battery charging and wifi in teahouses",
       "Tips for guide, porters and driver",
       "Extra costs from landslides, road closures or delays outside our control"
@@ -279,8 +279,8 @@ export const treks: Trek[] = [
   {
     "id": "langtang-gosaikunda-helambu",
     "region": "langtang",
-    "title": "Langtang, Gosaikunda & Helambu Grand Loop",
-    "tagline": "The long way through the region: up the Langtang Valley to Kyanjin Gompa, over to the sacred lakes of Gosaikunda, across Laurebina La (~4,610 m) and down through Hyolmo Helambu to Sundarijal.",
+    "title": "Langtang, Gosaikunda and Helambu",
+    "tagline": "Up the Langtang Valley to Kyanjin Gompa, across to the Gosaikunda lakes, over Laurebina La (4,610 m) and down through the Hyolmo villages of Helambu to Sundarijal.",
     "difficulty": "black",
     "tags": [
       "cultural",
@@ -298,21 +298,21 @@ export const treks: Trek[] = [
     "price": 1890,
     "priceNote": "Estimated 'from' price per person for 2 to 4 trekkers sharing twin rooms. Assumes a private jeep Kathmandu to Syabrubesi and Sundarijal to Kathmandu, one licensed guide, one porter per two trekkers, Langtang National Park entry (about US$25 with VAT), Shivapuri Nagarjun National Park entry, TIMS if it applies, three meals a day and teahouse beds. Hotels in Kathmandu, insurance and tips are extra. Placeholder pricing until the owners confirm it; road and lodge costs after the August 2026 flood may move it.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October and November are the most reliable for clear skies and stable snow conditions on Laurebina La; March to May is warmer, with rhododendrons in bloom in the forest. Avoid the monsoon and the August full-moon pilgrimage crowds at Gosaikunda unless you want the festival.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
-      "This is the full Langtang experience in one journey: a trek up the Langtang Valley to Kyanjin Gompa, a traverse to the holy lakes of Gosaikunda, a crossing of Laurebina La at about 4,610 m, and a long walk out through the Hyolmo villages of Helambu and Shivapuri Nagarjun National Park to Sundarijal on the edge of Kathmandu. Nineteen days and a continuous chain of villages means you cover mountain, lake, forest and ridge-top culture without repeating much ground.",
+      "This trek links the whole region: up the Langtang Valley to Kyanjin Gompa, a traverse to the holy lakes of Gosaikunda, a crossing of Laurebina La at about 4,610 m, and a long walk out through the Hyolmo villages of Helambu and Shivapuri Nagarjun National Park to Sundarijal on the edge of Kathmandu. Nineteen days and a continuous chain of villages means you cover mountain, lake, forest and ridge-top culture without repeating much ground.",
       "The pacing is deliberately slower than the 12 to 14 day versions that circulate online. The first week builds acclimatization in the Langtang Valley, with a short stop at Ghoda Tabela and a full day at Kyanjin. We then come back down to Dhunche, so the second big ascent starts from lower ground, and climb to Gosaikunda in small steps through Deurali, Sing Gompa, Cholangpati and Laurebina Yak, with a full rest day at the lakes. The fast route from Dhunche or Thulo Syabru to Gosaikunda gains well over 1,000 m in a single day, which is why Gosaikunda has a reputation for altitude sickness; we avoid it.",
       "This is the hardest teahouse trek we run in the region. There are 17 walking days, long descents (about 1,000 m or more on several days), a pass crossing in cold, windy conditions and a 4,380 m night at Gosaikunda. Snow can lie on Laurebina La in winter and spring, and the trail has steep drop-offs. You need to be fit and happy with simple lodges, but you do not need technical skills."
     ],
     "highlights": [
       "Langtang Valley to Kyanjin Gompa, with the option of Kyanjin Ri and Tserko Ri",
       "Walking through Langtang village, rebuilt after the 2015 earthquake and avalanche",
-      "A full day at Gosaikunda (~4,380 m), a pilgrimage lake complex sacred to Hindus and Buddhists",
-      "Crossing Laurebina La (~4,610 m) with views of Ganesh Himal and the Langtang Himal",
+      "A full day at Gosaikunda (about 4,380 m), a pilgrimage lake complex sacred to Hindus and Buddhists",
+      "Crossing Laurebina La (about 4,610 m) with views of Ganesh Himal and the Langtang Himal",
       "Hyolmo villages, chortens and forest trails across Helambu",
       "Ridge walk through Shivapuri Nagarjun National Park and out to Sundarijal"
     ],
@@ -352,14 +352,14 @@ export const treks: Trek[] = [
       "International flights and Nepal entry visa",
       "Travel insurance (mandatory) with helicopter evacuation cover up to at least 5,000 m",
       "Hotel nights and most meals in Kathmandu",
-      "Personal gear, sleeping bag hire and laundry",
+      "Personal gear and laundry",
       "Drinks, bottled water, hot showers, battery charging and wifi in teahouses",
       "Tips for guide, porters and driver",
       "Extra costs from landslides, road closures or weather delays outside our control"
     ],
     "fitness": "This is a long, strenuous teahouse trek. You should be able to walk 6 to 8 hours a day with a daypack on consecutive days, handle descents of 1,000 m or more, and cope with cold at 4,000 m plus. Prior multi-day trekking experience is strongly recommended; train with long hikes, hill repeats and back-to-back days for at least three months.",
     "safetyNotes": [
-      "Altitude: Kyanjin Gompa (~3,870 m) and Gosaikunda (~4,380 m) are the main sleeping altitudes, and Laurebina La is ~4,610 m. Gosaikunda has a reputation for altitude sickness because the express itineraries gain more than 1,000 m in a day; this schedule uses small steps, a rest day at the lakes and a descent to Dhunche in the middle. Tell your guide immediately about headache, nausea, unusual tiredness or poor sleep, and be prepared to descend.",
+      "Altitude: Kyanjin Gompa (about 3,870 m) and Gosaikunda (about 4,380 m) are the main sleeping altitudes, and Laurebina La is about 4,610 m. Gosaikunda has a reputation for altitude sickness because the express itineraries gain more than 1,000 m in a day; this schedule uses small steps, a rest day at the lakes and a descent to Dhunche in the middle. Tell your guide immediately about headache, nausea, unusual tiredness or poor sleep, and be prepared to descend.",
       "Laurebina La: the crossing from Gosaikunda to Ghopte is a long day with steep sections, thin air and exposed drops on one side. Snow or ice can be present, especially outside October to November; we start early, and the guide may delay or turn back in poor weather.",
       "Conditions after the August 2026 flood: roads, bridges and Syabrubesi were damaged, while the upper Langtang trail was reported largely intact. We reconfirm road access 48 hours before departure, and the first days may change to a Dhunche or Thulo Syabru start. Further rain can still trigger landslides on the lower trails.",
       "Evacuation: above Syabrubesi and around Gosaikunda the only quick way out is a helicopter, which your travel insurance must cover. Weather can ground helicopters, so descending early is the best safety measure. Mobile signal is patchy in the upper sections."
@@ -618,8 +618,8 @@ export const treks: Trek[] = [
   {
     "id": "langtang-gosaikunda",
     "region": "langtang",
-    "title": "Gosaikunda Lakes Trek",
-    "tagline": "A steady, well-paced walk from Dhunche to the sacred lakes of Gosaikunda (~4,380 m), built around five small altitude steps and a day at the lakes instead of the usual two-day rush.",
+    "title": "Gosaikunda Lakes",
+    "tagline": "From Dhunche to the sacred lakes of Gosaikunda (4,380 m) in five short climbs, with a full day at the lakes.",
     "difficulty": "blue",
     "tags": [
       "pilgrimage",
@@ -636,7 +636,7 @@ export const treks: Trek[] = [
     "price": 990,
     "priceNote": "Estimated 'from' price per person for 2 to 4 trekkers sharing twin rooms. Assumes a private jeep Kathmandu to Dhunche and back, one licensed guide, one porter per two trekkers, Langtang National Park entry (about US$25 with VAT), TIMS if it applies, three meals a day and teahouse beds. Kathmandu hotels, insurance and tips are extra. Placeholder pricing until the owners confirm it.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October and November have the clearest skies; March to May is warmer with rhododendrons in bloom. In August the lakes host the big Janai Purnima pilgrimage and the trail is crowded; in winter the lakes can freeze and the trail is snowy.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -647,7 +647,7 @@ export const treks: Trek[] = [
       "Walking days are short but steep, on stone steps and rocky trail above the tree line, and nights are cold in the lodges. You do not need technical skills, but you do need to be comfortable with steady uphill walking at altitude and simple lodges. You can extend this trek into the longer loop through Helambu, or add a stay in Langtang Valley."
     ],
     "highlights": [
-      "Gosaikunda lake complex (~4,380 m), sacred to Hindus and Buddhists",
+      "Gosaikunda lake complex (about 4,380 m), sacred to Hindus and Buddhists",
       "Slow, five-step ascent from Dhunche with a full day at the lakes",
       "Sing Gompa (Chandanbari) with its small monastery and cheese factory",
       "Laurebina Yak ridge with views of Ganesh Himal and the Langtang range",
@@ -686,14 +686,14 @@ export const treks: Trek[] = [
       "International flights and Nepal entry visa",
       "Travel insurance (mandatory) with helicopter evacuation cover up to at least 5,000 m",
       "Hotel nights and most meals in Kathmandu",
-      "Personal gear, sleeping bag hire and laundry",
+      "Personal gear and laundry",
       "Drinks, bottled water, hot showers, battery charging and wifi in teahouses",
       "Tips for guide, porters and driver",
       "Extra costs from landslides, road closures or delays outside our control"
     ],
     "fitness": "You should be comfortable walking 3 to 6 hours a day on steep, rocky trail with a daypack, including several climbs of 400 to 700 m. Previous altitude experience is helpful but not required. Weekly hikes with elevation gain, plus stair or hill training for 6 to 10 weeks, will help.",
     "safetyNotes": [
-      "Altitude: Gosaikunda (~4,380 m) has a reputation for altitude sickness because the quick versions climb well over 1,000 m in a day from Dhunche. Our schedule keeps sleeping gains to roughly 250 to 480 m above Sing Gompa, plus a day at the lake. The jump from Deurali to Sing Gompa (about 750 m) is the biggest single step; if you feel poorly there, we stop and descend. Never ignore headache, nausea, unusual tiredness or poor sleep.",
+      "Altitude: Gosaikunda (about 4,380 m) has a reputation for altitude sickness because the quick versions climb well over 1,000 m in a day from Dhunche. Our schedule keeps sleeping gains to roughly 250 to 480 m above Sing Gompa, plus a day at the lake. The jump from Deurali to Sing Gompa (about 750 m) is the biggest single step; if you feel poorly there, we stop and descend. Never ignore headache, nausea, unusual tiredness or poor sleep.",
       "Cold and weather: temperatures drop quickly above 3,900 m, mornings can bring snowfall, and wind is common at the lakes. Bring a proper down jacket and warm sleeping system, and expect lodges to be unheated.",
       "Terrain and conditions: the path to the lakes is narrow in places with drop-offs. After the August 2026 flood, roads and bridges in the Trishuli corridor were damaged, with Dhunche reachable by light vehicles in recent reports; we confirm road status 48 hours before departure and may change the start or end point.",
       "Evacuation: there is no road above Deurali, so serious illness means a helicopter evacuation (your insurance must cover it) or a long descent on foot. The lodges on the trail are few, and rooms can run out in peak season, so we book ahead and may carry camping gear as a backup."
@@ -851,7 +851,7 @@ export const treks: Trek[] = [
     "id": "langtang-tamang-heritage",
     "region": "langtang",
     "title": "Tamang Heritage Trail",
-    "tagline": "A low-altitude cultural walk through Tamang villages, hot springs and ridge forest beside the Tibetan border: Gatlang, Tatopani, Thuman and Briddim, with homestays in most of them.",
+    "tagline": "A low-altitude walk through the Tamang villages of Gatlang, Tatopani, Thuman and Briddim near the Tibetan border, staying in homestays most nights.",
     "difficulty": "green",
     "tags": [
       "cultural"
@@ -867,7 +867,7 @@ export const treks: Trek[] = [
     "price": 790,
     "priceNote": "Estimated 'from' price per person for 2 to 4 trekkers sharing twin rooms. Assumes a private jeep Kathmandu to Syabrubesi and back, one licensed guide, one porter per two trekkers, Langtang National Park entry (about US$25 with VAT), TIMS if it applies, three meals a day and homestay or teahouse beds. Kathmandu hotels, insurance and tips are extra. Placeholder pricing until the owners confirm it; availability and cost after the August 2026 flood may change it.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October and November have the clearest views of Langtang, Ganesh Himal and the Sanjen range; March to May brings rhododendrons and warm days. The lower altitude makes this a practical winter trek, though the Nagthali ridge can hold snow.",
     "accommodation": "Homestay + Teahouse",
     "operator": "peakpursuit",
@@ -882,7 +882,7 @@ export const treks: Trek[] = [
       "Hot springs at Tatopani, whose name simply means \"hot water\"",
       "Nagthali ridge viewpoint toward Langtang, Ganesh Himal and the Sanjen range",
       "Gompas, mani walls and terraced fields on the old trade routes to Tibet",
-      "A low-altitude route with no sleeping above ~2,600 m, good for winter or first-time trekkers",
+      "A low-altitude route with no sleeping above about 2,600 m, good for winter or first-time trekkers",
       "Thuman, known for its shamanic traditions, and Briddim, a Tamang village on the Bhote Koshi"
     ],
     "permits": [
@@ -917,7 +917,7 @@ export const treks: Trek[] = [
       "International flights and Nepal entry visa",
       "Travel insurance (mandatory) with emergency evacuation cover",
       "Hotel nights and most meals in Kathmandu",
-      "Personal gear, sleeping bag hire and laundry",
+      "Personal gear and laundry",
       "Drinks, bottled water, hot showers, battery charging and wifi in homestays",
       "Tips for guide, porters and driver",
       "Extra costs from landslides, closed bridges or road delays outside our control"
@@ -952,7 +952,7 @@ export const treks: Trek[] = [
         "distanceKm": "~12 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Homestay, Gatlang",
-        "description": "Leave the roadhead and climb out of the valley via Goljung (about 1,950 m) through forest and terraced fields to Gatlang, a Tamang village at about 2,240 m with a monastery. It is a steady climb of about 750 m in total, and the village feels like a different world from the highway. Spend the evening with your host family."
+        "description": "Leave the roadhead and climb out of the valley via Goljung (about 1,950 m) through forest and terraced fields to Gatlang, a Tamang village at about 2,240 m with a monastery. It is a steady climb of about 750 m in total. Spend the evening with your host family."
       },
       {
         "day": 3,
@@ -1035,8 +1035,8 @@ export const treks: Trek[] = [
   {
     "id": "langtang-ganja-la",
     "region": "langtang",
-    "title": "Ganja La Pass Crossing",
-    "tagline": "A remote, demanding crossing from the Langtang Valley to Helambu over Ganja La (~5,130 m), with four nights of camping, a full support crew and a built-in weather buffer day.",
+    "title": "Ganja La",
+    "tagline": "A remote crossing from the Langtang Valley to Helambu over Ganja La (5,130 m), with four nights of camping, a full crew and a spare day for weather.",
     "difficulty": "double",
     "tags": [
       "pass",
@@ -1054,20 +1054,20 @@ export const treks: Trek[] = [
     "price": 1950,
     "priceNote": "Estimated 'from' price per person for 2 to 4 trekkers. Assumes a private jeep Kathmandu to Syabrubesi and Melamchi Pul back to Kathmandu, a licensed guide with pass experience, one porter per two trekkers, a camp crew (cook and helpers) with tents, kitchen, sleeping mats and a warm sleeping bag for the camping nights, Langtang National Park entry (about US$25 with VAT), TIMS if it applies, and three meals a day. Crampons, harness and other personal technical gear, Kathmandu hotels, insurance and tips are extra. Placeholder pricing until the owners confirm it; fixed ropes, extra porters or horses may cost more.",
     "priceIsEstimate": true,
-    "seasonBadge": "Mar–May / Oct–Nov",
+    "seasonBadge": "Oct–Nov, Apr–May",
     "bestSeasons": "October and November, and March to May, are the best windows. Snow and ice often cover the pass, so conditions matter more than the calendar; avoid the monsoon (June to mid-September) and mid-winter, when heavy snow can close the route.",
     "accommodation": "Teahouse + Camping",
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
       "Ganja La is a high, remote pass at about 5,130 m (sources range from 5,100 to 5,200 m) that connects the Langtang Valley with upper Helambu. It is a serious crossing, not a standard teahouse walk: there are no lodges between Kyanjin Gompa and Tarkeghyang, so you need tents, a cook, a kitchen crew and extra porters for four nights. The pass itself involves a long ascent in the dark, steep ground near the top, snow or ice, and sometimes a short fixed-rope or ladder section.",
-      "We rate it double black for the combination of altitude, cold camping, remoteness and the need to put on crampons and use ropes, not for any technical climbing. It is physically demanding but not a mountaineering ascent. You should have previous multi-day trekking experience at altitude, be comfortable on steep, slippery ground and be able to follow a guide's instructions precisely.",
-      "The itinerary is built around safety margin. The first week is the standard Langtang approach to Kyanjin Gompa, with a stop at Ghoda Tabela at about 3,000 m and two days around Kyanjin for acclimatization climbs. Camping then starts at Ngegang at ~4,200 m, with a full reserve day before the pass so you can acclimatize further or wait out poor weather, then a crossing day, a camp at Keldang, another at Dukpu, and a descent through the Hyolmo villages of Helambu. A licensed guide and a camping crew are required by the nature of the route and by Langtang's guide rules."
+      "We rate it an expedition for the combination of altitude, cold camping, remoteness and the need to put on crampons and use ropes, not for any technical climbing. It is physically demanding but not a mountaineering ascent. You should have previous multi-day trekking experience at altitude, be comfortable on steep, slippery ground and be able to follow a guide's instructions precisely.",
+      "The itinerary is built around safety margin. The first week is the standard Langtang approach to Kyanjin Gompa, with a stop at Ghoda Tabela at about 3,000 m and two days around Kyanjin for acclimatization climbs. Camping then starts at Ngegang at about 4,200 m, with a full reserve day before the pass so you can acclimatize further or wait out poor weather, then a crossing day, a camp at Keldang, another at Dukpu, and a descent through the Hyolmo villages of Helambu. A licensed guide and a camping crew are required by the nature of the route and by Langtang's guide rules."
     ],
     "highlights": [
-      "Crossing Ganja La (~5,130 m), one of the highest passes in the Langtang and Helambu region",
+      "Crossing Ganja La (about 5,130 m), the highest pass on our Langtang treks",
       "Four nights camping in a remote high valley with no villages",
-      "Kyanjin Gompa, Kyanjin Ri (~4,773 m) and Tserko Ri (~4,984 m) for acclimatization",
+      "Kyanjin Gompa, Kyanjin Ri (about 4,773 m) and Tserko Ri (about 4,984 m) for acclimatization",
       "A quiet, rarely visited descent through upper Helambu",
       "Hyolmo villages Tarkeghyang and Shermathang, with monasteries and homestays",
       "A reserve day for weather and acclimatization before the pass"
@@ -1106,14 +1106,14 @@ export const treks: Trek[] = [
       "Travel insurance (mandatory) covering helicopter evacuation up to at least 5,500 m",
       "Personal technical gear such as crampons, harness, helmet and ice axe unless specifically arranged",
       "Hotel nights and most meals in Kathmandu",
-      "Personal gear, sleeping bag hire and laundry",
+      "Personal gear and laundry",
       "Drinks, bottled water, hot showers and battery charging in teahouses",
       "Tips for guide, porters, crew and driver",
       "Extra costs from landslides, closed roads, weather delays or helicopter evacuation"
     ],
     "fitness": "You need good aerobic fitness and prior high-altitude trekking experience, ideally a trek above 4,500 m or a previous pass crossing. Expect days of 6 to 10 hours, cold nights in tents at 4,000 m plus and steep snow or ice near the top. Train for at least three months, with long hikes under load, hill repeats and some practice with crampons if you can.",
     "safetyNotes": [
-      "Altitude: sleeping heights climb to ~3,870 m at Kyanjin and ~4,200 m at Ngegang before the crossing at ~5,130 m, so we use two acclimatization climbs at Kyanjin and a reserve day at camp. Headache, nausea, breathlessness at rest or confusion mean descend, not continue; this route is remote, and descending can take hours.",
+      "Altitude: sleeping heights climb to about 3,870 m at Kyanjin and about 4,200 m at Ngegang before the crossing at about 5,130 m, so we use two acclimatization climbs at Kyanjin and a reserve day at camp. Headache, nausea, breathlessness at rest or confusion mean descend, not continue; this route is remote, and descending can take hours.",
       "The pass: Ganja La is snow or ice covered much of the year, and conditions change daily. The final approach is steep, and a fixed rope or ladder may be used. The guide decides on the day whether to cross, wait or turn back, and you must be ready to start in the dark and move steadily. Crampons, gaiters, warm gloves, a hooded down jacket and a sleeping bag rated to about -20°C are required.",
       "Remoteness: there are no villages, lodges or rescue services between Kyanjin Gompa and Tarkeghyang. Mobile signal is often absent on the camping nights, so we plan for a satellite communicator. Helicopter evacuation is possible only in good weather and must be covered by your insurance.",
       "Conditions after the August 2026 flood: roads and bridges around Syabrubesi were damaged, while the upper Langtang trail was reported largely intact. We confirm road access 48 hours before departure and may change the start to Dhunche or Thulo Syabru. Further rain can still trigger landslides on the lower valley."

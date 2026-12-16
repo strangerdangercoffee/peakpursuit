@@ -210,20 +210,6 @@
 .size-note { font-size: 0.82rem; color: var(--stone); margin-top: 0.5rem; }
 
 /* Gear Rentals */
-.gear-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
-.gear-select-card {
-  border: 2px solid var(--border-dark);
-  border-radius: var(--radius);
-  padding: 1rem;
-  text-align: center;
-  cursor: pointer;
-  transition: all var(--transition);
-}
-.gear-select-card:hover { border-color: var(--amber); }
-.gear-select-card.selected { border-color: var(--amber); background: rgba(232,114,43,0.06); }
-.gear-select-card .icon { font-size: 1.75rem; margin-bottom: 0.4rem; }
-.gear-select-card .name { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.2rem; }
-.gear-select-card .price { font-size: 0.75rem; color: var(--amber); font-weight: 600; }
 
 /* Payment */
 .payment-methods { display: flex; gap: 0.75rem; margin-bottom: 2rem; }
@@ -316,8 +302,7 @@
 @media (max-width: 968px) {
   .booking-layout { grid-template-columns: 1fr; }
   .booking-sidebar { position: static; }
-  .gear-grid { grid-template-columns: repeat(2, 1fr); }
-  .card-row { grid-template-columns: 1fr; }
+    .card-row { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   .step-btn { padding: 0.85rem 1rem; font-size: 0.78rem; }

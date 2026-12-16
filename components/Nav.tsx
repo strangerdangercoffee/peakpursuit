@@ -38,11 +38,6 @@ export default function Nav() {
           </Link>
         </li>
         <li>
-          <Link href="/gear" onClick={close}>
-            Gear Rental
-          </Link>
-        </li>
-        <li>
           <Link href="/about" onClick={close}>
             About
           </Link>

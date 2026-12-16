@@ -10,9 +10,13 @@ import type { Trek } from "@/data/treks/types";
 export function walkHours(duration: string): { lo: number; hi: number } | null {
   let lo = 0;
   let hi = 0;
-  for (const m of duration.matchAll(/(\d+)(?:\s*[–-]\s*(\d+))?\s*hrs?\b/g)) {
-    lo += Number(m[1]);
-    hi += Number(m[2] ?? m[1]);
+  // Drives and flights don't count as walking: "1.5 hrs drive, 2–3 hrs trek" is 2–3.
+  for (const part of duration.split(/,|\+|\bthen\b|\(/)) {
+    if (/\b(drive|jeep|flight|bus)\b/i.test(part)) continue;
+    for (const m of part.matchAll(/(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*hrs?\b/g)) {
+      lo += Number(m[1]);
+      hi += Number(m[2] ?? m[1]);
+    }
   }
   return hi > 0 ? { lo, hi } : null;
 }

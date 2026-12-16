@@ -23,15 +23,6 @@ interface Trek {
   diff: string;
 }
 
-interface GearItem {
-  id: string;
-  name: string;
-  icon: IconName;
-  priceLabel: string;
-  temp: number;
-  perDay: number;
-}
-
 // ── Static data ──
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -63,29 +54,6 @@ const CUSTOM_TREK: Trek = {
   price: 0, img: "/images/landing.JPG", diff: "Custom",
 };
 
-// Gear catalogue
-const GEAR_ITEMS: GearItem[] = [
-  { id: "boots", name: "Trekking Boots", icon: "boots", priceLabel: "$4/day", temp: 0, perDay: 4 },
-  { id: "pack", name: "Trekking Pack", icon: "pack", priceLabel: "$3/day", temp: 0, perDay: 3 },
-  { id: "glasses", name: "Glacier Glasses", icon: "glasses", priceLabel: "$1.50/day", temp: 0, perDay: 1.5 },
-  { id: "crampons", name: "Crampons", icon: "crampons", priceLabel: "$2/day", temp: 0, perDay: 2 },
-  { id: "ice-axe", name: "Ice Axe", icon: "iceaxe", priceLabel: "$2/day", temp: 0, perDay: 2 },
-  { id: "harness", name: "Climbing Harness", icon: "climber", priceLabel: "$1.50/day", temp: 0, perDay: 1.5 },
-];
-
-// Gear display names used in the summary line
-const GEAR_NAMES: Record<string, string> = {
-  "sleeping-bag": "Sleeping Bag",
-  "down-jacket": "Down Jacket",
-  "boots": "Trekking Boots",
-  "pack": "Trekking Pack",
-  "poles": "Trekking Poles",
-  "glasses": "Glacier Glasses",
-  "crampons": "Crampons",
-  "ice-axe": "Ice Axe",
-  "harness": "Climbing Harness",
-};
-
 // Resolve a trek id (?trek= deep-link or picker) to booking details.
 function resolveTrek(id: string | null): Trek | null {
   if (!id) return null;
@@ -104,7 +72,6 @@ const DRAFT_KEY = "pp-booking-draft";
 interface BookingDraft {
   date: string | null;
   groupSize: number;
-  selectedGear: string[];
   privateGuide: boolean;
   addons?: string[];
   firstName: string;
@@ -146,7 +113,6 @@ function BookInner() {
   const [trek, setTrek] = useState<Trek>(initialTrek);
   const [date, setDate] = useState<string | null>(null);
   const [groupSize, setGroupSize] = useState(2);
-  const [selectedGear, setSelectedGear] = useState<string[]>([]);
   const [currentStep, setCurrentStep] = useState<number>(initialStep);
   const [trekRegion, setTrekRegion] = useState<string>("all");
 
@@ -203,10 +169,6 @@ function BookInner() {
         weekday: "short", year: "numeric", month: "short", day: "numeric",
       })
     : "— Select date";
-
-  const summaryGearLabel = selectedGear.length
-    ? selectedGear.map((id) => GEAR_NAMES[id]).join(", ")
-    : "None selected";
 
   const summarySizeLabel = `${groupSize} person${groupSize > 1 ? "s" : ""}`;
 
@@ -290,12 +252,6 @@ function BookInner() {
     setGroupSize((s) => Math.max(1, Math.min(MAX_GROUP_SIZE, s + delta)));
   }
 
-  function toggleGear(id: string) {
-    setSelectedGear((prev) =>
-      prev.includes(id) ? prev.filter((g) => g !== id) : [...prev, id]
-    );
-  }
-
   // ── Steps ──
   function nextStep(num: number) {
     setCurrentStep(num);
@@ -326,7 +282,7 @@ function BookInner() {
   // ── Payment ──
   function saveDraft() {
     const draft: BookingDraft = {
-      date, groupSize, selectedGear, privateGuide, addons, firstName, lastName, email, phone,
+      date, groupSize, privateGuide, addons, firstName, lastName, email, phone,
       nationality, experience, medical, insurance, specialReqs, termsChecked, payMethod, referralCode,
     };
     try {
@@ -349,7 +305,6 @@ function BookInner() {
         setCalMonth(Number(d.date.slice(5, 7)) - 1);
       }
       if (typeof d.groupSize === "number") setGroupSize(d.groupSize);
-      if (Array.isArray(d.selectedGear)) setSelectedGear(d.selectedGear);
       if (typeof d.privateGuide === "boolean") setPrivateGuide(d.privateGuide);
       if (Array.isArray(d.addons)) setAddons(d.addons.filter((x): x is string => typeof x === "string"));
       setFirstName(d.firstName ?? "");
@@ -609,17 +564,17 @@ function BookInner() {
                 <div className="info-box-title"><Icon name="mountain" /> Best Times to Trek the Khumbu</div>
                 <strong>Autumn (Oct–Nov):</strong> Crystal-clear skies, stable weather, crisp air — the most popular season.<br />
                 <strong>Spring (Mar–May):</strong> Rhododendrons blooming, slightly warmer, also excellent — Everest climbing season.<br />
-                <strong>Winter (Dec–Feb):</strong> Fewer trekkers, cold (-20°C possible), some high passes closed. EBC still possible.<br />
+                <strong>Winter (Dec–Feb):</strong> Fewer trekkers, cold (-20°C possible), some high passes closed. Everest Base Camp still possible.<br />
                 <strong>Monsoon (Jun–Sep):</strong> Lush greenery, dramatic skies, significant rain. Possible but requires flexibility.
               </div>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <button className="btn btn-dark" onClick={() => nextStep(1)} type="button">← Back</button>
-              <button className="btn btn-primary btn-lg" onClick={() => nextStep(3)} type="button">Group &amp; Gear →</button>
+              <button className="btn btn-primary btn-lg" onClick={() => nextStep(3)} type="button">Group &amp; Upgrades →</button>
             </div>
           </div>
 
-          {/* ── STEP 3: Group & Gear ── */}
+          {/* ── STEP 3: Group & Upgrades ── */}
           <div className={`booking-step${currentStep === 3 ? " active" : ""}`} id="step3">
             <div className="step-card">
               <h2 className="step-title">Group Size</h2>
@@ -676,42 +631,6 @@ function BookInner() {
               </div>
             )}
 
-            <div className="step-card">
-              <h2 className="step-title">
-                Gear Rental{" "}
-                <span style={{ fontSize: "0.85rem", fontWeight: 500, color: "var(--stone)" }}>(Optional — Add to Your Booking)</span>
-              </h2>
-              <p className="step-subtitle">
-                A heavy-weight down jacket, sleeping bag, duffel bag, trekking poles and microspikes are included free on every trek.
-                If you need anything else, rent it here: pick up in Kathmandu and return it after your trek.
-              </p>
-              <div className="gear-grid" id="gearGrid">
-                {GEAR_ITEMS.map((g) => (
-                  <div
-                    key={g.id}
-                    className={`gear-select-card${selectedGear.includes(g.id) ? " selected" : ""}`}
-                    onClick={() => toggleGear(g.id)}
-                  >
-                    <div className="icon"><Icon name={g.icon} /></div>
-                    <div className="name">
-                      {g.id === "sleeping-bag"
-                        ? "Sleeping Bag (-15°C)"
-                        : g.id === "pack"
-                        ? "Trekking Pack (35L)"
-                        : g.id === "poles"
-                        ? "Trekking Poles (pair)"
-                        : g.id === "crampons"
-                        ? "Crampons (12-pt)"
-                        : g.name}
-                    </div>
-                    <div className="price">{g.priceLabel}</div>
-                  </div>
-                ))}
-              </div>
-              <p style={{ fontSize: "0.8rem", color: "var(--stone)", marginTop: "1rem" }}>
-                * Gear rental is charged per person, per day of the full trek. Exact amounts confirmed in your booking confirmation email.
-              </p>
-            </div>
 
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <button className="btn btn-dark" onClick={() => nextStep(2)} type="button">← Back</button>
@@ -946,10 +865,6 @@ function BookInner() {
               <div className="summary-row">
                 <span className="summary-label">Group Size</span>
                 <span className="summary-val" id="summarySize">{summarySizeLabel}</span>
-              </div>
-              <div className="summary-row">
-                <span className="summary-label">Gear Rental</span>
-                <span className="summary-val" id="summaryGear">{summaryGearLabel}</span>
               </div>
               <div className="summary-row">
                 <span className="summary-label">Price per person</span>
