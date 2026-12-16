@@ -1,0 +1,34 @@
+/* Flat "where the regions are" map on /treks. Region pins tick the Region filter. */
+.rom { margin: 0 0 1.5rem; }
+.rom-frame { position: relative; height: 360px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-dark); background: #C9D7C2; }
+.rom-map { position: absolute; inset: 0; }
+.rom-cover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--stone-dark); font-weight: 600; font-size: 0.92rem; }
+.rom-layer { position: absolute; inset: 0; pointer-events: none; }
+.rom-place, .rom-pin { position: absolute; left: 0; top: 0; }
+.rom-place > span { display: block; transform: translate(-50%, -50%); white-space: nowrap; }
+.rom-country > span { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(31, 66, 104, 0.55); }
+/* Kathmandu: dot on the point, name to its left (the Everest label sits to the right). */
+.rom-city > span { transform: translate(calc(-100% + 6px), -50%); padding-right: 14px; font-size: 0.8rem; font-weight: 600; color: var(--stone-dark); background: radial-gradient(circle at calc(100% - 5px) 50%, var(--stone-dark) 3.5px, transparent 4px); }
+.rom-pin { pointer-events: auto; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem 0.2rem 0.2rem; border: 1.5px solid rgba(16, 53, 90, 0.25); border-radius: 999px; background: rgba(255, 255, 255, 0.95); color: var(--navy); font: inherit; font-size: 0.82rem; font-weight: 700; white-space: nowrap; cursor: pointer; translate: -0.95rem -50%; box-shadow: 0 2px 8px rgba(16, 53, 90, 0.18); }
+.rom-pin:hover { border-color: var(--navy); z-index: 2; }
+.rom-pin-left { flex-direction: row-reverse; padding: 0.2rem 0.2rem 0.2rem 0.6rem; translate: calc(-100% + 0.95rem) -50%; }
+.rom-pin:focus-visible { outline: 3px solid var(--amber-light); outline-offset: 2px; }
+.rom-dot { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45rem; height: 1.45rem; padding: 0 0.3rem; border-radius: 999px; background: var(--cream); font-size: 0.75rem; }
+.rom-pin.is-on { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.rom-pin.is-on .rom-dot { background: var(--amber-light); color: #10355A; }
+.rom-pin.is-empty { opacity: 0.5; }
+/* Region names as buttons: only shown on phones, where the map is too narrow for labels. */
+.rom-list { display: none; list-style: none; margin: 0.6rem 0 0; padding: 0; flex-wrap: wrap; gap: 0.4rem; }
+.rom-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.7rem; border: 1px solid #C5D7E8; border-radius: 999px; background: var(--white); color: var(--navy); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.rom-chip span { font-size: 0.78rem; color: var(--stone); }
+.rom-chip.is-on { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.rom-chip.is-on span { color: var(--amber-light); }
+.rom-chip:disabled { opacity: 0.45; cursor: default; }
+.rom-chip:focus-visible { outline: 3px solid var(--amber-light); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .rom-frame { height: 240px; }
+  .rom-list { display: flex; }
+  .rom-name, .rom-place { display: none; }
+  .rom-pin, .rom-pin-left { padding: 0; translate: -50% -50%; flex-direction: row; }
+  .rom-dot { min-width: 1.5rem; height: 1.5rem; font-size: 0.72rem; background: var(--white); }
+}

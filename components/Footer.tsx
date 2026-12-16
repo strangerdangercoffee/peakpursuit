@@ -1,5 +1,21 @@
 import Link from "next/link";
+import { GOOGLE_REVIEWS_URL } from "@/lib/contact";
 import Logo from "@/components/Logo";
+import { ALL_TREKS } from "@/data/treks";
+import { trekHref } from "@/lib/treks";
+
+const FOOTER_TREKS: [string, string][] = [
+  ["ebc", "Everest Base Camp"],
+  ["3passes", "Three High Passes"],
+  ["amadablam", "Ama Dablam BC"],
+  ["gokyo", "Gokyo Lakes & Ri"],
+  ["lobuche", "Lobuche Peak"],
+];
+/** A trek's own page once it has one, otherwise its card on /treks. */
+const hrefFor = (id: string) => {
+  const t = ALL_TREKS.find((x) => x.id === id);
+  return t ? trekHref(t) : `/treks?trek=${id}`;
+};
 
 export default function Footer() {
   return (
@@ -46,21 +62,19 @@ export default function Footer() {
           <div>
             <div className="footer-heading">Treks</div>
             <ul className="footer-links">
-              <li><Link href="/treks?trek=ebc">Everest Base Camp</Link></li>
-              <li><Link href="/treks?trek=3passes">Three High Passes</Link></li>
-              <li><Link href="/treks?trek=amadablam">Ama Dablam BC</Link></li>
-              <li><Link href="/treks?trek=gokyo">Gokyo Lakes &amp; Ri</Link></li>
-              <li><Link href="/treks?trek=lobuche">Lobuche Peak</Link></li>
+              {FOOTER_TREKS.map(([id, label]) => (
+                <li key={id}><Link href={hrefFor(id)}>{label}</Link></li>
+              ))}
               <li><Link href="/treks">View All Treks →</Link></li>
             </ul>
           </div>
           <div>
             <div className="footer-heading">Company</div>
             <ul className="footer-links">
-              <li><Link href="/#about">About the Guide</Link></li>
+              <li><Link href="/about">About Us</Link></li>
               <li><Link href="/prepare">Prepare for Your Trek</Link></li>
               <li><Link href="/gear">Gear Rental</Link></li>
-              <li><Link href="/#testimonials">Client Stories</Link></li>
+              <li><a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">Google reviews</a></li>
               <li><Link href="/admin">Guide Portal</Link></li>
             </ul>
           </div>
@@ -68,7 +82,7 @@ export default function Footer() {
             <div className="footer-heading">Contact &amp; Book</div>
             <ul className="footer-links" style={{ marginBottom: "1.5rem" }}>
               <li><a href="mailto:namaste@peakpursuit.com">namaste@peakpursuit.com</a></li>
-              <li><a href="tel:+9779841000000">+977 984-100-0000</a></li>
+              <li><a href="tel:+9779851173143">+977 985-1173143</a></li>
               <li><a href="#">Thamel, Kathmandu, Nepal</a></li>
             </ul>
             <Link
@@ -79,7 +93,7 @@ export default function Footer() {
               Book a Trek
             </Link>
             <a
-              href="https://wa.me/9779841000000"
+              href="https://wa.me/9779851173143"
               className="btn btn-outline-amber"
               style={{ width: "100%", justifyContent: "center" }}
             >
@@ -93,9 +107,9 @@ export default function Footer() {
         <div className="footer-bottom">
           <span>© 2026 Peak Pursuit Trekking · Kathmandu, Nepal</span>
           <span style={{ display: "flex", gap: "1.5rem" }}>
-            <a href="#" style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.82rem" }}>Privacy Policy</a>
-            <a href="#" style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.82rem" }}>Terms</a>
-            <a href="#" style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.82rem" }}>Cancellation</a>
+            <a href="#" style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.82rem" }}>Privacy Policy</a>
+            <a href="#" style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.82rem" }}>Terms</a>
+            <a href="#" style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.82rem" }}>Cancellation</a>
           </span>
         </div>
       </div>

@@ -11,6 +11,10 @@ export interface TrekImage {
   credit: string | null;
   license: string | null;
   sourceUrl: string | null;
+  /** Focus point when the image is cropped (CSS object-position), e.g. "center 15%". */
+  position?: string;
+  /** Short caption shown under the photo. The alt text describes the image for screen readers. */
+  caption?: string;
 }
 
 export interface Region {

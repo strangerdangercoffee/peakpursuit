@@ -1,0 +1,15 @@
+/* Background video for page heroes (see HeroVideo.tsx). */
+.hv-poster, .hv-video { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hv-poster { background-size: cover; background-position: center; }
+.hv-video { object-fit: cover; }
+.hv-toggle { position: absolute; right: 1.5rem; bottom: 1.5rem; z-index: 3; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); background: rgba(16,53,90,0.55); border: 1px solid rgba(255,255,255,0.45); backdrop-filter: blur(6px); cursor: pointer; }
+.hv-toggle:hover { background: rgba(16,53,90,0.8); }
+.hv-toggle:focus-visible { outline: 3px solid var(--amber-light); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .hv-video, .hv-toggle { display: none; } }
+
+/* Any hero that holds a HeroVideo: add class "has-hero-video". The gradient sits above the video, the text above both,
+   and the top edge is darkened so the menu stays readable over bright footage. */
+.has-hero-video { overflow: hidden; background-image: none !important; }
+.has-hero-video::after { z-index: 1; }
+.has-hero-video::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px; z-index: 1; background: linear-gradient(to bottom, rgba(7,21,38,0.6), transparent); pointer-events: none; }
+.has-hero-video > :not(.hv-poster):not(.hv-video):not(.hv-toggle) { position: relative; z-index: 2; }

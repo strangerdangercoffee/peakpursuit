@@ -16,7 +16,7 @@ export const BANK_DISCOUNT_RATE = 0.03;
 
 export const PRIVATE_GUIDE_PER_PERSON = 200;
 export const MIN_GROUP_SIZE = 1;
-export const MAX_GROUP_SIZE = 8;
+export const MAX_GROUP_SIZE = 12;
 
 export type PayMethod = "card" | "bank";
 
@@ -28,6 +28,8 @@ export interface QuoteInput {
   groupSize: number;
   privateGuide: boolean;
   method: PayMethod;
+  /** Whole-dollar cost per person of the chosen upgrades (see data/addons.ts). */
+  addonsPerPerson?: number;
 }
 
 export interface Quote {
@@ -43,8 +45,8 @@ export interface Quote {
   balanceCents: number;
 }
 
-export function quote({ pricePerPerson, groupSize, privateGuide, method }: QuoteInput): Quote {
-  const perPersonCents = Math.round((pricePerPerson + (privateGuide ? PRIVATE_GUIDE_PER_PERSON : 0)) * 100);
+export function quote({ pricePerPerson, groupSize, privateGuide, method, addonsPerPerson = 0 }: QuoteInput): Quote {
+  const perPersonCents = Math.round((pricePerPerson + (privateGuide ? PRIVATE_GUIDE_PER_PERSON : 0) + addonsPerPerson) * 100);
   const totalCents = perPersonCents * groupSize;
   const depositListCents = Math.round(totalCents * DEPOSIT_RATE);
   const depositBankCents = Math.round(depositListCents * (1 - BANK_DISCOUNT_RATE));

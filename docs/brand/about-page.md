@@ -1,5 +1,7 @@
 # About page: content components
 
+> **Update (Dec 2026):** the first version of the page is built at `/about`. Raj's surname is Karki.
+>
 > **Not final copy.** This is a list of the pieces the About page should include, with the
 > facts we've gathered so far and some rough sample wording to show the tone. The real page
 > still needs to be written, laid out and checked with Raj. Items in [square brackets] are
@@ -58,7 +60,7 @@ small things looked after.
 **Purpose:** Introduce the founder as a real person guests will trek with.
 
 **Facts to include**
-- Rajendra "Raj" [surname], founder and lead guide.
+- Rajendra "Raj" Karki, founder, managing director and lead guide. Born in Solukhumbu.
 - Started as a porter and worked his way up to lead guide.
 - Has trained other guides.
 - Speaks Nepali, Hindi, English and French.

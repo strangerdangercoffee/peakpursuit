@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { getTrek } from "@/lib/treks";
 import { MAX_GROUP_SIZE, MIN_GROUP_SIZE, formatUsd, isPayMethod, quote, DEPOSIT_RATE } from "@/lib/pricing";
 import { getStripe, siteUrl, stripeConfigured } from "@/lib/stripe";
+import { addonsPerPerson } from "@/data/addons";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -43,6 +44,10 @@ export async function POST(req: Request) {
   if (!isPayMethod(body.method)) return fail("Choose card or bank payment.");
   const method = body.method;
   const privateGuide = body.privateGuide === true;
+  // Upgrades: only ids offered for this trek count; prices come from data/addons.ts.
+  const requested = Array.isArray(body.addons) ? body.addons.filter((a): a is string => typeof a === "string").slice(0, 10) : [];
+  const addons = addonsPerPerson(trek, requested);
+  const addonsPP = addons.reduce((n, a) => n + a.perPerson, 0);
 
   const c = (typeof body.contact === "object" && body.contact ? body.contact : {}) as Record<string, unknown>;
   const firstName = text(c.firstName, 80);
@@ -51,7 +56,7 @@ export async function POST(req: Request) {
   if (!firstName || !lastName) return fail("Please enter your name.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please enter a valid email address.");
 
-  const q = quote({ pricePerPerson: trek.price, groupSize, privateGuide, method });
+  const q = quote({ pricePerPerson: trek.price, groupSize, privateGuide, method, addonsPerPerson: addonsPP });
 
   // Stripe metadata: strings only, ≤500 chars each. Deliberately leaves out the
   // medical-conditions field — health details shouldn't sit in the payment dashboard.
@@ -61,6 +66,7 @@ export async function POST(req: Request) {
     start_date: startDate,
     group_size: String(groupSize),
     private_guide: String(privateGuide),
+    upgrades: addons.map((a) => `${a.name} ($${a.perPerson}pp)`).join(", ").slice(0, 450) || "none",
     pay_method: method,
     total_cents: String(q.totalCents),
     deposit_list_cents: String(q.depositListCents),

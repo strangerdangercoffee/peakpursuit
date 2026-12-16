@@ -176,7 +176,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Tikhedhunga to Ghorepani via Ulleri",
+        "title": "Tikhedhunga to Ghorepani via Ulleri",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -198,7 +198,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tadapani to Ghandruk, then jeep to Pokhara",
+        "title": "Tadapani to Ghandruk, then jeep to Pokhara",
         "sleepAlt": 820,
         "activity": "Trek",
         "duration": "3–4 hrs trek, 2–3 hrs drive",
@@ -257,7 +257,7 @@ export const treks: Trek[] = [
     ],
     "highlights": [
       "A rare ridge-top trail with views of Machhapuchhre, Annapurna South and Hiunchuli",
-      "Rhododendron and oak forest, with colour in spring",
+      "Rhododendron and oak forest, with color in spring",
       "Mardi Himal Upper Viewpoint at about 4,200 m, with a panorama over the Sanctuary",
       "Quiet lodges and a trail that sees far fewer trekkers than ABC",
       "A paced itinerary with graded nights at 3,000 m, 3,250 m and 3,550 m",
@@ -352,7 +352,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Pritam Deurali to Forest Camp",
+        "title": "Pritam Deurali to Forest Camp",
         "sleepAlt": 2550,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -363,18 +363,18 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Forest Camp to Low Camp",
+        "title": "Forest Camp to Low Camp",
         "sleepAlt": 3000,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Lodge, Low Camp",
-        "description": "The forest thins and views of Machhapuchhre and Annapurna South open up as you climb steadily to Low Camp, at around 3,000 m (sources give figures from about 2,970 m to 3,150 m). We keep this a short day on purpose. You have time to rest, sip fluids and watch the clouds move over the ridge, which is the best acclimatisation you can do."
+        "description": "The forest thins and views of Machhapuchhre and Annapurna South open up as you climb steadily to Low Camp, at around 3,000 m (sources give figures from about 2,970 m to 3,150 m). We keep this a short day on purpose. You have time to rest, sip fluids and watch the clouds move over the ridge, which is the best acclimatization you can do."
       },
       {
         "day": 5,
-        "title": "Trek from Low Camp to Badal Danda",
+        "title": "Low Camp to Badal Danda",
         "sleepAlt": 3250,
         "activity": "Trek",
         "duration": "2–3 hrs trek",
@@ -385,7 +385,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Badal Danda to High Camp",
+        "title": "Badal Danda to High Camp",
         "sleepAlt": 3550,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -407,7 +407,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Low Camp to Siding, then drive to Pokhara",
+        "title": "Low Camp to Siding, then drive to Pokhara",
         "sleepAlt": 820,
         "activity": "Trek",
         "duration": "5–6 hrs trek, 1.5–2 hrs drive",
@@ -568,7 +568,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Ghandruk to Tadapani",
+        "title": "Ghandruk to Tadapani",
         "sleepAlt": 2610,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -579,7 +579,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Tadapani to Dobato",
+        "title": "Tadapani to Dobato",
         "sleepAlt": 3350,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -608,11 +608,11 @@ export const treks: Trek[] = [
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Community lodge, Khopra Danda",
-        "description": "An early start takes you up and across the high ground to Khayer Lake (about 4,600 m; sources give figures between roughly 4,500 and 4,830 m), a small lake with a shrine to the local Magar deity. The route climbs 900 m and is long, so it is optional; we only go in stable weather and you can stay at the lodge for a rest day instead. Climbing high and sleeping back at Khopra is also good acclimatisation. Return to the lodge in the afternoon."
+        "description": "An early start takes you up and across the high ground to Khayer Lake (about 4,600 m; sources give figures between roughly 4,500 and 4,830 m), a small lake with a shrine to the local Magar deity. The route climbs 900 m and is long, so it is optional; we only go in stable weather and you can stay at the lodge for a rest day instead. Climbing high and sleeping back at Khopra is also good acclimatization. Return to the lodge in the afternoon."
       },
       {
         "day": 7,
-        "title": "Trek from Khopra Danda to Swanta",
+        "title": "Khopra Danda to Swanta",
         "sleepAlt": 2200,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -623,7 +623,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Swanta to Ghorepani",
+        "title": "Swanta to Ghorepani",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "4–6 hrs trek",
@@ -684,13 +684,13 @@ export const treks: Trek[] = [
     "priceNote": "Estimated per-person price for a group of two or more sharing twin rooms. Assumes a trekking guide, one porter for every two trekkers, ACAP permit, Kathmandu–Pokhara and trailhead transport, one hotel night in Pokhara, teahouse rooms and three meals a day on the trail. Nepal visa, travel insurance, Kathmandu hotel nights and personal spending are not included. Price is a placeholder until the owners confirm it.",
     "priceIsEstimate": true,
     "seasonBadge": "Mar–May / Oct–Nov",
-    "bestSeasons": "March to May for warmer days and rhododendron colour, and October to November for the clearest air. The Sanctuary is cold and avalanche-prone in winter and early spring, and rainy and leechy in the monsoon.",
+    "bestSeasons": "March to May for warmer days and rhododendron color, and October to November for the clearest air. The Sanctuary is cold and avalanche-prone in winter and early spring, and rainy and leechy in the monsoon.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
       "Annapurna Base Camp (ABC) sits at about 4,130 m inside a ring of peaks, with Annapurna I, Annapurna South, Hiunchuli, Gangapurna and Machhapuchhre all within view. The route starts in the Gurung villages of Ghandruk and Chomrong, then enters the Modi Khola gorge, passing through bamboo, rhododendron and oak forest before the valley opens into the glacial basin of the Sanctuary.",
-      "We take a slower schedule than many one-week versions. Nights at about 2,900 m, 3,230 m, 3,700 m and 4,130 m, an acclimatisation day at Deurali and a night at Machhapuchhre Base Camp (MBC) mean the final climb is a short morning walk instead of a push. On the way down you pass Chomrong again and finish at Jhinu Danda, where the natural hot springs by the river are a reward for the long steps.",
+      "We take a slower schedule than many one-week versions. Nights at about 2,900 m, 3,230 m, 3,700 m and 4,130 m, an acclimatization day at Deurali and a night at Machhapuchhre Base Camp (MBC) mean the final climb is a short morning walk instead of a push. On the way down you pass Chomrong again and finish at Jhinu Danda, where the natural hot springs by the river are a reward for the long steps.",
       "This trek suits fit first-time Himalayan trekkers who are comfortable with long days on stairs. Stone steps are plentiful, climbs and descents are steep, and the weather at the top is cold, but nothing is technical."
     ],
     "highlights": [
@@ -699,7 +699,7 @@ export const treks: Trek[] = [
       "Gurung villages of Ghandruk and Chomrong, with their stone stairs and tea terraces",
       "Bamboo and rhododendron forest in the Modi Khola gorge",
       "Hot springs at Jhinu Danda on the return",
-      "A graded itinerary with an acclimatisation day at Deurali"
+      "A graded itinerary with an acclimatization day at Deurali"
     ],
     "permits": [
       {
@@ -790,7 +790,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Ghandruk to Chomrong",
+        "title": "Ghandruk to Chomrong",
         "sleepAlt": 2170,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -801,7 +801,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Chomrong to Himalaya via Bamboo",
+        "title": "Chomrong to Himalaya via Bamboo",
         "sleepAlt": 2900,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -812,7 +812,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Himalaya to Deurali",
+        "title": "Himalaya to Deurali",
         "sleepAlt": 3230,
         "activity": "Trek",
         "duration": "2–3 hrs trek",
@@ -834,7 +834,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Deurali to Machhapuchhre Base Camp",
+        "title": "Deurali to Machhapuchhre Base Camp",
         "sleepAlt": 3700,
         "activity": "Trek",
         "duration": "2–3 hrs trek",
@@ -845,7 +845,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from MBC to Annapurna Base Camp",
+        "title": "MBC to Annapurna Base Camp",
         "sleepAlt": 4130,
         "activity": "Trek",
         "duration": "2–3 hrs trek",
@@ -867,7 +867,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Bamboo to Jhinu Danda",
+        "title": "Bamboo to Jhinu Danda",
         "sleepAlt": 1780,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -937,12 +937,12 @@ export const treks: Trek[] = [
     "overview": [
       "The Annapurna Circuit crosses the heart of the range, starting in the green, monsoon-fed Marsyangdi valley and climbing for days through pine, apple orchards and Buddhist villages to the high, dry country around Manang. It then goes over Thorong La, at 5,416 m the high point, and drops into the Kali Gandaki valley and the pilgrimage temple at Muktinath. It is a big step up from Poon Hill or ABC, and the pass day is long, cold and tiring.",
       "Roads have changed the route. A jeep road now follows much of the Marsyangdi valley as far as the Manang area and most of the Kali Gandaki below Muktinath, but the sections over Thorong La and between Manang and Muktinath are still on foot. We use the road for the long first leg to Jagat and the final leg from Jomsom, and between them we follow footpaths and the NATT-marked alternatives, including the high route through Ghyaru and Ngawal rather than the lower road above Pisang. The road and trail situation changes from season to season, so your guide checks locally and may use a jeep for a short stretch if the path is damaged or covered in dust.",
-      "The schedule is built around acclimatisation: two nights in Manang, a spare night at Yak Kharka that doubles as a weather buffer for the pass, and an overnight at Thorong Phedi rather than a higher night at High Camp. This is a serious high-altitude trek for fit walkers; you need warm clothing, determination and time for the mountain."
+      "The schedule is built around acclimatization: two nights in Manang, a spare night at Yak Kharka that doubles as a weather buffer for the pass, and an overnight at Thorong Phedi rather than a higher night at High Camp. This is a serious high-altitude trek for fit walkers; you need warm clothing, determination and time for the mountain."
     ],
     "highlights": [
       "Thorong La (5,416 m), one of the world's highest trekking passes",
       "The high route through Ghyaru and Ngawal, with views across to Annapurna II and III",
-      "Manang, a Tibetan-influenced village below Gangapurna, with an acclimatisation day",
+      "Manang, a Tibetan-influenced village below Gangapurna, with an acclimatization day",
       "Muktinath, a temple complex sacred to both Hindus and Buddhists",
       "A built-in weather reserve day before the pass",
       "A route planned to stay on footpaths and away from jeep dust where possible"
@@ -1025,7 +1025,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Jagat to Dharapani",
+        "title": "Jagat to Dharapani",
         "sleepAlt": 1860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1036,7 +1036,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Dharapani to Chame",
+        "title": "Dharapani to Chame",
         "sleepAlt": 2670,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1047,7 +1047,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Chame to Lower Pisang",
+        "title": "Chame to Lower Pisang",
         "sleepAlt": 3190,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1058,7 +1058,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Lower Pisang to Ngawal via Ghyaru",
+        "title": "Lower Pisang to Ngawal via Ghyaru",
         "sleepAlt": 3660,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1069,7 +1069,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Ngawal to Manang via Braga",
+        "title": "Ngawal to Manang via Braga",
         "sleepAlt": 3540,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -1091,7 +1091,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Manang to Yak Kharka",
+        "title": "Manang to Yak Kharka",
         "sleepAlt": 4020,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -1109,11 +1109,11 @@ export const treks: Trek[] = [
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Lodge, Yak Kharka",
-        "description": "This is the built-in buffer for Thorong La. If the forecast looks good, we use it for acclimatisation, with a gentle walk up the ridge toward Ledar and back to sleep at the same altitude; if it looks bad, we wait for the weather. A second night at about 4,000 m is excellent preparation for the 5,416 m pass."
+        "description": "This is the built-in buffer for Thorong La. If the forecast looks good, we use it for acclimatization, with a gentle walk up the ridge toward Ledar and back to sleep at the same altitude; if it looks bad, we wait for the weather. A second night at about 4,000 m is excellent preparation for the 5,416 m pass."
       },
       {
         "day": 10,
-        "title": "Trek from Yak Kharka to Thorong Phedi",
+        "title": "Yak Kharka to Thorong Phedi",
         "sleepAlt": 4450,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -1213,7 +1213,7 @@ export const treks: Trek[] = [
       "The quiet side valley through Khangsar and Tilicho Base Camp",
       "Thorong La (5,416 m) and the Muktinath pilgrimage temples",
       "Ghyaru and Ngawal high route above Pisang",
-      "An acclimatisation day in Manang, a climb-high lake day and a reserve day before the pass",
+      "An acclimatization day in Manang, a climb-high lake day and a reserve day before the pass",
       "Descent through the Kali Gandaki valley to Jomsom"
     ],
     "permits": [
@@ -1294,7 +1294,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Jagat to Dharapani",
+        "title": "Jagat to Dharapani",
         "sleepAlt": 1860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1305,7 +1305,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Dharapani to Chame",
+        "title": "Dharapani to Chame",
         "sleepAlt": 2670,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1316,7 +1316,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Chame to Lower Pisang",
+        "title": "Chame to Lower Pisang",
         "sleepAlt": 3190,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1327,7 +1327,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Lower Pisang to Manang via Ghyaru and Ngawal",
+        "title": "Lower Pisang to Manang via Ghyaru and Ngawal",
         "sleepAlt": 3540,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1349,7 +1349,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Manang to Khangsar",
+        "title": "Manang to Khangsar",
         "sleepAlt": 3700,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -1360,7 +1360,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Khangsar to Tilicho Base Camp",
+        "title": "Khangsar to Tilicho Base Camp",
         "sleepAlt": 4150,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1378,11 +1378,11 @@ export const treks: Trek[] = [
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Lodge, Tilicho Base Camp",
-        "description": "Start early for the long, steady climb to Tilicho Lake (4,919 m) on a rocky path, reaching the shore in about three to four hours. The lake is huge, a frozen or turquoise sheet in a bowl of high peaks, and there is no settlement at the shore. Wind rises quickly, so we start early and head down by early afternoon; sleeping back at the base camp is good acclimatisation."
+        "description": "Start early for the long, steady climb to Tilicho Lake (4,919 m) on a rocky path, reaching the shore in about three to four hours. The lake is huge, a frozen or turquoise sheet in a bowl of high peaks, and there is no settlement at the shore. Wind rises quickly, so we start early and head down by early afternoon; sleeping back at the base camp is good acclimatization."
       },
       {
         "day": 10,
-        "title": "Trek from Tilicho Base Camp to Yak Kharka",
+        "title": "Tilicho Base Camp to Yak Kharka",
         "sleepAlt": 4020,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1404,7 +1404,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Yak Kharka to Thorong Phedi",
+        "title": "Yak Kharka to Thorong Phedi",
         "sleepAlt": 4450,
         "activity": "Trek",
         "duration": "4–5 hrs trek",

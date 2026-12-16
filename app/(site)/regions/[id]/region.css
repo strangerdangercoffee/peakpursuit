@@ -1,0 +1,82 @@
+/* Region pages (/regions/<id>). Hero uses .page-hero from treks.css with the region photo. */
+.page-hero.page-hero-compact.region-hero { height: auto; min-height: 0; max-height: none; padding: 5.5rem 2rem 6.25rem; }
+.region-hero::after { background: linear-gradient(to top, rgba(7, 21, 38, 0.9) 0%, rgba(7, 21, 38, 0.6) 55%, rgba(7, 21, 38, 0.3) 100%); }
+.region-hero h1, .region-hero-lead { text-shadow: 0 1px 12px rgba(7, 21, 38, 0.5); }
+.region-crumbs { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; font-size: 0.92rem; color: rgba(255, 255, 255, 0.8); }
+.region-crumbs a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.45); }
+.region-crumbs a:hover { text-decoration-color: var(--amber-light); }
+.region-hero-lead { max-width: 40rem; margin: 0; color: rgba(255, 255, 255, 0.88); font-size: 1.1rem; line-height: 1.55; }
+
+/* Quick facts: a bar that overlaps the bottom of the hero */
+.region-facts-wrap { position: relative; z-index: 3; margin-top: -3rem; padding: 0 2rem; }
+.region-facts { margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: 1px solid var(--border-dark); border-radius: 16px; background: var(--white); box-shadow: 0 10px 30px rgba(16, 53, 90, 0.12); }
+.region-facts > div { padding: 1.15rem 1.5rem; }
+.region-facts > div + div { border-left: 1px solid var(--border-dark); }
+.region-facts dt { font-size: 0.85rem; font-weight: 600; color: var(--stone); }
+.region-facts dd { margin: 0.15rem 0 0; font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+.region-facts-alt { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.75rem; }
+
+/* m | ft switch (same look as on /treks) */
+.region-units { display: inline-flex; padding: 2px; border-radius: 100px; background: var(--cream); border: 1px solid var(--border-dark); }
+.region-units button { min-width: 34px; min-height: 28px; padding: 0 0.55rem; border: 0; border-radius: 100px; background: none; font: inherit; font-weight: 700; font-size: 0.8rem; color: var(--stone); cursor: pointer; }
+.region-units button[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+.region-units button:focus-visible { outline: 3px solid var(--amber-light); outline-offset: 1px; }
+.region-treks-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
+.region-units-row { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 600; color: var(--stone); }
+
+/* About: heading on the left, text at a comfortable line length on the right */
+.section.region-about { padding: 4.5rem 2rem 4rem; }
+.region-about-grid { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.2fr); gap: 1rem 4rem; align-items: start; }
+.region-about .display-md { margin: 0; color: var(--navy); }
+.region-intro p { margin: 0 0 1.1rem; max-width: 68ch; font-size: 1.08rem; line-height: 1.75; color: var(--stone-dark); }
+.region-intro p:last-child { margin-bottom: 0; }
+
+.region-plan .display-md { color: var(--navy); margin: 0 0 1.75rem; }
+.region-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.region-plan-grid > div { padding-top: 1.1rem; border-top: 2px solid var(--amber-light); }
+.region-plan h3 { margin: 0 0 0.5rem; font-family: var(--font-body); font-size: 1.15rem; font-weight: 700; color: var(--navy); }
+.region-plan p { margin: 0 0 0.75rem; line-height: 1.65; color: var(--stone-dark); }
+.region-plan-note { font-weight: 600; color: var(--navy) !important; }
+.region-operator { margin: 2rem 0 0; padding: 1rem 1.25rem; border-radius: 12px; background: var(--white); color: var(--stone-dark); line-height: 1.6; }
+
+.region-treks-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem 2rem; margin-bottom: 1.75rem; }
+.region-treks-head .display-md { color: var(--navy); margin: 0; }
+.region-treks-head p { margin: 0.35rem 0 0; color: var(--stone); }
+.region-more { font-weight: 700; color: var(--amber-deep); text-decoration: underline; text-underline-offset: 4px; }
+.region-more:hover { color: var(--navy); }
+
+.section.region-treks { padding: 0 2rem 5rem; }
+.region-group + .region-group { margin-top: 3rem; }
+.region-group-title { margin: 0; font-family: var(--font-body); font-size: 1.3rem; font-weight: 700; color: var(--navy); }
+.region-group-lead { margin: 0.25rem 0 1.25rem; color: var(--stone); }
+.section.region-plan { padding: 4.5rem 2rem; }
+.section.region-gallery-wrap { padding: 4.5rem 2rem 4rem; }
+.region-gallery-title { margin: 0; color: var(--navy); }
+.region-gallery-lead { margin: 0.4rem 0 1.75rem; max-width: 72ch; color: var(--stone); }
+
+.section.region-cta { padding: 0 2rem 5rem; }
+.region-cta-box { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem 2.5rem; padding: 2.25rem 2.5rem; border-radius: 24px; background: var(--navy); color: var(--white); }
+.region-cta-box h2 { margin: 0 0 0.4rem; font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--white); }
+.region-cta-box p { margin: 0; max-width: 36rem; color: rgba(255, 255, 255, 0.85); line-height: 1.6; }
+.region-cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+@media (max-width: 900px) {
+  .region-about-grid { grid-template-columns: 1fr; }
+  .region-facts { grid-template-columns: 1fr 1fr; }
+  .region-facts > div + div { border-left: 0; }
+  .region-facts > div:nth-child(even) { border-left: 1px solid var(--border-dark); }
+  .region-facts > div:nth-child(n+3) { border-top: 1px solid var(--border-dark); }
+  .region-plan-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+@media (max-width: 640px) {
+  .page-hero.page-hero-compact.region-hero { padding: 4.5rem 1.25rem 5.25rem; }
+  .region-facts-wrap { padding: 0 1.25rem; margin-top: -2.5rem; }
+  .region-facts > div { padding: 0.9rem 1rem; }
+  .region-facts dd { font-size: 0.98rem; }
+  .section.region-about { padding: 3rem 1.25rem; }
+  .section.region-treks { padding: 0 1.25rem 3.5rem; }
+  .section.region-plan { padding: 3.25rem 1.25rem; }
+  .section.region-gallery-wrap { padding: 3.5rem 1.25rem 2.5rem; }
+  .section.region-cta { padding: 0 1.25rem 3.5rem; }
+  .region-cta-box { padding: 1.75rem 1.4rem; }
+}

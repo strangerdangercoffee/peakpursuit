@@ -75,14 +75,14 @@
 .diamox-row { display:flex; gap:1rem; flex-wrap:wrap; }
 .diamox-stat { background:rgba(255,255,255,0.1); border-radius:var(--radius-sm); padding:1rem; flex:1; min-width:140px; }
 .diamox-stat-val { font-weight:700; font-size:1.1rem; color:var(--amber-light); }
-.diamox-stat-key { font-size:0.75rem; color:rgba(255,255,255,0.6); text-transform:uppercase; letter-spacing:0.06em; }
+.diamox-stat-key { font-size:0.75rem; color:rgba(255,255,255,0.8); text-transform:uppercase; letter-spacing:0.06em; }
 
 .insurance-table { width:100%; border-collapse:collapse; font-size:0.88rem; }
 .insurance-table th { background:var(--navy); color:var(--white); padding:0.75rem 1rem; text-align:left; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; }
 .insurance-table td { padding:0.75rem 1rem; border-bottom:1px solid var(--border-dark); }
 .insurance-table tr:last-child td { border:none; }
 .insurance-table tr:nth-child(even) td { background:var(--cream); }
-.check { color:#059669; font-weight:700; }
+.check { color:#047857; font-weight:700; }
 .cross { color:#EF4444; font-weight:700; }
 
 .fitness-plan { display:flex; flex-direction:column; gap:1rem; }
@@ -148,7 +148,7 @@
   border-color:var(--blue-sky);
 }
 .gear-check.checked::after {
-  content:'✓'; color:white; font-size:0.7rem;
+  content:'✓'; color:white; font-size:0.75rem;
   display:flex; align-items:center; justify-content:center;
   height:100%; font-weight:700;
 }
@@ -160,7 +160,7 @@
 }
 .gear-rental-tag {
   margin-left:auto;
-  font-size:0.7rem; font-weight:600;
+  font-size:0.75rem; font-weight:600;
   color:var(--amber-deep);
   background:rgba(232,114,43,0.12);
   padding:0.15rem 0.5rem;

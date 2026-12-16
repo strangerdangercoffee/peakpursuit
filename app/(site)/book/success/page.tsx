@@ -32,10 +32,10 @@ export default async function BookingSuccess({ searchParams }: { searchParams: {
     state === "paid" ? "Booking Confirmed!" : state === "processing" ? "Deposit Received — Bank Payment Processing" : "Thanks — We're Checking Your Booking";
   const lead =
     state === "paid"
-      ? "Namaste! Your deposit is paid and your trek is confirmed. Your guide will be in touch within 24 hours via WhatsApp."
+      ? "Namaste! Your deposit is paid and your trek is confirmed. We'll email you over the next few days to go over the details of your trek."
       : state === "processing"
         ? "Your bank payment is on its way and usually clears within a few business days. We'll confirm your booking as soon as it does."
-        : "We couldn't confirm your payment status just now. If you completed payment, you don't need to do anything — contact us if you don't hear back within 24 hours.";
+        : "We couldn't confirm your payment status just now. If you completed payment, you don't need to do anything — contact us if you haven't heard from us in a few days.";
 
   return (
     <div className="booking-page">

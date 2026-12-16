@@ -402,7 +402,7 @@ export default function GearPage() {
           <h1 className="display-lg" style={{ color: "var(--white)", marginBottom: "0.5rem" }}>
             Gear Rental
           </h1>
-          <p style={{ color: "rgba(255,255,255,0.7)", fontSize: "1.05rem" }}>
+          <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "1.05rem" }}>
             Professional mountain gear · No shipping fees · Save your luggage allowance
           </p>
         </div>
@@ -501,9 +501,8 @@ export default function GearPage() {
               {cat.category === "technical" && (
                 <div className="info-box info-box-amber" style={{ marginBottom: "1.5rem" }}>
                   <div className="info-box-title">When You Need Technical Gear</div>
-                  Crampons and ice axe are required for: Three High Passes (Cho La crossing),
-                  Lobuche Peak, Island Peak, Mera Peak. Recommended for: Cho La Pass, Kongma La in
-                  winter/spring, any off-trail glacier travel.
+                  Crampons and ice axe are required for Lobuche Peak, Island Peak and Mera Peak.
+                  On the Cho La and Kongma La passes, the microspikes we lend you are usually enough.
                 </div>
               )}
 
@@ -561,7 +560,7 @@ export default function GearPage() {
             <h3 style={{ fontSize: "1.6rem", marginBottom: "0.75rem" }}>
               Bundle Gear with Your Booking
             </h3>
-            <p style={{ color: "rgba(255,255,255,0.65)", marginBottom: "2rem" }}>
+            <p style={{ color: "rgba(255,255,255,0.8)", marginBottom: "2rem" }}>
               Add gear during the booking process for the best experience — we&apos;ll have
               everything ready in Kathmandu when you arrive.
             </p>
@@ -582,7 +581,7 @@ export default function GearPage() {
             {count} item{count !== 1 ? "s" : ""} selected
             {count > 0 ? ` · $${total % 1 === 0 ? total : total.toFixed(2)}/day` : ""}
           </div>
-          <div style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.5)" }}>
+          <div style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.8)" }}>
             Click to view or add to booking
           </div>
         </div>

@@ -28,3 +28,9 @@ next-env.d.ts
 
 # local embedded database (PGlite) used when DATABASE_URL is unset
 /.data/
+
+# Local copies kept out of iCloud sync (see README)
+node_modules.nosync/
+.next.nosync/
+/.next
+.nosync-preview/

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import { useEffect, useRef, useState } from "react";
 import type { Trek } from "@/data/treks/types";
-import { DIFFICULTY, altLabel, getRegion, num, pad2, priceLabel } from "@/lib/treks";
+import { DIFFICULTY, altLabel, getRegion, hasTrekPage, maxAltShort, num, pad2, priceLabel, trekPath } from "@/lib/treks";
 import AltitudeChart from "./AltitudeChart";
 import Photo, { PhotoCredit } from "./Photo";
 
@@ -82,7 +82,7 @@ function TrekDetail({ trek: t, onClose }: { trek: Trek; onClose: () => void }) {
   const shown = photos[photoIdx] ?? t.hero;
   const facts: [string, string][] = [
     [`${t.days} days`, "Duration"],
-    [altLabel(t.maxAlt), t.maxAltName || "Max Altitude"],
+    [altLabel(t.maxAlt), maxAltShort(t) || "Max Altitude"],
     [`From ${priceLabel(t)}`, "Per Person"],
     [t.seasonBadge, "Best Season"],
     [t.accommodation, "Accommodation"],
@@ -220,7 +220,7 @@ function TrekDetail({ trek: t, onClose }: { trek: Trek; onClose: () => void }) {
         {t.itinerary.filter((x) => typeof x.sleepAlt === "number").length > 1 && (
           <div className="tm-block">
             <div className="section-mini-title">Altitude profile</div>
-            <div className="alt-wrap">
+            <div className="alt-wrap" tabIndex={0} role="region" aria-label="Altitude chart, scrolls sideways">
               <AltitudeChart trek={t} />
             </div>
             <p className="tm-chart-note">Overnight altitude by day. Dots show where you sleep; hover or tap one for the day.</p>
@@ -270,9 +270,15 @@ function TrekDetail({ trek: t, onClose }: { trek: Trek; onClose: () => void }) {
         <Link href={`/book?trek=${encodeURIComponent(t.id)}`} className="btn btn-primary" style={{ flex: 1, justifyContent: "center" }}>
           Book This Trek
         </Link>
-        <Link href="/prepare" className="btn btn-outline-amber" style={{ flex: 1, justifyContent: "center" }}>
-          Read Prep Guide
-        </Link>
+        {hasTrekPage(t) ? (
+          <Link href={trekPath(t)} className="btn btn-outline-amber" style={{ flex: 1, justifyContent: "center" }}>
+            Full trek page &amp; map
+          </Link>
+        ) : (
+          <Link href="/prepare" className="btn btn-outline-amber" style={{ flex: 1, justifyContent: "center" }}>
+            Read Prep Guide
+          </Link>
+        )}
       </div>
     </>
   );

@@ -3,6 +3,7 @@
 import "./prepare.css";
 import Link from "next/link";
 import Icon from "@/components/Icon";
+import HeroVideo from "@/components/HeroVideo";
 import { useEffect, useState } from "react";
 
 type TabId = "standard" | "technical" | "cultural";
@@ -65,16 +66,14 @@ export default function PreparePage() {
   return (
     <>
       {/* Hero */}
-      <div className="page-hero">
+      <div className="page-hero has-hero-video">
+        <HeroVideo src="/images/prepare-hero" poster="/images/prepare-hero-poster.jpg" position="center 60%" />
         <div className="page-hero-content">
-          <div className="eyebrow" style={{ color: "var(--amber-light)", marginBottom: "0.5rem" }}>
-            Knowledge is Safety
-          </div>
           <h1 className="display-lg" style={{ color: "var(--white)", marginBottom: "0.5rem" }}>
-            Prepare for Your Trek
+            Prepare for your trek
           </h1>
-          <p style={{ color: "rgba(255,255,255,0.7)", fontSize: "1.05rem" }}>
-            Packing lists · Altitude sickness · Travel insurance · Fitness · What to expect
+          <p style={{ color: "rgba(255,255,255,0.85)", fontSize: "1.05rem" }}>
+            What to pack, how altitude affects you, the insurance you need and how to get fit.
           </p>
         </div>
       </div>
@@ -118,7 +117,7 @@ export default function PreparePage() {
                   <div className="day-num">Pre</div>
                   <div>
                     <div className="day-title">Before You Arrive — Preparation</div>
-                    <div className="day-detail">Get your Nepal e-visa. Book travel insurance with helicopter evacuation cover. Start a fitness routine 12 weeks out. Consult your doctor about Diamox. Purchase or rent gear. Pack smart — teahouse porters carry max 15kg.</div>
+                    <div className="day-detail">Get your Nepal e-visa. Book travel insurance with helicopter evacuation cover. Start a fitness routine 12 weeks out. Consult your doctor about Diamox. Purchase or rent gear. Pack smart: your duffel bag can weigh up to 10 kg.</div>
                   </div>
                 </div>
                 <div className="day-card">
@@ -208,7 +207,7 @@ export default function PreparePage() {
 
                   <div className="gear-cat-title">Pack & Sleep</div>
                   <GearItem id="s16">Daypack (25–35L) + rain cover <span className="gear-rental-tag">Available to Rent</span></GearItem>
-                  <GearItem id="s17">Duffel bag for porter (max 15kg) <span className="gear-rental-tag">Available to Rent</span></GearItem>
+                  <GearItem id="s17">Duffel bag for porter (max 10 kg) <span className="gear-rental-tag">Available to Rent</span></GearItem>
                   <GearItem id="s18">Sleeping bag (rated -15°C / 5°F) <span className="gear-rental-tag">Available to Rent</span></GearItem>
                   <GearItem id="s19">Sleeping bag liner (adds warmth, good hygiene)</GearItem>
 
@@ -445,22 +444,22 @@ export default function PreparePage() {
                 <div className="altitude-preview" style={{ marginBottom: "1.5rem" }}>
                   <div className="section-mini-title">Minimum Fitness Benchmark Before Departing</div>
                   <div className="altitude-bar">
-                    <div className="altitude-bar-label">Easy hikes (Green ●)</div>
+                    <div className="altitude-bar-label">Easy-going treks</div>
                     <div className="altitude-bar-track"><div className="altitude-bar-fill" style={{ width: "40%" }} /></div>
                     <div className="altitude-bar-value">3–4 hrs/day</div>
                   </div>
                   <div className="altitude-bar">
-                    <div className="altitude-bar-label">Blue Square ■</div>
+                    <div className="altitude-bar-label">Moderate treks</div>
                     <div className="altitude-bar-track"><div className="altitude-bar-fill" style={{ width: "55%" }} /></div>
                     <div className="altitude-bar-value">5–6 hrs/day</div>
                   </div>
                   <div className="altitude-bar">
-                    <div className="altitude-bar-label">EBC / Black Diamond ◆</div>
+                    <div className="altitude-bar-label">Challenging treks (like EBC)</div>
                     <div className="altitude-bar-track"><div className="altitude-bar-fill" style={{ width: "75%" }} /></div>
                     <div className="altitude-bar-value">6–8 hrs/day</div>
                   </div>
                   <div className="altitude-bar">
-                    <div className="altitude-bar-label">Peak Climbing ◆◆</div>
+                    <div className="altitude-bar-label">Expedition treks and peaks</div>
                     <div className="altitude-bar-track"><div className="altitude-bar-fill" style={{ width: "100%" }} /></div>
                     <div className="altitude-bar-value">8+ hrs/day</div>
                   </div>
@@ -570,7 +569,7 @@ export default function PreparePage() {
               {/* Final CTA */}
               <div style={{ background: "linear-gradient(135deg, var(--navy), var(--midnight))", borderRadius: "var(--radius-xl)", padding: "3rem", textAlign: "center", color: "white" }}>
                 <h3 style={{ fontSize: "1.6rem", marginBottom: "0.75rem", color: "var(--white)" }}>Ready to Start Your Journey?</h3>
-                <p style={{ color: "rgba(255,255,255,0.7)", marginBottom: "2rem" }}>Questions? Your guide is available via WhatsApp to answer any pre-trek concerns.</p>
+                <p style={{ color: "rgba(255,255,255,0.8)", marginBottom: "2rem" }}>Questions before your trek? Message us on WhatsApp.</p>
                 <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
                   <Link href="/book" className="btn btn-primary btn-lg">Book Your Trek Now</Link>
                   <Link href="/treks" className="btn btn-secondary btn-lg">Browse All Treks</Link>

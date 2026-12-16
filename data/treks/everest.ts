@@ -26,6 +26,7 @@ export const region: Region = {
     {
       "src": "/images/landing.JPG",
       "alt": "The runway threshold marked 24 at Lukla airport, with sunbeams breaking through cloud over the valley",
+      "caption": "The airstrip at Lukla, where most Everest treks start.",
       "credit": null,
       "license": null,
       "sourceUrl": null
@@ -33,6 +34,7 @@ export const region: Region = {
     {
       "src": "/images/yak_shrine.JPG",
       "alt": "A white stupa and a resting yak in a high Khumbu valley beneath snow-covered peaks",
+      "caption": "Stupas, prayer flags and yaks line the trails between Sherpa villages.",
       "credit": null,
       "license": null,
       "sourceUrl": null
@@ -40,6 +42,7 @@ export const region: Region = {
     {
       "src": "/images/sunset_everest.jpeg",
       "alt": "The summit pyramid of Everest glowing orange at sunset beside a lower ridge",
+      "caption": "Everest catches the last light of the day.",
       "credit": null,
       "license": null,
       "sourceUrl": null
@@ -52,7 +55,7 @@ export const treks: Trek[] = [
     "id": "namche",
     "region": "everest",
     "title": "Namche Bazaar Cultural Walk",
-    "tagline": "The gateway to Everest — explore the bustling Sherpa capital, visit the Everest Museum, hike to Khumjung, and acclimatize in comfort.",
+    "tagline": "A short trip up the Dudh Kosi to Namche Bazaar, the Sherpa market town, with a day to explore Khumjung and the Everest views above it.",
     "difficulty": "green",
     "tags": [
       "cultural",
@@ -67,7 +70,7 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 690,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
     "seasonBadge": "Year-Round",
     "bestSeasons": "Namche can be visited in any month, but October–November and March–May give the clearest views and most reliable flights. Winter is cold in the evenings, and the June–August monsoon often delays flights to Lukla.",
@@ -80,11 +83,11 @@ export const treks: Trek[] = [
       "One honest note on scope: the great monastery at Tengboche lies a long day beyond Namche and does not fit into five days. The monastery visit on this trip is at Khumjung. If Tengboche matters to you, the Ama Dablam Base Camp and Everest Base Camp trips both stay there."
     ],
     "highlights": [
-      "Sherpa culture & Namche Saturday market",
-      "Everest view from Syangboche ridge",
-      "Monastery visits at Tengboche & Khumjung",
-      "Museum and visitor centre at Sagarmatha National Park headquarters above Namche",
-      "A flight into Lukla, one of the most dramatic mountain airstrips anywhere"
+      "Two nights in Namche Bazaar, the Sherpa market town",
+      "Everest and Ama Dablam from the Syangboche ridge, weather permitting",
+      "The monastery and Hillary school in Khumjung",
+      "The Sagarmatha National Park museum above Namche",
+      "Suspension bridges high over the Dudh Kosi"
     ],
     "permits": [
       {
@@ -121,7 +124,7 @@ export const treks: Trek[] = [
     ],
     "hero": {
       "src": "/images/trek_namche.jpg",
-      "alt": "Namche Bazaar's tiered, colourful rooftops spread across a steep hillside bowl in the Khumbu",
+      "alt": "Namche Bazaar's tiered, colorful rooftops spread across a steep hillside bowl in the Khumbu",
       "credit": null,
       "license": null,
       "sourceUrl": null
@@ -149,7 +152,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -171,7 +174,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -204,7 +207,7 @@ export const treks: Trek[] = [
     "id": "amadablam",
     "region": "everest",
     "title": "Ama Dablam Base Camp",
-    "tagline": "Trek to the foot of one of the world's most photogenic mountains — the \"matterhorn of the Himalayas.\" A classic route through Sherpa villages.",
+    "tagline": "A moderate trek past the Tengboche monastery to the climbers' base camp below Ama Dablam.",
     "difficulty": "blue",
     "tags": [
       "cultural"
@@ -218,9 +221,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 1290,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct–Nov · Mar–May",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October–November gives the sharpest views of Ama Dablam against deep blue sky; March–May is warmer, with rhododendron forest in flower below Tengboche. Both are also the seasons when climbing teams are camped at the base camp.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -231,11 +234,11 @@ export const treks: Trek[] = [
       "A note on scope: the Chhukung valley sits a further day up the Imja valley beyond Pangboche, via Dingboche. This 10-day schedule does not include a night there, so ask us about adding days if a sunrise over Lhotse and Nuptse is a priority."
     ],
     "highlights": [
-      "Close-up views of Ama Dablam's dramatic south face",
-      "Tengboche Monastery — highest monastery in Nepal",
-      "Chhukung Valley sunrise over Lhotse and Nuptse",
-      "A rest day in Namche with Everest views from the Syangboche ridge",
-      "Pangboche's old monastery and the yak pastures beneath the mountain"
+      "A day at the climbers' base camp below Ama Dablam",
+      "Nights at Tengboche, beside its monastery, and at Pangboche",
+      "Ama Dablam in view for most of the walk from Namche",
+      "A rest day in Namche, with Everest views from the Syangboche ridge",
+      "Pangboche's old monastery and the yak pastures above it"
     ],
     "permits": [
       {
@@ -300,7 +303,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -322,7 +325,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -333,7 +336,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tengboche to Pangboche",
+        "title": "Tengboche to Pangboche",
         "sleepAlt": 3930,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -355,7 +358,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Pangboche to Tengboche",
+        "title": "Pangboche to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "3 hrs trek",
@@ -366,7 +369,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Tengboche to Namche Bazaar",
+        "title": "Tengboche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -377,7 +380,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -409,8 +412,8 @@ export const treks: Trek[] = [
   {
     "id": "gokyo",
     "region": "everest",
-    "title": "Gokyo Lakes Trek",
-    "tagline": "A serene alternative to the EBC trail — turquoise sacred lakes at altitude, a glacier hike, and the iconic summit of Gokyo Ri with panoramic Everest views.",
+    "title": "Gokyo Lakes",
+    "tagline": "A quieter valley up to the turquoise Gokyo lakes, with Everest and Cho Oyu in view from Gokyo Ri.",
     "difficulty": "blue",
     "tags": [
       "remote"
@@ -424,24 +427,24 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 1490,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct–Nov · Mar–May",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October–November brings the clearest air for views from Gokyo Ri, though nights at Gokyo are very cold. March–May is milder, and the lakes are often partly frozen into April. Snow can linger on the upper trail early in the season.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
-      "The Gokyo valley runs parallel to the Everest Base Camp trail but feels like a different world. The path climbs beside the Ngozumpa Glacier, the longest glacier in Nepal, past a necklace of turquoise lakes that are sacred to Buddhists and Hindus and are listed as a Ramsar wetland. The reward at the top is Gokyo Ri, a barren hill with one of the great panoramas of the Himalaya: Everest, Lhotse, Makalu and Cho Oyu in a single sweep.",
-      "Because the route avoids the main Khumbu highway, you share the trail with far fewer people and see more yak herding and, with luck, Himalayan tahr and pheasants in the forests and pastures. It is classed as moderate: the altitude is real (three nights at about 4,790 m), but the days are short and there are no passes to cross.",
-      "The schedule climbs gradually from Namche, with a rest day, an easy night at Phortse and short days to Dole and Machhermo, then gives you two full days at Gokyo for the viewpoint and the glacier lakes before you walk out the same way."
+      "You fly into Lukla and walk up the Dudh Kosi to Namche Bazaar on the same trail as the base camp trekkers, then turn off on day 4 toward Phortse and the Gokyo valley. From there the path climbs beside the Ngozumpa Glacier, the longest in Nepal, to Gokyo, a small group of lodges on the shore of the third lake.",
+      "On day 8 you climb Gokyo Ri (5,357 m) for a view of four of the six highest mountains in the world: Everest, Lhotse, Makalu and Cho Oyu. The next day there's time to walk to the fifth lake or along the glacier edge before you head back down the valley.",
+      "Fewer people walk this way than to base camp, and you pass yak pastures at Dole and Machhermo where you may spot Himalayan tahr. The days are shorter than on the base camp trek and there are no passes to cross, but you sleep at about 4,790 m for three nights, so we climb slowly."
     ],
     "highlights": [
-      "Six sacred Gokyo Lakes & Ngozumpa Glacier",
-      "Summit Gokyo Ri (5,357m) for 360° Everest panorama",
-      "Less crowded, more wildlife than EBC route",
-      "Two full days at Gokyo, with time for the fifth lake and the glacier edge",
-      "Quiet yak-herding settlements at Dole and Machhermo"
+      "Climb Gokyo Ri (5,357 m) to see Everest, Lhotse, Makalu and Cho Oyu at once",
+      "Three nights beside the turquoise Gokyo lakes, sacred to Buddhists and Hindus",
+      "Walk beside the Ngozumpa Glacier, the longest in Nepal",
+      "A free day at Gokyo for the fifth lake or the glacier edge",
+      "Fewer trekkers than the base camp trail, through yak pastures at Dole and Machhermo"
     ],
     "permits": [
       {
@@ -506,7 +509,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -528,7 +531,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Phortse via Khumjung",
+        "title": "Namche Bazaar to Phortse via Khumjung",
         "sleepAlt": 3810,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -539,7 +542,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Phortse to Dole",
+        "title": "Phortse to Dole",
         "sleepAlt": 4040,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -550,7 +553,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Dole to Machhermo",
+        "title": "Dole to Machhermo",
         "sleepAlt": 4470,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -561,14 +564,14 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Machhermo to Gokyo",
+        "title": "Machhermo to Gokyo",
         "sleepAlt": 4790,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Gokyo",
-        "description": "The path climbs onto the huge moraine wall of the Ngozumpa Glacier and passes the first two lakes, Longponga and Taujung. Gokyo village sits on the shore of the third lake, Dudh Pokhari, with the cone of Gokyo Ri rising behind it. The turquoise colour changes by the hour with the light and the cloud."
+        "description": "The path climbs onto the huge moraine wall of the Ngozumpa Glacier and passes the first two lakes, Longponga and Taujung. Gokyo village sits on the shore of the third lake, Dudh Pokhari, with the cone of Gokyo Ri rising behind it. The turquoise color changes by the hour with the light and the cloud."
       },
       {
         "day": 8,
@@ -594,7 +597,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Gokyo to Dole",
+        "title": "Gokyo to Dole",
         "sleepAlt": 4040,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -605,7 +608,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Dole to Namche Bazaar",
+        "title": "Dole to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -616,7 +619,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -651,52 +654,52 @@ export const treks: Trek[] = [
     "id": "ebc",
     "region": "everest",
     "title": "Everest Base Camp",
-    "tagline": "The world's most legendary trek. Stand at the foot of the world's highest mountain, feel the thin air at 5,364m, and look up at the Khumbu Icefall.",
+    "tagline": "The legendary two-week walk through Sherpa villages to the foot of the world's highest mountain.",
     "difficulty": "black",
     "tags": [
       "cultural"
     ],
     "days": 14,
     "walkingDays": 9,
-    "maxAlt": 5364,
-    "maxAltName": "Everest Base Camp (the Kalapathar viewpoint on Day 11 reaches about 5,545 m)",
+    "maxAlt": 5545,
+    "maxAltName": "Kalapathar, above Everest Base Camp",
     "distanceKm": 130,
     "startPoint": "Lukla (flight from Kathmandu or Manthali)",
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 1890,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "The price is per person for a group trek.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct–Nov · Mar–May",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October–November has the clearest skies and the most settled weather, with cold nights. March–May is warmer and is the season when expedition tents fill Everest Base Camp. In autumn the camp itself is mostly empty, which some trekkers prefer.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
-      "This is the classic: a fortnight up the Khumbu valley from Lukla to the foot of the Khumbu Icefall and back, sleeping in teahouses in Sherpa villages the whole way. You pass the monasteries at Tengboche and Pangboche, climb above the treeline to Dingboche and Lobuche, walk beside the Khumbu Glacier and finish with Everest Base Camp itself and the pre-dawn summit of Kalapathar, the best ground-level view of Everest.",
-      "The pace is deliberately unhurried. There are two full days in Namche and two at Dingboche, each with a walk higher than where you sleep, so the body has time to adapt before the thin-air days at Lobuche and Gorak Shep. You will probably still feel the altitude, but this is the structure that gives most healthy trekkers a good chance of reaching the top.",
-      "It is a demanding trek rather than a technical one: long days on rocky trails, cold nights above 4,900 m, basic rooms at Gorak Shep and a very early start for Kalapathar. If you are fit, prepared and flexible about weather, it is one of the most rewarding walks in the world."
+      "You fly into Lukla's hillside airstrip and follow the Dudh Kosi river up to Namche Bazaar, the Sherpa market town that's home for your first three nights. From there the trail climbs past the monastery at Tengboche, above the treeline to Dingboche, and along the Khumbu Glacier to Gorak Shep, the last teahouses before base camp.",
+      "On day 10 you reach base camp, with the Khumbu Icefall towering above. Before dawn the next day you climb Kalapathar to watch the sun come up over Everest.",
+      "We take the climb slowly, with three nights each in Namche and Dingboche, so your body has time to adjust to the thin air. It's a hard trek, but you don't need climbing experience."
     ],
     "highlights": [
-      "Reach legendary Everest Base Camp at 5,364m",
-      "Summit Kalapathar (5,545m) for best Everest sunrise",
-      "Fly into Lukla — one of the world's most dramatic airports",
-      "Two acclimatization stops, in Namche and Dingboche, each with a hike higher than where you sleep",
-      "Tengboche and Pangboche monasteries beneath Ama Dablam"
+      "Stand at Everest Base Camp (5,364 m), where Everest expeditions begin",
+      "Watch sunrise over Everest from Kalapathar (5,545 m), the best view of the summit you can walk to",
+      "Fly into Lukla, one of the most dramatic airstrips in the world",
+      "Three nights in Namche Bazaar, with its bakeries, gear shops and views of Thamserku",
+      "Visit the monasteries at Tengboche and Pangboche, beneath Ama Dablam"
     ],
     "permits": [
       {
         "name": "Sagarmatha National Park entry permit",
-        "note": "NPR 3,000 per foreign visitor (some operators add 13% VAT), roughly US$22–27. Buy at the Nepal Tourism Board / DNPWC counter in Kathmandu or at the Monjo park gate; it is charged once per entry."
+        "note": "Included. About NPR 3,000 (roughly US$22) per person, paid once when we enter the park at Monjo."
       },
       {
         "name": "Khumbu Pasang Lhamu Rural Municipality trek card",
-        "note": "NPR 2,000–3,000 per person depending on length of stay (published rates vary by source), paid in rupees at Lukla or Monjo; it cannot be prepaid in Kathmandu. This local card replaced TIMS in the Khumbu, so a separate TIMS card is not needed."
+        "note": "Included. The local municipality's trekking card, about NPR 2,000–3,000 per person depending on how long you stay. We pick it up in Lukla or Monjo. It replaced the old TIMS card in the Khumbu, so you don't need one."
       }
     ],
     "included": [
-      "Experienced certified guide",
-      "Porter service",
+      "A licensed, trained guide",
+      "Porters (one for every two trekkers)",
       "All required permits (see the permit list above)",
       "Teahouse accommodation along the route",
       "Airport transfers",
@@ -707,20 +710,20 @@ export const treks: Trek[] = [
       "Nepal visa",
       "Travel insurance (mandatory)",
       "Personal gear",
-      "Alcoholic beverages",
+      "Snacks and other drinks",
       "Tips"
     ],
-    "fitness": "Strong aerobic fitness and comfort walking 5–8 hours a day for two weeks. No technical skills, but previous multi-day trekking and ideally some time above 3,000 m help. Train with hills and a loaded pack for 8–12 weeks; Kalapathar and base camp days are long, cold and at 5,000 m or more.",
+    "fitness": "You'll walk 5–8 hours most days, on rocky trail, for two weeks. No climbing skills are needed, but a multi-day trek before, ideally above 3,000 m, helps a lot. Train on hills with a loaded pack for 8–12 weeks before you go.",
     "safetyNotes": [
-      "Altitude sickness is the main risk. The schedule includes two acclimatization stops, but you can still be affected at Lobuche and Gorak Shep. Report headache, nausea, breathlessness at rest or unsteady walking immediately. Never ascend with symptoms; if they worsen, descend.",
-      "Sleeping gains on the Tengboche–Dingboche and Dingboche–Lobuche days are a little over 500 m. Stick to the planned stops, drink 3–4 litres a day and do not add extra height on rest days.",
-      "Lukla flights are often delayed by weather. Keep a spare day or two before your international flight and check that your insurance covers helicopter evacuation above 5,000 m.",
-      "Gorak Shep nights are very cold and sleep can be poor. Start Kalapathar in the dark only when your guide says conditions are safe; winds and temperatures near -20 C are possible in the main seasons."
+      "Altitude sickness is the main risk. The schedule has two acclimatization stops, but you can still feel it at Lobuche and Gorak Shep. Tell your guide straight away about a headache, nausea, breathlessness at rest or unsteady walking. We never go higher with symptoms, and if they get worse, we go down.",
+      "On the Tengboche to Dingboche and Dingboche to Lobuche days, you sleep a little over 500 m higher than the night before. We stick to the planned stops, and you'll want to drink 3–4 liters of water a day.",
+      "Nights at Gorak Shep are very cold, and most people sleep badly. We only set off for Kalapathar in the dark when your guide says it's safe. Expect wind and temperatures near -20°C in the main seasons."
     ],
     "hero": {
-      "src": "/images/trek_ebc.jpg",
-      "alt": "A steep rock-and-snow Himalayan peak rising above a glacier in the Khumbu under a blue sky",
-      "credit": null,
+      "src": "/images/ebc/hero-everest-from-kalapathar.jpg",
+      "alt": "Everest's dark summit pyramid and the sharp snow peak of Nuptse above the Khumbu Glacier, seen from Kalapathar on a clear morning",
+      "position": "center 12%",
+      "credit": "Peak Pursuit",
       "license": null,
       "sourceUrl": null
     },
@@ -747,7 +750,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -780,7 +783,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -791,7 +794,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -809,7 +812,7 @@ export const treks: Trek[] = [
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Dingboche",
-        "description": "Climb the ridge behind the village toward Nangkartshang (about 5,000–5,100 m), as high as feels comfortable, for views of Makalu, Lhotse and Ama Dablam. Return to sleep at 4,410 m: climb high, sleep low. The night sky above Dingboche can be spectacular if the clouds stay away."
+        "description": "Climb the ridge behind the village toward Nangkartshang (about 5,000–5,100 m), as high as feels comfortable, for views of Makalu, Lhotse and Ama Dablam. Return to sleep at 4,410 m: climb high, sleep low. On a clear night the sky above Dingboche is full of stars."
       },
       {
         "day": 8,
@@ -824,7 +827,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Dingboche to Lobuche",
+        "title": "Dingboche to Lobuche",
         "sleepAlt": 4940,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -857,7 +860,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Pheriche to Namche Bazaar",
+        "title": "Pheriche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -868,7 +871,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -902,7 +905,7 @@ export const treks: Trek[] = [
     "id": "kalapathar",
     "region": "everest",
     "title": "Kalapathar Sunrise Summit",
-    "tagline": "Hike before dawn to summit Kalapathar (Black Rock) at 5,545m for the world's most dramatic sunrise view directly over Everest. Bucket-list moment.",
+    "tagline": "Everest Base Camp, then a pre-dawn climb up Kalapathar (5,545 m) to watch the sun rise over Everest.",
     "difficulty": "black",
     "tags": [],
     "days": 13,
@@ -914,24 +917,23 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 1790,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Full Moon Specials",
-    "bestSeasons": "The Kalapathar climb works best in October–November and March–May, when mornings are clearest. Full-moon dates add a silver light on the peaks; nights are coldest in late autumn, and cloud can still hide the view in any season.",
+    "seasonBadge": "Oct–Nov, Mar–May",
+    "bestSeasons": "The Kalapathar climb works best in October–November and March–May, when mornings are clearest. Nights are coldest in late autumn, and cloud can still hide the view in any season.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
       "Kalapathar means 'black rock', and from its crest above Gorak Shep you look straight at Everest, Nuptse and Lhotse, with the Khumbu Glacier curling away beneath you. Everest Base Camp itself sits in a hollow with no view of the summit, so this scramble is the real payoff of the Everest region trek, and this itinerary is built around being fit, acclimatized and awake for it.",
-      "The route is the classic Khumbu valley: Lukla, Namche, Tengboche, Dingboche, Lobuche and Gorak Shep, with an acclimatization day in Namche and two at Dingboche before the thin-air nights. You also visit Everest Base Camp on the way, then climb Kalapathar the next morning in the dark so that you are on top as the light arrives.",
-      "Full-moon departures offer an extra option: a climb under moonlight, with the peaks glowing in silver. Whether that goes ahead depends on cloud, wind and how everybody is feeling that night, and the guide makes the final decision."
+      "The route is the classic Khumbu valley: Lukla, Namche, Tengboche, Dingboche, Lobuche and Gorak Shep, with an acclimatization day in Namche and two at Dingboche before the thin-air nights. You also visit Everest Base Camp on the way, then climb Kalapathar the next morning in the dark so that you are on top as the light arrives."
     ],
     "highlights": [
-      "Best unobstructed view of Everest summit from ground level",
-      "Also visits Everest Base Camp on the same route",
-      "Full moon night hike option (seasonal)",
-      "Two acclimatization days at Dingboche before the high nights",
-      "Namche, Tengboche and Pangboche on the classic Khumbu trail"
+      "Sunrise over Everest from Kalapathar (5,545 m)",
+      "Everest Base Camp the day before",
+      "Two acclimatization days at Dingboche",
+      "Namche, Tengboche and Pangboche on the classic Khumbu trail",
+      "The walk back down through Pheriche"
     ],
     "permits": [
       {
@@ -962,8 +964,7 @@ export const treks: Trek[] = [
     "fitness": "Strong aerobic fitness and the stamina for several 5–7 hour days. No technical skills, but you will climb in sub-zero darkness at over 5,000 m, so previous trekking at altitude helps. Train with hills and a loaded pack for 8–12 weeks beforehand.",
     "safetyNotes": [
       "Kalapathar is climbed at 5,100–5,545 m after a night at Gorak Shep. If you wake with a headache, nausea or poor balance, say so and skip the climb; descending is the right call.",
-      "Pre-dawn temperatures can reach -20 C with wind. Frostbite risk is real: carry insulated mittens, a warm hat, goggles or glasses and chemical hand warmers, and keep your water bottle inside your jacket.",
-      "A full-moon night climb is only attempted in settled weather, on the guide's decision; headlamps are still carried and the descent is often slower than the ascent.",
+      "Pre-dawn temperatures can reach -20°C with wind. Frostbite risk is real: carry insulated mittens, a warm hat, goggles or glasses and chemical hand warmers, and keep your water bottle inside your jacket.",
       "Sleeping altitude gains on the Tengboche–Dingboche and Dingboche–Lobuche days are slightly more than 500 m. Stay with the planned stops and do not skip the Dingboche rest days. Make sure your insurance covers helicopter evacuation above 5,000 m."
     ],
     "hero": {
@@ -996,7 +997,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1018,7 +1019,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1029,7 +1030,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1062,7 +1063,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Dingboche to Lobuche",
+        "title": "Dingboche to Lobuche",
         "sleepAlt": 4940,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -1091,11 +1092,11 @@ export const treks: Trek[] = [
         "distanceKm": "~15 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Pheriche",
-        "description": "Rise in the small hours and climb Kalapathar (about 5,545 m) by headlamp, aiming to be on the summit as the first light touches Everest, Nuptse and Lhotse. On a full-moon departure the guide may offer an earlier start by moonlight if conditions are good. After a warm breakfast at Gorak Shep, descend to Pheriche, where a much lower night brings welcome relief."
+        "description": "Rise in the small hours and climb Kalapathar (about 5,545 m) by headlamp, aiming to be on the summit as the first light touches Everest, Nuptse and Lhotse. After a warm breakfast at Gorak Shep, descend to Pheriche, where a much lower night brings welcome relief."
       },
       {
         "day": 11,
-        "title": "Trek from Pheriche to Namche Bazaar",
+        "title": "Pheriche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -1106,7 +1107,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1140,7 +1141,7 @@ export const treks: Trek[] = [
     "id": "renjola",
     "region": "everest",
     "title": "Renjo La Pass & Gokyo",
-    "tagline": "Cross the dramatic Renjo La pass at 5,360m with sweeping views of the Everest massif, then descend to the sacred Gokyo Lakes.",
+    "tagline": "Up the quiet Thame valley and over Renjo La (5,360 m) to the Gokyo lakes, with Everest in view from the top.",
     "difficulty": "black",
     "tags": [
       "pass",
@@ -1155,9 +1156,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 1690,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct–Nov · Mar–May",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October–November is the most reliable window for crossing the pass, with settled weather and little snow; March–May is also good, though snow can linger on the climb early in spring. Avoid the monsoon and midwinter, when the pass can be iced and cloudy.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -1168,11 +1169,11 @@ export const treks: Trek[] = [
       "You will see far fewer trekkers than on the Everest Base Camp trail, which gives the walk a remote, peaceful feel. It is a challenging trek for fit walkers who enjoy long days and cold nights, not a mountaineering trip."
     ],
     "highlights": [
-      "Renjo La summit — stunning views of Everest & Cho Oyu",
-      "Gokyo Lakes and Gokyo Ri summit",
-      "Less-traveled route with fewer trekkers",
-      "Thame, the Sherpa village famed for its monastery and its mountaineers",
-      "Extra acclimatization days at Thame and Lungden before the pass"
+      "Cross Renjo La (5,360 m), with Everest and Cho Oyu in view",
+      "Two days at the Gokyo lakes, with a climb up Gokyo Ri",
+      "The quiet Thame valley and its monastery",
+      "Rest days at Thame and Lungden before the pass",
+      "Far fewer trekkers than on the base camp trail"
     ],
     "permits": [
       {
@@ -1200,7 +1201,7 @@ export const treks: Trek[] = [
       "Alcoholic beverages",
       "Tips"
     ],
-    "fitness": "Very good aerobic fitness and comfort with 6–8 hour days for two weeks. The pass day involves about 1,000 m of climbing on rocky, sometimes snowy trail followed by a long descent, so previous high-altitude trekking is recommended. Microspikes or light crampons may be needed after snowfall.",
+    "fitness": "Very good aerobic fitness and comfort with 6–8 hour days for two weeks. The pass day involves about 1,000 m of climbing on rocky, sometimes snowy trail followed by a long descent, so previous high-altitude trekking is recommended. You may need microspikes after snowfall, and we lend them to you.",
     "safetyNotes": [
       "The pass is crossed from Lungden (4,380 m) over 5,360 m to Gokyo (4,790 m) in a single, long day. Start before dawn, set a steady pace and be willing to turn back if weather or symptoms demand. Descent is not an option mid-pass, which is why we add acclimatization days before it.",
       "The Thame to Lungden day gains about 580 m of sleeping altitude, a little more than ideal. It follows a rest day at Thame; do not skip it, and report any headache or poor sleep at once.",
@@ -1237,7 +1238,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1259,7 +1260,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Thame",
+        "title": "Namche Bazaar to Thame",
         "sleepAlt": 3800,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -1281,7 +1282,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 6,
-        "title": "Trek from Thame to Lungden",
+        "title": "Thame to Lungden",
         "sleepAlt": 4380,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1299,7 +1300,7 @@ export const treks: Trek[] = [
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Lungden",
-        "description": "A quiet day at 4,380 m to adapt before the crossing. Take a short walk on the slopes toward the start of the Renjo La trail, return to the lodge, check crampons or spikes and agree a start time. It also serves as a weather buffer: if the forecast is poor, the crossing can be delayed by a day."
+        "description": "A quiet day at 4,380 m to adapt before the crossing. Take a short walk on the slopes toward the start of the Renjo La trail, return to the lodge, check your microspikes and agree a start time. It also serves as a weather buffer: if the forecast is poor, the crossing can be delayed by a day."
       },
       {
         "day": 8,
@@ -1336,7 +1337,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Gokyo to Dole",
+        "title": "Gokyo to Dole",
         "sleepAlt": 4040,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1347,7 +1348,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Dole to Namche Bazaar",
+        "title": "Dole to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1358,7 +1359,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Namche Bazaar to Phakding",
+        "title": "Namche Bazaar to Phakding",
         "sleepAlt": 2652,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1369,7 +1370,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Phakding to Lukla",
+        "title": "Phakding to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -1402,8 +1403,8 @@ export const treks: Trek[] = [
   {
     "id": "jiri",
     "region": "everest",
-    "title": "Jiri to EBC — Classic Route",
-    "tagline": "Walk the same path Hillary & Tenzing walked. Start from Jiri as the original expeditions did — a 3-week journey through remote Nepal before the crowds begin.",
+    "title": "Jiri to Everest Base Camp",
+    "tagline": "Walk in from the road at Jiri through the middle hills, the way trekkers reached the Khumbu before the Lukla airstrip, then on to Everest Base Camp.",
     "difficulty": "black",
     "tags": [
       "cultural",
@@ -1418,9 +1419,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 2290,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct–Nov · Mar–May",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October–November has the clearest skies and dry trails in the lower hills; March–May brings warm days and rhododendron blossom on the Solu ridges. The monsoon (June–August) makes the lower trail muddy and leech-prone, and midwinter snow can close the Lamjura La.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -1431,11 +1432,11 @@ export const treks: Trek[] = [
       "The trade-off is the up and down: expect 800–1,500 m of climbing and descending on several days. It suits fit walkers who have the time, enjoy village life and want a quieter start, and who do not mind that the first week has fewer comforts than the Everest highway."
     ],
     "highlights": [
-      "The original 1953 expedition approach route",
-      "Remote villages, terraced farms, cultural immersion",
-      "Superb acclimatization — 7+ days before Khumbu entry",
+      "Walk in from the road, the way trekkers reached the Khumbu before the Lukla airstrip",
+      "Rai, Tamang and Sherpa villages and terraced farms in the middle hills",
+      "Nine days mostly below 3,500 m to build fitness before Namche",
       "Junbesi's monastery and the Sherpa villages of Solu",
-      "Crossing the Lamjura La, the high point of the lower trail"
+      "Everest Base Camp, with an optional sunrise climb up Kalapathar"
     ],
     "permits": [
       {
@@ -1504,7 +1505,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Jiri to Shivalaya",
+        "title": "Jiri to Shivalaya",
         "sleepAlt": 1790,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1515,7 +1516,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Shivalaya to Bhandar",
+        "title": "Shivalaya to Bhandar",
         "sleepAlt": 2190,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1526,7 +1527,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Bhandar to Sete",
+        "title": "Bhandar to Sete",
         "sleepAlt": 2575,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1537,7 +1538,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Sete to Junbesi over the Lamjura La",
+        "title": "Sete to Junbesi over the Lamjura La",
         "sleepAlt": 2675,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -1559,7 +1560,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Junbesi to Nunthala",
+        "title": "Junbesi to Nunthala",
         "sleepAlt": 2200,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1570,7 +1571,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 8,
-        "title": "Trek from Nunthala to Bupsa",
+        "title": "Nunthala to Bupsa",
         "sleepAlt": 2360,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1581,7 +1582,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Bupsa to Surke over the Khari La",
+        "title": "Bupsa to Surke over the Khari La",
         "sleepAlt": 2290,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1592,7 +1593,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Surke to Phakding",
+        "title": "Surke to Phakding",
         "sleepAlt": 2652,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1603,7 +1604,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1625,7 +1626,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1636,7 +1637,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1658,7 +1659,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 16,
-        "title": "Trek from Dingboche to Lobuche",
+        "title": "Dingboche to Lobuche",
         "sleepAlt": 4940,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -1691,7 +1692,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 19,
-        "title": "Trek from Pheriche to Namche Bazaar",
+        "title": "Pheriche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -1702,7 +1703,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 20,
-        "title": "Trek from Namche Bazaar to Phakding",
+        "title": "Namche Bazaar to Phakding",
         "sleepAlt": 2652,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1713,7 +1714,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 21,
-        "title": "Trek from Phakding to Lukla",
+        "title": "Phakding to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -1746,7 +1747,7 @@ export const treks: Trek[] = [
     "id": "chhukung",
     "region": "everest",
     "title": "Chhukung Ri Summit",
-    "tagline": "Summit Chhukung Ri for one of the highest non-technical viewpoints in the Khumbu — Ama Dablam, Lhotse, Makalu and Island Peak all in one panorama.",
+    "tagline": "A high walking summit above the Imja valley, with Lhotse, Makalu and Island Peak in view and no climbing gear needed.",
     "difficulty": "black",
     "tags": [],
     "days": 14,
@@ -1758,9 +1759,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 1990,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct–Nov · Mar–May",
+    "seasonBadge": "Oct–Nov, Mar–May",
     "bestSeasons": "October–November and March–May offer the clearest mornings for the summit panorama. Nights at Chhukung are extremely cold in late autumn; spring is milder but afternoon cloud builds earlier.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
@@ -1771,11 +1772,11 @@ export const treks: Trek[] = [
       "It is a good choice if you want a high summit without a technical climb, or if you prefer the quieter Imja valley to the busy path to Everest Base Camp. You can combine it with Everest Base Camp by adding days; ask us if you would like that option."
     ],
     "highlights": [
-      "360° views of four 8,000m+ peaks",
-      "Imja Lake glacier hike (climate-change landmark)",
-      "Option to combine with EBC route",
-      "Three nights in Chhukung, a quiet base at the head of the Imja valley",
-      "Ama Dablam, Lhotse and Nuptse close at hand from Dingboche onward"
+      "Climb Chhukung Ri (about 5,550 m) with no ropes or crampons",
+      "Lhotse, Nuptse, Ama Dablam, Makalu and Island Peak from the top",
+      "A walk to Imja Tsho, a glacial lake watched closely for flood risk",
+      "Three nights at Chhukung, at the head of the Imja valley",
+      "The quieter Imja valley instead of the base camp trail"
     ],
     "permits": [
       {
@@ -1840,7 +1841,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1862,7 +1863,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1873,7 +1874,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1895,7 +1896,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Dingboche to Chhukung",
+        "title": "Dingboche to Chhukung",
         "sleepAlt": 4730,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -1928,7 +1929,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Chhukung to Pangboche",
+        "title": "Chhukung to Pangboche",
         "sleepAlt": 3930,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -1939,7 +1940,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Pangboche to Namche Bazaar",
+        "title": "Pangboche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1950,7 +1951,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 12,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -1995,7 +1996,7 @@ export const treks: Trek[] = [
     "id": "3passes",
     "region": "everest",
     "title": "Three High Passes",
-    "tagline": "The ultimate Khumbu circuit. Cross Kongma La (5,535m), Cho La (5,420m), and Renjo La (5,360m) — includes EBC and Gokyo in one 20-day epic.",
+    "tagline": "A 20-day loop over three passes above 5,300 m, taking in Gokyo and Everest Base Camp.",
     "difficulty": "double",
     "tags": [
       "pass",
@@ -2003,31 +2004,31 @@ export const treks: Trek[] = [
     ],
     "days": 20,
     "walkingDays": 14,
-    "maxAlt": 5535,
-    "maxAltName": "Kongma La",
+    "maxAlt": 5545,
+    "maxAltName": "Kalapathar",
     "distanceKm": null,
     "startPoint": "Lukla (flight from Kathmandu or Manthali)",
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 2490,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct · Apr–May",
+    "seasonBadge": "Oct, Apr–May",
     "bestSeasons": "October is the best month: post-monsoon skies are clear and passes are mostly free of snow. Late April and May are the spring alternative, with warmer days but a higher chance of afternoon cloud and snow on the passes. November is colder and riskier for the passes, and winter and the monsoon are not recommended.",
     "accommodation": "Mixed",
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
-      "The Three High Passes circuit links the three great valleys of the Khumbu in one loop: west over the Renjo La into the Gokyo lakes, east across the Cho La to the Everest Base Camp trail, then over the Kongma La into the Imja valley at Chhukung. Along the way you take in Gokyo Ri, Everest Base Camp and some of the finest mountain scenery in Nepal. It is the most complete Khumbu trek there is, and it asks for experience and stamina to match.",
-      "The itinerary starts west so that the hardest pass, the Kongma La (5,535 m), comes last, when you are at your best acclimatized. There are rest or acclimatization days in Namche, Lungden and Gokyo, and a long, easy approach up the Thame valley, which keeps the first week well within your limits. Cho La can involve a glacier crossing, so crampons and a guide's judgement are part of the plan.",
-      "Accommodation is by teahouse of varying standards, from comfortable lodges in Namche to basic rooms at Lungden, Thangnak and Dzongla, and the whole route is slow and steady rather than rushed. If you have trekked at altitude before and want a trip that feels like a genuine journey, this is it."
+      "This loop crosses all three of the Khumbu's high passes. You head west up the quiet Thame valley and over Renjo La (5,360 m) to the Gokyo lakes, cross Cho La (5,420 m) to the base camp trail, then go over Kongma La (5,535 m) to Chhukung in the Imja valley. On the way you climb Gokyo Ri and Kalapathar and visit Everest Base Camp.",
+      "We go in this direction so the highest pass comes last, when you're best adjusted to the altitude. There are rest days in Namche, Lungden, Gokyo and Chhukung, and the first week builds slowly. Each pass is one long day that starts before dawn, and Cho La crosses a small glacier, where you'll wear microspikes.",
+      "Teahouses range from comfortable lodges in Namche to basic rooms at Lungden, Thangnak and Dzongla. It's our hardest trek without a summit climb, so you should have trekked at altitude before."
     ],
     "highlights": [
-      "Three passes: Kongma La, Cho La, Renjo La",
-      "Includes Everest Base Camp & Gokyo Lakes",
-      "The most comprehensive Khumbu experience possible",
-      "Gokyo Ri sunrise and a full rest day among the lakes",
-      "Quiet Thame valley approach before the high passes"
+      "Cross Renjo La, Cho La and Kongma La, all above 5,300 m",
+      "Climb Gokyo Ri and spend a day among the Gokyo lakes",
+      "Everest Base Camp on day 12, then sunrise from Kalapathar (5,545 m)",
+      "Walk in through the quiet Thame valley",
+      "A rest day at Chhukung, below Lhotse and Island Peak"
     ],
     "permits": [
       {
@@ -2055,10 +2056,10 @@ export const treks: Trek[] = [
       "Alcoholic beverages",
       "Tips"
     ],
-    "fitness": "Excellent fitness and previous trekking at altitude (ideally above 5,000 m) are strongly recommended. Expect 6–9 hour days and three pass crossings of up to 9 hours at 5,350–5,550 m, over rocky ground, moraine and possible snow or glacier. Crampons or microspikes are standard equipment for Cho La.",
+    "fitness": "Excellent fitness and previous trekking at altitude (ideally above 5,000 m) are strongly recommended. Expect 6–9 hour days and three pass crossings of up to 9 hours at 5,350–5,550 m, over rocky ground, moraine and possible snow or glacier. Microspikes are standard equipment for Cho La, and we lend them to you.",
     "safetyNotes": [
       "Each pass is crossed in one long day at 5,350–5,550 m, with little chance to descend mid-way. Start before dawn, accept turning back or delaying if weather or health requires, and report any symptoms of altitude sickness at once.",
-      "The Cho La glacier crossing can hold crevasses and hidden ice; the guide may rope the group and require crampons. Snowfall can close any of the passes for a day or more, so the schedule includes rest days that act as buffers.",
+      "The Cho La glacier crossing is often icy, so you wear microspikes and follow your guide's line across. Snowfall can close any of the passes for a day or more, so the schedule includes rest days that act as buffers.",
       "The Thame to Lungden day gains about 580 m of sleeping altitude, slightly more than ideal, and the Phakding to Namche day about 790 m. Both follow easier days, but follow the planned stops closely, never skip an acclimatization day and report headaches or poor sleep at once.",
       "Large parts of the route are far from help. Helicopter evacuation is the only quick option, so your insurance must cover it above 5,000 m."
     ],
@@ -2088,11 +2089,11 @@ export const treks: Trek[] = [
         "distanceKm": "~8 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Phakding",
-        "description": "Fly to Lukla (2,860 m), or to Manthali first in the peak seasons, after a drive of 4–5 hours. The gentle first walk follows the Dudh Kosi through pine forest, past mani walls and small villages, to Phakding. Take it easy; you have a long journey ahead."
+        "description": "Fly to Lukla (2,860 m), or to Manthali first in the peak seasons, after a drive of 4–5 hours. The gentle first walk follows the Dudh Kosi through pine forest, past mani walls and small villages, to Phakding. Take it easy: there are almost three weeks to go."
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2114,7 +2115,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Thame",
+        "title": "Namche Bazaar to Thame",
         "sleepAlt": 3800,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -2125,7 +2126,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Thame to Lungden",
+        "title": "Thame to Lungden",
         "sleepAlt": 4380,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2143,7 +2144,7 @@ export const treks: Trek[] = [
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Lungden",
-        "description": "Take a short walk toward the start of the Renjo La trail, then rest at 4,380 m. Check your crampons or spikes with your guide and agree an early start. This day also acts as a weather buffer before the first pass."
+        "description": "Take a short walk toward the start of the Renjo La trail, then rest at 4,380 m. Check your microspikes with your guide and agree an early start. This day also acts as a weather buffer before the first pass."
       },
       {
         "day": 7,
@@ -2169,7 +2170,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Gokyo to Thangnak",
+        "title": "Gokyo to Thangnak",
         "sleepAlt": 4700,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -2187,11 +2188,11 @@ export const treks: Trek[] = [
         "distanceKm": null,
         "meals": "Breakfast, packed lunch, dinner",
         "stay": "Teahouse, Dzongla",
-        "description": "Start early for a steep, rocky climb to the pass approach, then a glacier crossing that needs careful footwork, and crampons or a rope when conditions demand it. From the prayer-flag cairn, a steep descent over loose rock and snow drops into the Dzongla valley below Cholatse and Ama Dablam. This is the technical heart of the trek."
+        "description": "Start early for a steep, rocky climb to the pass approach, then a glacier crossing that needs careful footwork, in microspikes. From the prayer-flag cairn, a steep descent over loose rock and snow drops into the Dzongla valley below Cholatse and Ama Dablam. This is the technical heart of the trek."
       },
       {
         "day": 11,
-        "title": "Trek from Dzongla to Lobuche",
+        "title": "Dzongla to Lobuche",
         "sleepAlt": 4940,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -2213,14 +2214,14 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Gorak Shep to Lobuche",
+        "title": "Sunrise on Kalapathar (5,545 m), then down to Lobuche",
         "sleepAlt": 4940,
-        "activity": "Trek",
-        "duration": "2–3 hrs trek",
+        "activity": "Climb and trek",
+        "duration": "2–3 hrs climb + 2–3 hrs trek",
         "distanceKm": "~4–5 km",
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Lobuche",
-        "description": "A short descent that doubles as a rest day before the last and highest pass. Eat well, sort out gear and sleep early. The itinerary does not include Kalapathar, to keep the highest point of the trip to the Kongma La."
+        "description": "Leave Gorak Shep before dawn and climb Kalapathar for sunrise over Everest, with Pumori right above you. Back at Gorak Shep for breakfast, then a short walk down to Lobuche. Eat well, sort out your gear and sleep early, as the last and highest pass is tomorrow."
       },
       {
         "day": 14,
@@ -2246,7 +2247,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 16,
-        "title": "Trek from Chhukung to Pangboche",
+        "title": "Chhukung to Pangboche",
         "sleepAlt": 3930,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2257,7 +2258,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 17,
-        "title": "Trek from Pangboche to Namche Bazaar",
+        "title": "Pangboche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -2268,7 +2269,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 18,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -2313,7 +2314,7 @@ export const treks: Trek[] = [
     "id": "chola",
     "region": "everest",
     "title": "Cho La Pass & EBC",
-    "tagline": "Cross the Cho La glaciated pass at 5,420m connecting the EBC route to the Gokyo valley — crampons required, spectacular high-mountain terrain.",
+    "tagline": "Cross the Cho La (5,420 m), a glacier pass that links the Everest Base Camp trail with the Gokyo lakes.",
     "difficulty": "double",
     "tags": [
       "pass"
@@ -2327,24 +2328,24 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 2090,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Oct · May",
+    "seasonBadge": "Oct, May",
     "bestSeasons": "October is the best month for the pass, with clear skies and the least snow. May is the spring alternative, although cloud and snow can be heavier. November and the winter months are colder and carry more risk of ice on the pass.",
     "accommodation": "Teahouse",
     "operator": "peakpursuit",
     "operatorNote": null,
     "overview": [
       "The Cho La links the Everest Base Camp trail with the Gokyo valley, and this trek uses it to join the two most famous walks in the Khumbu into a single loop. You climb the classic route to Gorak Shep and Everest Base Camp, cross the Cho La from Dzongla to Thangnak, walk beneath the Ngozumpa Glacier to Gokyo, climb Gokyo Ri and return down the Gokyo valley to Namche.",
-      "The pass is the technical highlight. The climb is steep and rocky, and near the top a section of glacier needs careful footwork, crampons and, when the guide judges it necessary, a rope. It is not a mountaineering climb, but it is more serious than ordinary trekking, and snow or ice can make it harder. The base camp section comes first, so you cross at your best acclimatized.",
+      "The pass is the technical highlight. The climb is steep and rocky, and near the top a section of glacier needs careful footwork and microspikes. It is not a mountaineering climb, but it is more serious than ordinary trekking, and snow or ice can make it harder. The base camp section comes first, so you cross at your best acclimatized.",
       "The route is organized in the classic Khumbu way, with rest days at Namche and Dingboche and plenty of time at Gokyo. Kalapathar is not included, to keep the highest point of the trip to the pass; many trekkers like to add it, and we can discuss that with you."
     ],
     "highlights": [
-      "Glacier crossing with crampons — an alpine experience",
-      "Combines EBC & Gokyo Lakes in one route",
-      "Spectacular ice formations on the pass",
-      "Everest Base Camp and the Gokyo lakes in a single loop",
-      "Gokyo Ri sunrise and a quiet return down the Gokyo valley"
+      "Everest Base Camp and the Gokyo lakes in one loop",
+      "Cross the small glacier on Cho La in microspikes",
+      "Climb Gokyo Ri for Everest, Lhotse, Makalu and Cho Oyu",
+      "Rest days in Namche and Dingboche on the way up",
+      "A quiet walk back down the Gokyo valley"
     ],
     "permits": [
       {
@@ -2372,9 +2373,9 @@ export const treks: Trek[] = [
       "Alcoholic beverages",
       "Tips"
     ],
-    "fitness": "Excellent fitness and previous trekking above 4,500 m are recommended. The pass day is typically 7–8 hours at over 5,000 m with steep rock, a glacier section and a loose descent. Crampons, and comfort using them, are required; ask us about a short practice session before the crossing.",
+    "fitness": "Excellent fitness and previous trekking above 4,500 m are recommended. The pass day is typically 7–8 hours at over 5,000 m with steep rock, a glacier section and a loose descent. You will wear microspikes on the glacier, and we lend them to you.",
     "safetyNotes": [
-      "The Cho La glacier may hold crevasses and hidden ice, and conditions vary from year to year. Your guide decides whether to rope up, delay the crossing or turn back; follow those decisions without argument.",
+      "The Cho La glacier may hold crevasses and hidden ice, and conditions vary from year to year. Your guide decides whether to delay the crossing or turn back; follow those decisions without argument.",
       "The pass is a single long day with no easy way down. Start before dawn, carry enough food and water, and report headaches, nausea or poor balance before you commit to the climb.",
       "Sleeping altitude gains on the Tengboche to Dingboche and Dingboche to Lobuche days are a little over 500 m, and Phakding to Namche is about 790 m. Keep to the planned stops and do not skip a rest day.",
       "The Dzongla, Thangnak and Gokyo sections are remote. Helicopter evacuation is the only fast way out, and your insurance must cover it above 5,000 m."
@@ -2409,7 +2410,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2431,7 +2432,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2442,7 +2443,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2464,7 +2465,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Dingboche to Lobuche",
+        "title": "Dingboche to Lobuche",
         "sleepAlt": 4940,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -2486,14 +2487,14 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Gorak Shep to Dzongla",
+        "title": "Gorak Shep to Dzongla",
         "sleepAlt": 4830,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
         "distanceKm": null,
         "meals": "Breakfast, lunch, dinner",
         "stay": "Teahouse, Dzongla",
-        "description": "Retrace the glacier moraine to Lobuche and then take the trail that traverses the hillside to Dzongla, a small settlement beneath Cholatse and Tawache. Dropping about 300 m should give you a better night. Prepare crampons and layers for the pass tomorrow."
+        "description": "Retrace the glacier moraine to Lobuche and then take the trail that traverses the hillside to Dzongla, a small settlement beneath Cholatse and Tawache. Dropping about 300 m should give you a better night. Get your microspikes and layers ready for the pass tomorrow."
       },
       {
         "day": 10,
@@ -2504,11 +2505,11 @@ export const treks: Trek[] = [
         "distanceKm": "~10 km",
         "meals": "Breakfast, packed lunch, dinner",
         "stay": "Teahouse, Thangnak",
-        "description": "Start before dawn with a steep rocky climb toward the pass, cross a section of glacier with careful footwork (crampons, and a rope if the guide thinks it needed) and reach the prayer-flag cairn. Then drop steeply on loose rock to the pastures of Thangnak, also written Dragnag. This is the hardest day of the trek."
+        "description": "Start before dawn with a steep rocky climb toward the pass, cross a section of glacier with careful footwork (in microspikes) and reach the prayer-flag cairn. Then drop steeply on loose rock to the pastures of Thangnak, also written Dragnag. This is the hardest day of the trek."
       },
       {
         "day": 11,
-        "title": "Trek from Thangnak to Gokyo",
+        "title": "Thangnak to Gokyo",
         "sleepAlt": 4790,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -2530,7 +2531,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 13,
-        "title": "Trek from Gokyo to Dole",
+        "title": "Gokyo to Dole",
         "sleepAlt": 4040,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -2541,7 +2542,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 14,
-        "title": "Trek from Dole to Namche Bazaar",
+        "title": "Dole to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -2552,7 +2553,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 15,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -2585,8 +2586,8 @@ export const treks: Trek[] = [
   {
     "id": "lobuche",
     "region": "everest",
-    "title": "Lobuche Peak Climbing",
-    "tagline": "Also known as \"La Bouche\" — Lobuche East (6,119m) is a classic trekking peak near EBC. Fixed ropes, basic technical climbing, and a summit above the 6,000m mark.",
+    "title": "Lobuche Peak",
+    "tagline": "Everest Base Camp and Kalapathar, then a guided climb of Lobuche East (6,119 m) on fixed ropes.",
     "difficulty": "double",
     "tags": [
       "peak",
@@ -2601,9 +2602,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 2890,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Peak Climbing",
+    "seasonBadge": "Oct–Nov, Apr–May",
     "bestSeasons": "Autumn (late September to November) and spring (April–May) are the main climbing windows, with the best chance of stable weather and good snow on the summit ridge. Autumn nights at high camp are very cold; spring has warmer days but more cloud and wind. Winter and monsoon climbs are not recommended.",
     "accommodation": "Camp+Lodge",
     "operator": "peakpursuit",
@@ -2614,11 +2615,11 @@ export const treks: Trek[] = [
       "A reserve day is built in after the summit day because weather decides everything on this peak. The schedule is realistic but demanding; experience with crampons or alpine travel, strong fitness and previous time above 5,000 m are highly recommended."
     ],
     "highlights": [
-      "Summit above 6,000m with full EBC approach",
-      "Crampon, harness, ice axe experience required",
-      "High camp night above 5,600m",
-      "Everest Base Camp and Kalapathar included on the approach",
-      "A reserve day after the summit day to absorb weather delays"
+      "Summit Lobuche East (6,119 m) on fixed ropes",
+      "Everest Base Camp and Kalapathar on the way",
+      "A skills day at Lobuche before the climb",
+      "A night at high camp, about 5,400 m",
+      "A reserve day for weather on the mountain"
     ],
     "permits": [
       {
@@ -2650,7 +2651,7 @@ export const treks: Trek[] = [
       "Alcoholic beverages",
       "Tips"
     ],
-    "fitness": "Excellent fitness, previous trekking above 5,000 m and, ideally, some experience with crampons and fixed rope. Summit day is typically 8–11 hours from high camp. Technical kit is needed: mountaineering boots that fit crampons, crampons, ice axe, harness, helmet, jumar, descender or belay device, carabiners and slings, plus a very warm sleeping bag; ask us which items are supplied or can be rented.",
+    "fitness": "Excellent fitness, previous trekking above 5,000 m and, ideally, some experience with crampons and fixed rope. Summit day is typically 8–11 hours from high camp. Technical kit is needed: mountaineering boots that fit crampons, crampons, ice axe, harness, helmet, jumar, descender or belay device, carabiners and slings, plus a very warm sleeping bag Bring your own, or rent the set from us as an upgrade.",
     "safetyNotes": [
       "High camp is around 5,400 m (operators place it between about 5,400 and 5,600 m depending on conditions), reached after a rock scramble. Sleep there only if you are acclimatized and well; headache, nausea or poor balance mean going down, not up.",
       "Summit day starts in the small hours in extreme cold, with fixed ropes, a narrow ridge and steep snow and ice. Descent is often the more dangerous part, with tired legs and altitude. Turn-around times are set by the guide and are not negotiable.",
@@ -2687,7 +2688,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2709,7 +2710,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2720,7 +2721,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2742,7 +2743,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Dingboche to Lobuche",
+        "title": "Dingboche to Lobuche",
         "sleepAlt": 4940,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -2830,7 +2831,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 15,
-        "title": "Trek from Pheriche to Tengboche",
+        "title": "Pheriche to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -2841,7 +2842,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 16,
-        "title": "Trek from Tengboche to Namche Bazaar",
+        "title": "Tengboche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -2852,7 +2853,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 17,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -2886,7 +2887,7 @@ export const treks: Trek[] = [
     "id": "island",
     "region": "everest",
     "title": "Island Peak (Imja Tse)",
-    "tagline": "Nepal's most popular trekking peak — so-named because it appears as an \"island\" above the Chhukung glacier. Technical summit with ropes, crampons, and ice axe.",
+    "tagline": "A guided climb of Island Peak (6,189 m) from the Imja valley, with fixed ropes up the headwall and a narrow summit ridge.",
     "difficulty": "double",
     "tags": [
       "peak",
@@ -2901,9 +2902,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 3190,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Peak Climbing",
+    "seasonBadge": "Oct–Nov, Apr–May",
     "bestSeasons": "Autumn (late September to November) and spring (April–May) are the main climbing windows. Autumn has the steadiest skies but very cold nights at high camp; spring is warmer, with more cloud and wind. Winter and monsoon attempts are not recommended.",
     "accommodation": "Camp+Lodge",
     "operator": "peakpursuit",
@@ -2914,11 +2915,11 @@ export const treks: Trek[] = [
       "Though a trekking peak, it is a genuine mountaineering day. You need to be comfortable in crampons, to move well on fixed rope with a jumar and to handle a long, cold summit day. Previous experience is an advantage but not essential if you are strong and willing to learn at base camp. If you would like Everest Base Camp added to the approach, ask us about extra days."
     ],
     "highlights": [
-      "Summit ridge with ropes — genuine mountaineering",
-      "Sunrise from the summit over Lhotse and Makalu",
-      "Option to add EBC on the approach route",
-      "Chhukung Ri and Imja Tsho as acclimatization days before the climb",
-      "A skills day and a reserve day built in at base camp"
+      "Summit Island Peak (6,189 m), below the south face of Lhotse",
+      "Fixed ropes on the headwall and a narrow summit ridge",
+      "Chhukung Ri and Imja Tsho to acclimatize before the climb",
+      "A skills day at base camp before summit day",
+      "Reserve days at base camp and Lukla for weather"
     ],
     "permits": [
       {
@@ -2950,7 +2951,7 @@ export const treks: Trek[] = [
       "Alcoholic beverages",
       "Tips"
     ],
-    "fitness": "Excellent fitness and previous trekking at altitude, ideally above 5,000 m. Summit day is typically 10–12 hours with a steep fixed-rope section. Technical kit is needed: mountaineering boots that fit crampons, crampons, ice axe, harness, helmet, jumar, descender or belay device, carabiners and slings, plus a very warm sleeping bag; ask us which items are supplied or can be rented.",
+    "fitness": "Excellent fitness and previous trekking at altitude, ideally above 5,000 m. Summit day is typically 10–12 hours with a steep fixed-rope section. Technical kit is needed: mountaineering boots that fit crampons, crampons, ice axe, harness, helmet, jumar, descender or belay device, carabiners and slings, plus a very warm sleeping bag Bring your own, or rent the set from us as an upgrade.",
     "safetyNotes": [
       "High camp is about 5,500 m and the summit 6,189 m. Altitude sickness can strike at any stage; any headache, nausea, confusion or loss of balance must be reported and treated as serious. Descent is the cure.",
       "The summit day starts in the dark with temperatures well below freezing. The headwall is steep and exposed and crevasses are crossed by ladder, so your guide may turn the group round for cold, wind, snow conditions or fatigue. Accept that decision.",
@@ -2987,7 +2988,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Phakding to Namche Bazaar",
+        "title": "Phakding to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3009,7 +3010,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Namche Bazaar to Tengboche",
+        "title": "Namche Bazaar to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3020,7 +3021,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Tengboche to Dingboche",
+        "title": "Tengboche to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3042,7 +3043,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Dingboche to Chhukung",
+        "title": "Dingboche to Chhukung",
         "sleepAlt": 4730,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -3075,7 +3076,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 10,
-        "title": "Trek from Chhukung to Island Peak Base Camp",
+        "title": "Chhukung to Island Peak Base Camp",
         "sleepAlt": 5100,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -3130,7 +3131,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 15,
-        "title": "Trek from Base Camp to Dingboche",
+        "title": "Base Camp to Dingboche",
         "sleepAlt": 4410,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3141,7 +3142,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 16,
-        "title": "Trek from Dingboche to Tengboche",
+        "title": "Dingboche to Tengboche",
         "sleepAlt": 3867,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3152,7 +3153,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 17,
-        "title": "Trek from Tengboche to Namche Bazaar",
+        "title": "Tengboche to Namche Bazaar",
         "sleepAlt": 3440,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -3163,7 +3164,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 18,
-        "title": "Trek from Namche Bazaar to Lukla",
+        "title": "Namche Bazaar to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -3208,7 +3209,7 @@ export const treks: Trek[] = [
     "id": "mera",
     "region": "everest",
     "title": "Mera Peak",
-    "tagline": "The highest trekking peak in Nepal. From the summit you can see five of the world's six highest mountains — Everest, Kangchenjunga, Cho Oyu, Lhotse, and Makalu.",
+    "tagline": "Nepal's highest trekking peak (6,476 m), reached through the quiet Hinku valley, with five of the world's six highest mountains in view from the top.",
     "difficulty": "double",
     "tags": [
       "peak",
@@ -3224,9 +3225,9 @@ export const treks: Trek[] = [
     "endPoint": "Lukla, then flight to Kathmandu",
     "minGroupSize": null,
     "price": 3490,
-    "priceNote": "Published 'from' price per person in USD. Ask us for an itemised quote showing exactly what is covered for your dates and group size.",
+    "priceNote": "Published 'from' price per person in USD. Ask us for an itemized quote showing exactly what is covered for your dates and group size.",
     "priceIsEstimate": false,
-    "seasonBadge": "Peak Climbing",
+    "seasonBadge": "Oct–Nov, Apr–May",
     "bestSeasons": "Late September to November and April–May are the main windows. Autumn gives clear skies and very cold nights at high camp; spring is a little warmer but windier, with afternoon cloud. Winter is extremely cold, and the monsoon is not recommended.",
     "accommodation": "Camp+Lodge",
     "operator": "peakpursuit",
@@ -3237,11 +3238,11 @@ export const treks: Trek[] = [
       "The schedule is generous, with extra nights at Kothe, Thangnak and Khare to help your body adapt, a skills day, a night at Mera Base Camp and a reserve day after the summit. It suits fit, determined trekkers with previous experience above 4,500 m who want a real expedition feel without fixed-rope climbing."
     ],
     "highlights": [
-      "5 of world's 6 highest peaks visible from the summit",
-      "Nepal's highest trekking peak — a true expedition",
-      "Hinku Valley approach through pristine wilderness",
-      "Quiet forest villages of Paiya and Panggom instead of the busy Everest trail",
-      "Extra acclimatization stops at Kothe, Thangnak and Khare, plus a reserve day"
+      "Summit Mera Peak (6,476 m), Nepal's highest trekking peak",
+      "Everest, Kangchenjunga, Lhotse, Makalu and Cho Oyu from the top",
+      "The quiet Hinku valley, through the forest villages of Paiya and Panggom",
+      "Acclimatization days at Kothe, Thangnak and Khare",
+      "A training day at Khare and a reserve day for weather"
     ],
     "permits": [
       {
@@ -3273,10 +3274,10 @@ export const treks: Trek[] = [
       "Alcoholic beverages",
       "Tips"
     ],
-    "fitness": "Excellent fitness and previous trekking above 4,500 m. Expect 5–8 hour days for two weeks, with a summit day of about 8–12 hours in extreme cold. Experience with crampons helps, and basic ice-axe, harness and fixed-line skills are taught at Khare. Technical kit is needed: mountaineering boots, crampons, ice axe, harness, helmet, jumar, carabiners and a very warm sleeping bag; ask us which items are supplied or can be rented.",
+    "fitness": "Excellent fitness and previous trekking above 4,500 m. Expect 5–8 hour days for two weeks, with a summit day of about 8–12 hours in extreme cold. Experience with crampons helps, and basic ice-axe, harness and fixed-line skills are taught at Khare. Technical kit is needed: mountaineering boots, crampons, ice axe, harness, helmet, jumar, carabiners and a very warm sleeping bag Bring your own, or rent the set from us as an upgrade.",
     "safetyNotes": [
       "Khare (5,045 m), Mera Base Camp (about 5,350 m) and high camp (5,780 m) are all very high. Headache, nausea or loss of balance means stopping and, if it does not ease, going down. Do not climb through symptoms.",
-      "The days from Chhatra Khola to Kothe and Kothe to Thangnak gain 600–900 m of sleeping altitude, more than the 500 m ideal. The extra rest days at Kothe and Thangnak exist to offset this; do not skip them, and drink 3–4 litres a day.",
+      "The days from Chhatra Khola to Kothe and Kothe to Thangnak gain 600–900 m of sleeping altitude, more than the 500 m ideal. The extra rest days at Kothe and Thangnak exist to offset this; do not skip them, and drink 3–4 liters a day.",
       "The glacier has crevasses, and you will be roped up with crampons between base camp and high camp. Whiteouts, wind and cold above 6,000 m are common; guides set turn-around times, and they are final.",
       "The Hinku valley is remote with no road access. Helicopter evacuation is the only fast way out, and insurance must cover it above 6,000 m and for climbing to 6,500 m."
     ],
@@ -3310,7 +3311,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 2,
-        "title": "Trek from Paiya to Panggom",
+        "title": "Paiya to Panggom",
         "sleepAlt": 2846,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3321,7 +3322,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 3,
-        "title": "Trek from Panggom to Ningsow",
+        "title": "Panggom to Ningsow",
         "sleepAlt": 2863,
         "activity": "Trek",
         "duration": "4–5 hrs trek",
@@ -3332,7 +3333,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 4,
-        "title": "Trek from Ningsow to Chhatra Khola",
+        "title": "Ningsow to Chhatra Khola",
         "sleepAlt": 3000,
         "activity": "Trek",
         "duration": "7–8 hrs trek",
@@ -3343,7 +3344,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 5,
-        "title": "Trek from Chhatra Khola to Kothe",
+        "title": "Chhatra Khola to Kothe",
         "sleepAlt": 3600,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -3365,7 +3366,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 7,
-        "title": "Trek from Kothe to Thangnak",
+        "title": "Kothe to Thangnak",
         "sleepAlt": 4358,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -3387,7 +3388,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 9,
-        "title": "Trek from Thangnak to Khare",
+        "title": "Thangnak to Khare",
         "sleepAlt": 5045,
         "activity": "Trek",
         "duration": "2–3 hrs trek",
@@ -3409,7 +3410,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 11,
-        "title": "Trek from Khare to Mera Base Camp (about 5,350 m)",
+        "title": "Khare to Mera Base Camp (about 5,350 m)",
         "sleepAlt": 5350,
         "activity": "Trek",
         "duration": "3–4 hrs trek",
@@ -3453,7 +3454,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 15,
-        "title": "Trek from Khare to Kothe",
+        "title": "Khare to Kothe",
         "sleepAlt": 3600,
         "activity": "Trek",
         "duration": "5–6 hrs trek",
@@ -3464,7 +3465,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 16,
-        "title": "Trek from Kothe to Thuli Kharka",
+        "title": "Kothe to Thuli Kharka",
         "sleepAlt": 4300,
         "activity": "Trek",
         "duration": "6–7 hrs trek",
@@ -3475,7 +3476,7 @@ export const treks: Trek[] = [
       },
       {
         "day": 17,
-        "title": "Trek from Thuli Kharka over the Zatrwa La to Lukla",
+        "title": "Thuli Kharka over the Zatrwa La to Lukla",
         "sleepAlt": 2860,
         "activity": "Trek",
         "duration": "6–7 hrs trek",

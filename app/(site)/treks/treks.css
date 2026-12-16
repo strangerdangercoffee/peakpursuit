@@ -25,7 +25,7 @@
   margin-bottom: 3rem;
   border: 1px solid var(--border-dark);
 }
-.legend-item { display: flex; align-items: center; gap: 0.75rem; }
+.legend-item { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
 .legend-icon { font-size: 1.5rem; }
 .legend-text { font-size: 0.88rem; }
 .legend-label { font-weight: 700; }
@@ -89,7 +89,7 @@
 }
 .trek-spec { text-align: center; }
 .trek-spec-val { font-weight: 700; font-size: 0.95rem; color: var(--navy); }
-.trek-spec-key { font-size: 0.72rem; color: var(--stone); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+.trek-spec-key { font-size: 0.75rem; color: var(--stone); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
 .trek-highlights { margin-bottom: 1.25rem; }
 .trek-highlight { font-size: 0.82rem; color: var(--stone-dark); display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.2rem 0; }
 .trek-highlight::before { content: '→'; color: var(--amber); flex-shrink: 0; font-weight: 700; }

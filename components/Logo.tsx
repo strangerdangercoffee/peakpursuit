@@ -1,7 +1,8 @@
 // Peak Pursuit brand logo (Sky + Marigold). See docs/brand/BRAND_GUIDE.md.
 // The "A" is Ama Dablam with a string of prayer flags as its crossbar.
 
-const MOUNTAIN =
+/** Ama Dablam outline in the mark's 100 x 88 box (also used by the packing-list PDF). */
+export const MOUNTAIN =
   "0,88 8,67.6 14,65 21.2,59.8 27.2,54.6 32,49.4 35.6,41.6 39.2,31.2 42.8,20.8 45.2,11.7 47.6,5.2 50,0 53.6,7.8 57.2,18.2 60.8,28.6 64.4,39 68,46.8 71.6,52 74,50.7 77.6,59.8 81.2,70.2 100,88";
 
 export const BRAND = {
