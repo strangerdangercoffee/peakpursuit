@@ -310,8 +310,13 @@
 .home-review-featured p { font-weight: 600; font-size: clamp(1.3rem, 2.1vw, 1.7rem); line-height: 1.45; }
 
 /* Quiz: interest photos (5 choices) */
-.quiz-options-photos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-@media (max-width: 900px) { .quiz-options-photos { grid-template-columns: 1fr 1fr; } }
+.quiz-options-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.quiz-options-photos .quiz-photo { aspect-ratio: 16 / 10; }
+@media (max-width: 900px) { .quiz-options-photos { grid-template-columns: 1fr 1fr; } .quiz-options-photos .quiz-photo { aspect-ratio: 1 / 1; } }
+.quiz-finish-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
+.quiz-finish-row .quiz-finish { margin-top: 0; }
+.quiz-surprise { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--amber-deep); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.quiz-surprise:hover { color: var(--navy); }
 
 /* Quiz: the adventure dial (reacts to the choices below it) */
 .dial { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }

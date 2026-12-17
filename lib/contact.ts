@@ -7,3 +7,5 @@ export const whatsappWith = (text: string) => `${WHATSAPP_URL}?text=${encodeURIC
  *  GOOGLE_RATING is only the fallback (5.0 from 6 reviews, checked 14 Dec 2026). */
 export const GOOGLE_REVIEWS_URL = "https://maps.app.goo.gl/dfzBJfyBSNv1RbGs7";
 export const GOOGLE_RATING = { score: "5.0", count: 6 };
+/** Peak Pursuit on Tripadvisor. Null until the listing exists; the footer icon only shows once it's set. */
+export const TRIPADVISOR_URL: string | null = null;

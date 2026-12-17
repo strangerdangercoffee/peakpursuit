@@ -5,17 +5,28 @@ import { DIFFICULTY } from "@/lib/difficulty";
 import type { TrekSummary } from "@/lib/homeTreks";
 
 export type Length = "short" | "mid" | "long";
-export type Interest = "peaks" | "lakes" | "quiet" | "culture" | "any";
+export type Interest = "peaks" | "summit" | "lakes" | "classics" | "quiet" | "culture" | "any";
 export type QuizAnswers = { length: Length; level: Difficulty; interests: Interest[] };
 
 export const DAYS: Record<Length, [number, number]> = { short: [0, 9], mid: [10, 14], long: [15, 99] };
 
+/** The trip length each answer most likely means. On a tie, the trek closest to it wins. */
+const IDEAL_DAYS: Record<Length, number> = { short: 7, mid: 12, long: 19 };
+
 export const INTEREST_REASON: Record<Exclude<Interest, "any">, string> = {
   peaks: "Close-up views of 8,000 m peaks",
+  summit: "A summit day of your own",
   lakes: "Glacier lakes and high passes",
+  classics: "One of the great classic routes",
   quiet: "Quiet trails",
   culture: "Monasteries and local culture",
 };
+
+/** The line shown on a result for one interest. Peak climbs and walk-up summits read differently. */
+export function interestReason(t: TrekSummary, i: Exclude<Interest, "any">): string {
+  if (i === "summit") return t.tags.includes("peak") ? "A true peak climb, roped up with your guide" : "A summit day, no climbing gear needed";
+  return INTEREST_REASON[i];
+}
 
 /**
  * "The world's highest peaks": treks that get you close to 8,000 m mountains. That's every trek in the
@@ -35,6 +46,11 @@ export function interestFits(t: TrekSummary, i: Interest): boolean {
   switch (i) {
     case "peaks":
       return PEAK_REGIONS.includes(t.region) || PEAK_EXTRA.has(t.id);
+    case "summit":
+      // Peak climbs (Island Peak, Lobuche, Mera) plus treks built around a walk-up summit (Kalapathar, Chhukung Ri).
+      return t.tags.includes("peak") || /\bsummit\b/i.test(t.title);
+    case "classics":
+      return t.classic;
     case "lakes":
       return t.tags.includes("pass") || /lake|gokyo|tilicho|gosaikunda/i.test(t.title);
     case "quiet":
@@ -64,13 +80,20 @@ export function score(t: TrekSummary, a: QuizAnswers): number {
   const off = daysOff(t, a.length);
   s += off === 0 ? 3 : 1.5 - Math.min(4.5, off / 3); // any day outside their range costs more than our tie bonus
   const gap = Math.abs(DIFFICULTY[t.difficulty].rank - DIFFICULTY[a.level].rank);
-  s += [3, 1, -5, -8][gap]; // being far off on difficulty matters more than length: it's about fitness and safety
+  // Being far off on difficulty matters more than length or interests: it's about fitness and safety. Two levels
+  // off has to outweigh even a trek that fits every interest they picked.
+  s += [3, 1, -14, -18][gap];
   const picked = a.interests.filter((i) => i !== "any");
   const hits = picked.filter((i) => interestFits(t, i)).length;
   s += hits * 3;
   if (picked.length > 1 && hits === picked.length) s += 1; // fits everything they picked
-  if (picked.includes("quiet") && t.busy) s -= 4; // asked for quiet trails: busy routes drop down the list
+  // Asked for quiet trails: busy routes drop down the list. Not when they also asked for the classics,
+  // which are busy by nature; there the classic still counts and simply won't say "quiet".
+  if (picked.includes("quiet") && !picked.includes("classics") && t.busy) s -= 4;
   if (t.operator === "peakpursuit") s += 0.5; // treks we run ourselves come first on a tie
+  // Then the trek closest to the length they most likely meant, so ties don't simply go to whichever
+  // trek comes first in the data files (that kept Annapurna Base Camp and Island Peak out of every result).
+  s -= Math.min(0.3, Math.abs(t.days - IDEAL_DAYS[a.length]) * 0.03);
   return s;
 }
 
@@ -78,8 +101,12 @@ export function score(t: TrekSummary, a: QuizAnswers): number {
  * Best n treks. When scores are (nearly) tied, prefer a region not shown yet, so three equally good
  * matches show the range (say Manaslu, Makalu and Everest) instead of three treks in one valley.
  */
-export function rankTreks(treks: TrekSummary[], a: QuizAnswers, n = 3): TrekSummary[] {
-  const sorted = [...treks].map((t) => ({ t, s: score(t, a) })).sort((x, y) => y.s - x.s);
+export function rankTreks(treks: TrekSummary[], a: QuizAnswers, n = 3, random: () => number = Math.random): TrekSummary[] {
+  // "Surprise me": a little shake among the near-ties, so it really does surprise. The audit passes a fixed `random`.
+  const surprise = !a.interests.some((i) => i !== "any");
+  const sorted = [...treks]
+    .map((t) => ({ t, s: score(t, a) + (surprise ? random() * 0.5 : 0) }))
+    .sort((x, y) => y.s - x.s);
   const out: { t: TrekSummary; s: number }[] = [];
   while (out.length < n && sorted.length) {
     const best = sorted[0].s;
@@ -105,7 +132,7 @@ export function reasons(t: TrekSummary, a: QuizAnswers): { text: string; fit: bo
   if (diff === 0) out.push({ text: `${label}, right at your adventure level`, fit: true });
   else if (diff > 0) out.push({ text: `${label}: ${diff === 1 ? "one step" : "a lot"} more adventure than you picked`, fit: false });
   else out.push({ text: `${label}: ${diff === -1 ? "a little" : "much"} gentler than you picked`, fit: false });
-  for (const i of a.interests) if (i !== "any" && interestFits(t, i)) out.push({ text: INTEREST_REASON[i], fit: true });
+  for (const i of a.interests) if (i !== "any" && interestFits(t, i)) out.push({ text: interestReason(t, i), fit: true });
   return out;
 }
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GOOGLE_REVIEWS_URL } from "@/lib/contact";
+import { GOOGLE_REVIEWS_URL, TRIPADVISOR_URL } from "@/lib/contact";
 import Logo from "@/components/Logo";
 import { ALL_TREKS } from "@/data/treks";
 import { trekHref } from "@/lib/treks";
@@ -30,33 +30,24 @@ export default function Footer() {
               Himalayan Guiding, With Care. A Nepali-owned and operated trekking company
               in Kathmandu, running private and small-group treks planned around you.
             </p>
+            {/* Only links that go somewhere: Google now, Tripadvisor once TRIPADVISOR_URL is set. */}
             <div className="footer-social">
-              <a href="#" aria-label="Instagram">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+              <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" aria-label="Peak Pursuit on Google">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.35 11.1H12v3.2h5.35c-.5 2.4-2.6 3.9-5.35 3.9a6.2 6.2 0 1 1 0-12.4c1.5 0 2.9.55 3.95 1.5l2.4-2.4A9.6 9.6 0 0 0 12 2.4a9.6 9.6 0 1 0 0 19.2c5.5 0 9.5-3.9 9.5-9.4 0-.4-.05-.75-.15-1.1z" />
                 </svg>
               </a>
-              <a href="#" aria-label="Facebook">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                </svg>
-              </a>
-              <a href="#" aria-label="YouTube">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
-                  <polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" fill="var(--midnight)" />
-                </svg>
-              </a>
-              <a href="#" aria-label="TripAdvisor">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <circle cx="12" cy="12" r="10" opacity="0.3" />
-                  <text x="6" y="16" fontSize="10" fontWeight="bold">
-                    TA
-                  </text>
-                </svg>
-              </a>
+              {TRIPADVISOR_URL && (
+                <a href={TRIPADVISOR_URL} target="_blank" rel="noopener noreferrer" aria-label="Peak Pursuit on Tripadvisor">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <circle cx="7" cy="13" r="4" />
+                    <circle cx="17" cy="13" r="4" />
+                    <circle cx="7" cy="13" r="1.2" fill="currentColor" />
+                    <circle cx="17" cy="13" r="1.2" fill="currentColor" />
+                    <path d="M3 8.5c2.5-2 5.6-3 9-3s6.5 1 9 3" />
+                  </svg>
+                </a>
+              )}
             </div>
           </div>
           <div>
@@ -73,7 +64,7 @@ export default function Footer() {
             <ul className="footer-links">
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/prepare">Prepare for Your Trek</Link></li>
-              <li><a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">Google reviews</a></li>
+              <li><a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">Google Reviews</a></li>
               <li><Link href="/admin">Guide Portal</Link></li>
             </ul>
           </div>
@@ -82,7 +73,7 @@ export default function Footer() {
             <ul className="footer-links" style={{ marginBottom: "1.5rem" }}>
               <li><a href="mailto:namaste@peakpursuit.com">namaste@peakpursuit.com</a></li>
               <li><a href="tel:+9779851173143">+977 985-1173143</a></li>
-              <li><a href="#">Thamel, Kathmandu, Nepal</a></li>
+              <li><a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">Thamel, Kathmandu, Nepal</a></li>
             </ul>
             <Link
               href="/book"

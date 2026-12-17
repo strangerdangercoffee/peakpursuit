@@ -14,6 +14,13 @@ const BUSY_TREKS = new Set([
   "tibet-everest-north-base-camp",
 ]);
 
+/** Peak Pursuit's classic treks: the "Classic" label and Classics toggle on /treks, and "The famous classics" in the quiz. */
+export const CLASSICS = new Set([
+  "ebc", "gokyo", "3passes",
+  "annapurna-base-camp", "annapurna-poon-hill", "annapurna-circuit",
+  "manaslu-circuit", "langtang-valley",
+]);
+
 export interface TrekSummary {
   id: string;
   title: string;
@@ -31,6 +38,8 @@ export interface TrekSummary {
   operator: Operator;
   /** One of the busiest routes (see BUSY_TREKS). */
   busy: boolean;
+  /** One of the classics (see CLASSICS). */
+  classic: boolean;
 }
 
 export function trekSummaries(): TrekSummary[] {
@@ -50,6 +59,7 @@ export function trekSummaries(): TrekSummary[] {
     tags: t.tags,
     operator: t.operator,
     busy: BUSY_TREKS.has(t.id),
+    classic: CLASSICS.has(t.id),
   }));
 }
 
