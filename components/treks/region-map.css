@@ -39,7 +39,8 @@
   /* On phones the list moves under the map as a scrolling row. */
   .rgm-panel { position: static; width: auto; margin-top: 0.75rem; box-shadow: none; background: none; }
   .rgm-map-wrap { overflow: visible; border: 0; background: none; height: auto; }
-  .rgm-map, .rgm-cover { position: relative; height: 400px; border-radius: 16px; overflow: hidden; }
+  /* 400px of map left no room for the picked-trek card below it on a phone screen. */
+  .rgm-map, .rgm-cover { position: relative; height: 340px; border-radius: 16px; overflow: hidden; }
   .rgm-cover { position: absolute; top: 0; left: 0; right: 0; }
   .rgm-panel-title { padding: 0 0 0.4rem; }
   .rgm-list { display: flex; gap: 0.4rem; padding: 0 0 0.4rem; overflow-x: auto; scrollbar-width: thin; }
@@ -55,7 +56,18 @@
     box-shadow: none;
     border: 1px solid var(--border-dark);
   }
-  .rgm-card-actions { gap: 1rem; }
+  /* Compact: level and length share a line, so the card is ~120px instead of ~174px and
+     lands inside the screen along with the map it belongs to. */
+  .rgm-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0 0.6rem;
+  }
+  .rgm-card > .difficulty-badge { grid-column: 1; grid-row: 1; }
+  .rgm-card-meta { grid-column: 2; grid-row: 1; justify-self: start; }
+  .rgm-card-title { grid-column: 1 / -1; grid-row: 2; margin: 0.35rem 0 0; }
+  .rgm-card-actions { grid-column: 1 / -1; grid-row: 3; gap: 1rem; margin-top: 0.4rem; }
   .rgm-card-actions a, .rgm-card-actions button { min-height: 44px; display: inline-flex; align-items: center; }
   /* Chips scroll sideways; snap them so one never rests half cut off. */
   .rgm-list { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }

@@ -34,6 +34,7 @@ export default function RegionMap({ data, treks, poster }: { data: RegionMapData
   const mapRef = useRef<MLMap | null>(null);
   const labels = useRef<Record<string, HTMLSpanElement>>({});
   const listRef = useRef<HTMLUListElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [selected, setSelected] = useState<string | null>(null);
@@ -239,6 +240,17 @@ export default function RegionMap({ data, treks, poster }: { data: RegionMapData
     chip.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "nearest" });
   }, [selected]);
 
+  // Stacked (phone) layout only: the card is added below the list, so it can open just off the
+  // bottom of the screen. Nudge the page down by however much of it is hanging over, and no more,
+  // so the map stays where it is.
+  useEffect(() => {
+    if (!selected) return;
+    const card = cardRef.current;
+    if (!card || getComputedStyle(card).position !== "static") return;
+    const over = card.getBoundingClientRect().bottom - window.innerHeight + 12;
+    if (over > 0) window.scrollBy({ top: over, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [selected]);
+
   return (
     <div className="rgm" ref={wrapRef}>
       <div className="rgm-map-wrap">
@@ -280,7 +292,7 @@ export default function RegionMap({ data, treks, poster }: { data: RegionMapData
         </div>
 
         {selectedTrek && (
-          <div className="rgm-card" role="status">
+          <div className="rgm-card" role="status" ref={cardRef}>
             <DifficultyBadge level={selectedTrek.difficulty} size="sm" />
             <p className="rgm-card-title">{selectedTrek.title}</p>
             <p className="rgm-card-meta">{selectedTrek.days} days</p>
