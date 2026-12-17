@@ -32,6 +32,17 @@
 .rgm-card-actions { margin-top: 0.7rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .rgm-card-actions a { font-weight: 700; color: var(--amber-deep); text-decoration: underline; text-underline-offset: 3px; }
 .rgm-card-actions button { padding: 0; border: 0; background: none; font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--stone); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.rgm-card-close {
+  position: absolute; top: 0.4rem; right: 0.4rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--stone); cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.rgm-card-close:hover { background: var(--cream); color: var(--navy); }
+.rgm-card-close:focus-visible { outline: 3px solid var(--amber-light); outline-offset: 1px; }
+/* The card overlays the map here, so the X is the way out and the worded button is redundant. */
+.rgm-card-showall { display: none; }
 .rgm-note { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--stone); }
 
 @media (max-width: 760px) {
@@ -69,6 +80,9 @@
   .rgm-card-title { grid-column: 1 / -1; grid-row: 2; margin: 0.35rem 0 0; }
   .rgm-card-actions { grid-column: 1 / -1; grid-row: 3; gap: 1rem; margin-top: 0.4rem; }
   .rgm-card-actions a, .rgm-card-actions button { min-height: 44px; display: inline-flex; align-items: center; }
+  /* Nothing is covered down here, so an X would have nothing to close: say what it does. */
+  .rgm-card-close { display: none; }
+  .rgm-card-showall { display: inline-flex; }
   /* Chips scroll sideways; snap them so one never rests half cut off. */
   .rgm-list { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
   .rgm-item { scroll-snap-align: start; min-height: 44px; align-items: center; }

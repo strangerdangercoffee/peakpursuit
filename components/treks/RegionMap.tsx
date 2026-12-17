@@ -293,12 +293,21 @@ export default function RegionMap({ data, treks, poster }: { data: RegionMapData
 
         {selectedTrek && (
           <div className="rgm-card" role="status" ref={cardRef}>
+            {/* Two ways back to the whole region, one per layout. On a wide screen the card sits
+                on top of the map, so an X in its corner reads as "put this back"; stacked under
+                the map on a phone there is nothing to close, so the action is spelled out. CSS
+                shows exactly one of them. */}
+            <button type="button" className="rgm-card-close" onClick={() => setSelected(null)} aria-label="Show all treks">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
             <DifficultyBadge level={selectedTrek.difficulty} size="sm" />
             <p className="rgm-card-title">{selectedTrek.title}</p>
             <p className="rgm-card-meta">{selectedTrek.days} days</p>
             <div className="rgm-card-actions">
               <Link href={selectedTrek.href}>View this trek</Link>
-              <button type="button" onClick={() => setSelected(null)}>Show all treks</button>
+              <button type="button" className="rgm-card-showall" onClick={() => setSelected(null)}>Show all treks</button>
             </div>
           </div>
         )}
