@@ -908,8 +908,8 @@ function BookInner() {
             <a href="https://wa.me/9779851173143" style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.87rem", color: "var(--stone-dark)", padding: "0.5rem 0", borderBottom: "1px solid var(--border-dark)" }}>
               <span><Icon name="chat" /></span> WhatsApp us
             </a>
-            <a href="mailto:namaste@peakpursuit.com" style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.87rem", color: "var(--stone-dark)", padding: "0.5rem 0" }}>
-              <span><Icon name="mail" /></span> namaste@peakpursuit.com
+            <a href="mailto:support@peakpursuitnepal.com" style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontSize: "0.87rem", color: "var(--stone-dark)", padding: "0.5rem 0" }}>
+              <span><Icon name="mail" /></span> support@peakpursuitnepal.com
             </a>
           </div>
         </div>
