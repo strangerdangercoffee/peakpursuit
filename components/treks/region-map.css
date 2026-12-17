@@ -83,6 +83,18 @@
   /* Nothing is covered down here, so an X would have nothing to close: say what it does. */
   .rgm-card-close { display: none; }
   .rgm-card-showall { display: inline-flex; }
+  /* Both actions sat here as matching underlined links. The one we want tapped becomes the
+     filled Marigold button the rest of the site uses; the way back stays quiet. */
+  .rgm-card-actions a {
+    padding: 0.6rem 1.1rem;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background: var(--amber-light);
+    color: #10355A;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .rgm-card-actions a:active { background: var(--gold); }
   /* Chips scroll sideways; snap them so one never rests half cut off. */
   .rgm-list { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
   .rgm-item { scroll-snap-align: start; min-height: 44px; align-items: center; }
