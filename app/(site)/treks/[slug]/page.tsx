@@ -27,9 +27,8 @@ import { UnitAlt, UnitDist, UnitText, UnitsProvider, UnitsToggle } from "@/lib/u
 import { hoursLabel, walkHours } from "@/lib/walking";
 import { DIFFICULTY, altLabel, getRegion, maxAltShort, getTrekBySlug, hasTrekPage, priceLabel, similarTreks, trekHref, trekImageSrc, trekPath, trekSlug } from "@/lib/treks";
 
-// Prototype: only treks listed in TREK_PAGES_LIVE get a page; other slugs 404.
-export const dynamicParams = false;
-
+// Unknown slugs 404 in the page below. Leave dynamic params on: Cloudflare has no
+// prerender cache, and `dynamicParams = false` turns every cache miss into a 404.
 export function generateStaticParams() {
   return ALL_TREKS.filter(hasTrekPage).map((t) => ({ slug: trekSlug(t) }));
 }
