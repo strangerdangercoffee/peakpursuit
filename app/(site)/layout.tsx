@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { treksMenu } from "@/lib/navMenu";
 
 export default function SiteLayout({
   children,
@@ -8,7 +9,7 @@ export default function SiteLayout({
 }) {
   return (
     <>
-      <Nav />
+      <Nav menu={treksMenu()} />
       {children}
       <Footer />
     </>

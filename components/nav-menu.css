@@ -1,0 +1,78 @@
+/* Treks menu in the top bar: a panel on desktop, an expanding section in the phone menu. */
+
+.nav-hamburger { background: none; border: 0; }
+
+.nav-has-menu { position: static; }
+.nav-menu-row { display: inline-flex; align-items: center; gap: 0.15rem; }
+.nav-menu-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px;
+  background: none; color: rgba(255,255,255,0.85); cursor: pointer;
+  transition: color var(--transition), transform var(--transition);
+}
+.nav-menu-toggle:hover { color: var(--amber-light); }
+.nav-has-menu.is-open .nav-menu-toggle svg { transform: rotate(180deg); }
+.nav-has-menu.is-open > .nav-menu-row > a { color: var(--amber-light); }
+
+/* Desktop panel: drops from the bar, lined up with the page content. */
+.mega {
+  position: fixed; top: 72px; left: 0; right: 0;
+  background: var(--white);
+  border-bottom: 1px solid var(--border-dark);
+  box-shadow: var(--shadow-lg);
+  z-index: 999;
+}
+.mega[hidden] { display: none; }
+.mega-inner {
+  max-width: 1200px; margin: 0 auto; padding: 1.75rem 2rem 1.25rem;
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.5rem;
+}
+.mega-head {
+  margin: 0 0 0.5rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--amber-deep);
+}
+.mega-col .mega-list + .mega-head { margin-top: 1.25rem; }
+.mega-list { list-style: none; margin: 0; padding: 0; }
+.mega-col-wide .mega-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+.nav-links .mega a { display: block; padding: 0.45rem 0; color: var(--stone-dark); font-size: 0.95rem; }
+.nav-links .mega a:hover .mega-label { color: var(--amber-deep); text-decoration: underline; text-underline-offset: 3px; }
+.mega-label { display: block; font-weight: 600; color: var(--navy); }
+.nav-links .mega a[aria-current="page"] .mega-label { color: var(--amber-deep); }
+.mega-note { display: block; font-size: 0.8rem; color: var(--stone); font-weight: 400; }
+
+.nav-links .mega a.mega-feature {
+  display: flex; flex-direction: column; padding: 0; border-radius: 14px; overflow: hidden;
+  background: var(--cream); border: 1px solid var(--border-dark);
+}
+.mega-feature img { width: 100%; height: 130px; object-fit: cover; object-position: 35% center; }
+.mega-feature-body { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 1rem 1rem; }
+.mega-feature-title { font-weight: 700; color: var(--navy); }
+.mega-feature-text { font-size: 0.88rem; line-height: 1.45; color: var(--stone-dark); }
+.mega-feature-cta { margin-top: 0.2rem; font-weight: 700; font-size: 0.9rem; color: var(--amber-deep); }
+.nav-links .mega a.mega-feature:hover .mega-feature-cta { text-decoration: underline; text-underline-offset: 3px; }
+
+.mega-foot { max-width: 1200px; margin: 0 auto; padding: 0.9rem 2rem 1.1rem; border-top: 1px solid var(--border-dark); }
+.nav-links .mega-foot a { display: inline-block; padding: 0.2rem 0; font-weight: 700; color: var(--navy); }
+.nav-links .mega-foot a:hover { color: var(--amber-deep); }
+
+/* Phone menu: Treks expands in place, in the same dark overlay as the other links. */
+@media (max-width: 768px) {
+  /* A backdrop-filter makes the bar the box that position:fixed children measure from, which
+     squashed the full-screen phone menu into the 72px bar once the page was scrolled. */
+  .nav.scrolled { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--midnight); }
+  .nav-links.open { overflow-y: auto; }
+  .nav-has-menu { width: 100%; }
+  .nav-menu-row { gap: 0.5rem; }
+  .nav-menu-toggle { width: 36px; height: 36px; }
+  .mega { position: static; background: none; border: 0; box-shadow: none; }
+  .mega-inner { display: block; padding: 0.25rem 0 0 0.9rem; border-left: 2px solid rgba(255,255,255,0.18); }
+  .mega-col + .mega-col { margin-top: 1rem; }
+  .mega-list, .mega-col-wide .mega-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  .mega-head { color: var(--amber-light); margin-top: 0.5rem; }
+  .nav-links.open .mega a { font-size: 1rem; padding: 0.35rem 0; color: rgba(255,255,255,0.9); }
+  .mega-label { color: var(--white); }
+  .mega-note { color: rgba(255,255,255,0.6); }
+  .nav-links .mega a.mega-feature { display: none; }
+  .mega-foot { padding: 0.75rem 0 0 0.9rem; border-top: 0; }
+  .nav-links.open .mega-foot a { color: var(--amber-light); font-size: 1rem; }
+}
