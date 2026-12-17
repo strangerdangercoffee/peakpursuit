@@ -572,3 +572,46 @@
 
 /* Trek pages: the section bar has the trek's own Book button, so hide the general one on desktop. */
 @media (min-width: 769px) { .nav-cta-item-trek { display: none; } }
+
+/* ══════════ Mobile audit (Dec 2026): the phone menu ══════════ */
+@media (max-width: 768px) {
+  /* "Book a Trek" is a button, not a menu link. The .nav-links.open a rule above is more
+     specific than .nav-cta, so it was stripping the button's side padding and shrinking it
+     to the width of its own text. Give it the full width of the menu, its own padding and a
+     rule above it, so it reads as the one action rather than a fifth link. */
+  .nav-links.open li:has(> .nav-cta) {
+    width: 100%;
+    margin-top: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .nav-links.open .nav-cta {
+    display: block;
+    width: 100%;
+    padding: 0.95rem 1.25rem;
+    text-align: center;
+    font-size: 1.05rem;
+    border-radius: var(--radius-sm);
+  }
+  /* The hamburger was a 32 × 24 target. Phones want 44 × 44 (WCAG 2.2 / platform guidance). */
+  .nav-hamburger {
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin-right: -8px;
+  }
+  /* Menu links: 1.2rem text in 0.5rem of padding is a 36px row. Take it to 44px. */
+  .nav-links.open > li > a,
+  .nav-links.open .nav-menu-row > a { padding-block: 0.6rem; min-height: 44px; display: flex; align-items: center; }
+  .nav-links.open .nav-menu-toggle { width: 44px; height: 44px; }
+}
+
+/* ══════════ Mobile audit (Dec 2026): thumb-sized targets ══════════ */
+@media (max-width: 768px) {
+  /* Footer links were 29px rows in a stacked list — easy to mis-tap on the neighbour. */
+  .footer-links a { padding-block: 0.5rem; min-height: 40px; }
+  .footer-bottom a { padding-block: 0.4rem; min-height: 36px; }
+  /* The m / ft switch is small on a phone, and it changes every figure on the page. */
+  .units-toggle button { min-height: 40px; min-width: 44px; }
+}

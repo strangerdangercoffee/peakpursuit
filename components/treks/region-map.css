@@ -44,5 +44,20 @@
   .rgm-panel-title { padding: 0 0 0.4rem; }
   .rgm-list { display: flex; gap: 0.4rem; padding: 0 0 0.4rem; overflow-x: auto; scrollbar-width: thin; }
   .rgm-item { white-space: nowrap; border: 1px solid #C5D7E8; border-radius: 999px; padding: 0.45rem 0.8rem; background: var(--white); }
-  .rgm-card { left: 0.6rem; right: auto; top: 0.6rem; bottom: auto; }
+  /* Mobile audit (Dec 2026): the picked-trek card used to float over the top-left of the
+     map, covering the terrain and the route it was describing. On a phone there is room
+     under the trek chips, so it sits there instead and the map stays whole. */
+  .rgm-card {
+    position: static;
+    width: auto;
+    margin-top: 0.6rem;
+    padding: 0.85rem 1rem 0.95rem;
+    box-shadow: none;
+    border: 1px solid var(--border-dark);
+  }
+  .rgm-card-actions { gap: 1rem; }
+  .rgm-card-actions a, .rgm-card-actions button { min-height: 44px; display: inline-flex; align-items: center; }
+  /* Chips scroll sideways; snap them so one never rests half cut off. */
+  .rgm-list { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .rgm-item { scroll-snap-align: start; min-height: 44px; align-items: center; }
 }

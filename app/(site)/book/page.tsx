@@ -450,7 +450,7 @@ function BookInner() {
                         }}
                       >
                         <div className="trek-option-radio" />
-                        <div style={{ flex: 1 }}>
+                        <div className="trek-option-body">
                           <div className="trek-option-region">{g.info.name}</div>
                           <div className="trek-option-name">{t.title}</div>
                           <div className="trek-option-meta">
@@ -482,7 +482,7 @@ function BookInner() {
                     }}
                   >
                     <div className="trek-option-radio" />
-                    <div style={{ flex: 1 }}>
+                    <div className="trek-option-body">
                       <div className="trek-option-name">Bespoke / Custom Trek</div>
                       <div className="trek-option-meta">
                         <span className="meta-item"><Icon name="calendar" /> Flexible</span>

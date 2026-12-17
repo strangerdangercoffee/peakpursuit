@@ -378,3 +378,27 @@ a.rv-name:hover { color: var(--white); text-decoration: underline; text-underlin
 .hero-rating { text-shadow: 0 1px 2px rgba(7,21,38,0.6); }
 /* Rating sits a little further from the buttons, as its own quiet line. */
 .hero-rating { margin-top: clamp(2rem, 4.5vh, 2.75rem); }
+
+/* ══════════ Mobile audit (Dec 2026): the quiz on a phone ══════════ */
+/* The photo choices are a locked 1 / 1 square with overflow hidden and the label pinned to
+   the bottom. Two squares across a phone is about 130px each, and the longer labels
+   ("Glacier lakes and high passes") need more lines than that leaves, so the top of the
+   label was being clipped off. Let the tile take the height its label needs instead:
+   the photo keeps a 150px minimum and the row equalises to the tallest card. */
+@media (max-width: 600px) {
+  .quiz-options-photos .quiz-photo,
+  .quiz-photo { aspect-ratio: auto; min-height: 9.5rem; }
+  .quiz-photo .quiz-option-label { font-size: 0.95rem; padding: 0.7rem 0.75rem; line-height: 1.3; }
+  .quiz-photo::after { background: linear-gradient(to top, rgba(10,30,52,0.9) 0%, rgba(10,30,52,0.55) 45%, rgba(10,30,52,0.12) 75%, transparent 100%); }
+  /* The tick sat over the label on short tiles. */
+  .quiz-check { width: 1.4rem; height: 1.4rem; top: 0.5rem; right: 0.5rem; }
+  /* Long hints inside the one-column cards shouldn't push the card wider than the quiz. */
+  .quiz-option { padding: 0.95rem 1rem 1rem; overflow-wrap: anywhere; }
+  .quiz-option-hint { font-size: 0.9rem; }
+  /* "Show my treks" and "Or just surprise me" stack rather than squeeze onto one line. */
+  .quiz-finish-row { gap: 0.9rem; }
+  .quiz-finish-row .quiz-finish { width: 100%; justify-content: center; }
+  .quiz-finish-row .quiz-surprise { width: 100%; text-align: center; min-height: 44px; }
+  /* The dial and its four choices: keep the needle from crowding the first option. */
+  .dial { gap: 1rem; }
+}

@@ -325,3 +325,29 @@
   .addon-option { flex-wrap: wrap; }
   .addon-price { flex-direction: row; gap: 0.35rem; align-items: baseline; margin-left: 2.1rem; }
 }
+
+/* ══════════ Mobile audit (Dec 2026): the booking flow on a phone ══════════ */
+@media (max-width: 640px) {
+  /* The single column was `1fr`, and a grid item's automatic minimum is its content, so the
+     widest trek row (a nowrap difficulty badge beside a nowrap price) stretched the whole
+     column to 428px inside a 375px screen and the page scrolled sideways. */
+  .booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2rem 1.25rem;
+    gap: 2rem;
+  }
+  .step-card { padding: 1.5rem 1.25rem; }
+  /* With the page no longer stretching, the trek rows need somewhere to put the price. */
+  .trek-option { flex-wrap: wrap; padding: 1rem; gap: 0.6rem 0.75rem; }
+  .trek-option-body { min-width: 0; }
+  .trek-option-price { margin-left: 0; width: 100%; padding-left: calc(20px + 0.75rem); }
+  /* A centred flex row that overflows its scroll container cannot be scrolled back to the
+     start, so step 1 was unreachable. Start the row at the left once it has to scroll. */
+  .booking-steps { justify-content: flex-start; }
+  .step-btn { padding: 0.9rem 1.1rem; }
+  /* Calendar days are ~36px across on a phone — as wide as seven columns allow. Height is
+     free, so make each day a taller target and cut the mis-taps on the date picker. */
+  .calendar-body { padding: 0.75rem; }
+  .cal-cell { aspect-ratio: auto; min-height: 44px; }
+  .calendar-nav-btn { width: 40px; height: 40px; }
+}
