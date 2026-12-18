@@ -11,6 +11,10 @@ import { getReviews } from "@/lib/googleReviews";
 import { hasRegionPage, regionPath } from "@/lib/regions";
 import { WHATSAPP_URL, whatsappWith } from "@/lib/contact";
 
+// Rendered per request so the Google reviews are fetched at runtime (cached for a week in lib/googleReviews.ts),
+// not frozen into the build.
+export const dynamic = "force-dynamic";
+
 /** Treks shown under "Popular treks", in this order. */
 // Three of Nepal's best-known treks, from a short, easy one to a two-week classic.
 const POPULAR = ["ebc", "annapurna-base-camp", "annapurna-poon-hill"];

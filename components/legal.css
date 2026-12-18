@@ -1,0 +1,25 @@
+.legal { padding: 4.5rem 1.5rem 5.5rem; }
+.legal-inner { max-width: 40rem; margin: 0 auto; color: var(--stone-dark); }
+.legal h1 { color: var(--navy); margin: 0 0 0.4rem; }
+.legal-updated { color: var(--stone); font-size: 0.95rem; margin: 0 0 1.75rem; }
+.legal h2 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 2.25rem 0 0.55rem;
+}
+.legal p, .legal li { line-height: 1.7; margin: 0 0 0.9rem; }
+.legal ul { margin: 0 0 0.9rem; padding-left: 1.2rem; }
+.legal a { color: var(--amber); }
+.legal a:hover { text-decoration: underline; }
+.legal-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-dark);
+  font-size: 0.95rem;
+}
+.legal-related a[aria-current="page"] { color: var(--stone); pointer-events: none; text-decoration: none; }

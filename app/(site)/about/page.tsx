@@ -7,6 +7,10 @@ import { TESTIMONIALS } from "@/data/testimonials";
 import { whatsappWith } from "@/lib/contact";
 import { getReviews } from "@/lib/googleReviews";
 
+// Rendered per request so the Google reviews are fetched at runtime (cached for a week in lib/googleReviews.ts),
+// not frozen into the build.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "About Peak Pursuit | Himalayan Guiding, With Care",
   description:

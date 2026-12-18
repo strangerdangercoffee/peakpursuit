@@ -97,9 +97,9 @@ export default function Footer() {
         <div className="footer-bottom">
           <span>© 2026 Peak Pursuit Trekking · Kathmandu, Nepal</span>
           <span style={{ display: "flex", gap: "1.5rem" }}>
-            <a href="#" style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.82rem" }}>Privacy Policy</a>
-            <a href="#" style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.82rem" }}>Terms</a>
-            <a href="#" style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.82rem" }}>Cancellation</a>
+            <Link href="/privacy" style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.82rem" }}>Privacy Policy</Link>
+            <Link href="/terms" style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.82rem" }}>Terms</Link>
+            <Link href="/cancellation" style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.82rem" }}>Cancellation</Link>
           </span>
         </div>
       </div>

@@ -24,7 +24,7 @@ custom domains and a `*.workers.dev` URL.
    ```
 4. **Secrets.** Set each value from `.env.example` that you use
    (`ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
-   `WHATSAPP_*`, `PARTNER_REFERRAL_CODES`):
+   `WHATSAPP_*`, `PARTNER_REFERRAL_CODES`, `GOOGLE_MAPS_API_KEY`, `GOOGLE_PLACE_ID`):
    ```bash
    npx wrangler secret put ADMIN_PASSWORD
    ```
@@ -35,6 +35,7 @@ custom domains and a `*.workers.dev` URL.
      "Edit Cloudflare Workers" template and adding **Account → D1 → Edit**
    - secret `CLOUDFLARE_ACCOUNT_ID`: shown on the Workers & Pages overview page
    - variable `NEXT_PUBLIC_SITE_URL`, e.g. `https://peakpursuit.com`
+   - variable `NEXT_PUBLIC_ARCGIS_API_KEY` (baked into the build, so it must be here, not only in Cloudflare)
 6. **Webhooks.** Point Stripe at `https://<your-domain>/api/stripe/webhook` and WhatsApp at
    `https://<your-domain>/api/whatsapp/webhook`.
 
@@ -68,3 +69,12 @@ Reset the local database by deleting `.wrangler/state` and re-running the migrat
 - **SQLite types.** Timestamps are ISO text and booleans are 0/1 (the service layer converts).
 - **Existing local data** from the old embedded Postgres (`.data/`) is not carried over.
 - **Backups.** D1 has Time Travel (30-day point-in-time restore): `npx wrangler d1 time-travel info peakpursuit`.
+
+## Build-time vs runtime variables
+
+- `NEXT_PUBLIC_*` (site URL, ArcGIS key) are compiled into the browser bundle during the GitHub Action build.
+  Set them as GitHub Actions **variables** and list them in the workflow's build `env`. Changing one needs a new deploy.
+- Everything else (`GOOGLE_MAPS_API_KEY`, Stripe, WhatsApp, admin) is read by the Worker at runtime.
+  Set it as a Cloudflare **secret** (`wrangler secret put NAME`); no redeploy needed.
+- The Google key is used server-side, so in Google Cloud restrict it by **API** (Places API (New)) only.
+  An "HTTP referrer" restriction would block it, because Worker requests carry no referrer.

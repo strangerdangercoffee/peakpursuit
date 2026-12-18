@@ -93,7 +93,34 @@ async function findPlaceId(key: string): Promise<string | undefined> {
   return hit?.id;
 }
 
+/**
+ * On Cloudflare Workers there is no Next.js data cache, so `next.revalidate` does nothing. Instead the
+ * finished result is kept in the Workers Cache API (per data centre) for a week. Elsewhere (next dev)
+ * `caches.default` doesn't exist and every call goes straight to Google.
+ */
+type WorkersCache = { match(r: Request): Promise<Response | undefined>; put(r: Request, res: Response): Promise<void> };
+const workersCache = (): WorkersCache | null => (globalThis as unknown as { caches?: { default?: WorkersCache } }).caches?.default ?? null;
+const CACHE_KEY = "https://reviews.cache.internal/google";
+
 export async function getReviews(): Promise<Reviews> {
+  const cache = workersCache();
+  const cacheKey = new Request(CACHE_KEY);
+  if (cache) {
+    const hit = await cache.match(cacheKey).catch(() => undefined);
+    if (hit) return (await hit.json()) as Reviews;
+  }
+  const reviews = await loadReviews();
+  if (cache) {
+    // A week for real Google data; five minutes for the fallback so a bad key or outage is retried soon.
+    const ttl = reviews.fromGoogle ? REFRESH_SECONDS : 300;
+    await cache
+      .put(cacheKey, new Response(JSON.stringify(reviews), { headers: { "Content-Type": "application/json", "Cache-Control": `public, max-age=${ttl}` } }))
+      .catch(() => {});
+  }
+  return reviews;
+}
+
+async function loadReviews(): Promise<Reviews> {
   const key = process.env.GOOGLE_MAPS_API_KEY;
   if (!key) return fallback();
   try {
