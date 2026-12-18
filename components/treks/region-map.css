@@ -32,6 +32,17 @@
 .rgm-card-actions { margin-top: 0.7rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .rgm-card-actions a { font-weight: 700; color: var(--amber-deep); text-decoration: underline; text-underline-offset: 3px; }
 .rgm-card-actions button { padding: 0; border: 0; background: none; font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--stone); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.rgm-card-close {
+  position: absolute; top: 0.4rem; right: 0.4rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--stone); cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.rgm-card-close:hover { background: var(--cream); color: var(--navy); }
+.rgm-card-close:focus-visible { outline: 3px solid var(--amber-light); outline-offset: 1px; }
+/* The card overlays the map here, so the X is the way out and the worded button is redundant. */
+.rgm-card-showall { display: none; }
 .rgm-note { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--stone); }
 
 @media (max-width: 760px) {
@@ -39,10 +50,52 @@
   /* On phones the list moves under the map as a scrolling row. */
   .rgm-panel { position: static; width: auto; margin-top: 0.75rem; box-shadow: none; background: none; }
   .rgm-map-wrap { overflow: visible; border: 0; background: none; height: auto; }
-  .rgm-map, .rgm-cover { position: relative; height: 400px; border-radius: 16px; overflow: hidden; }
+  /* 400px of map left no room for the picked-trek card below it on a phone screen. */
+  .rgm-map, .rgm-cover { position: relative; height: 340px; border-radius: 16px; overflow: hidden; }
   .rgm-cover { position: absolute; top: 0; left: 0; right: 0; }
   .rgm-panel-title { padding: 0 0 0.4rem; }
   .rgm-list { display: flex; gap: 0.4rem; padding: 0 0 0.4rem; overflow-x: auto; scrollbar-width: thin; }
   .rgm-item { white-space: nowrap; border: 1px solid #C5D7E8; border-radius: 999px; padding: 0.45rem 0.8rem; background: var(--white); }
-  .rgm-card { left: 0.6rem; right: auto; top: 0.6rem; bottom: auto; }
+  /* Mobile audit (Dec 2026): the picked-trek card used to float over the top-left of the
+     map, covering the terrain and the route it was describing. On a phone there is room
+     under the trek chips, so it sits there instead and the map stays whole. */
+  .rgm-card {
+    position: static;
+    width: auto;
+    margin-top: 0.6rem;
+    padding: 0.85rem 1rem 0.95rem;
+    box-shadow: none;
+    border: 1px solid var(--border-dark);
+  }
+  /* Compact: level and length share a line, so the card is ~120px instead of ~174px and
+     lands inside the screen along with the map it belongs to. */
+  .rgm-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0 0.6rem;
+  }
+  .rgm-card > .difficulty-badge { grid-column: 1; grid-row: 1; }
+  .rgm-card-meta { grid-column: 2; grid-row: 1; justify-self: start; }
+  .rgm-card-title { grid-column: 1 / -1; grid-row: 2; margin: 0.35rem 0 0; }
+  .rgm-card-actions { grid-column: 1 / -1; grid-row: 3; gap: 1rem; margin-top: 0.4rem; }
+  .rgm-card-actions a, .rgm-card-actions button { min-height: 44px; display: inline-flex; align-items: center; }
+  /* Nothing is covered down here, so an X would have nothing to close: say what it does. */
+  .rgm-card-close { display: none; }
+  .rgm-card-showall { display: inline-flex; }
+  /* Both actions sat here as matching underlined links. The one we want tapped becomes the
+     filled Marigold button the rest of the site uses; the way back stays quiet. */
+  .rgm-card-actions a {
+    padding: 0.6rem 1.1rem;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background: var(--amber-light);
+    color: #10355A;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .rgm-card-actions a:active { background: var(--gold); }
+  /* Chips scroll sideways; snap them so one never rests half cut off. */
+  .rgm-list { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .rgm-item { scroll-snap-align: start; min-height: 44px; align-items: center; }
 }

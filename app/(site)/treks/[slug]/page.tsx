@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 const WHATSAPP = "https://wa.me/9779851173143"; // same number as the footer
-const EMAIL = "namaste@peakpursuit.com";
+const EMAIL = "support@peakpursuitnepal.com";
 
 const EVERY_TREK: { icon: IconName; title: string; text: string }[] = [
   { icon: "meal", title: "Three meals a day", text: "Plus three cups of tea or coffee a day on the trek. Snacks are extra." },

@@ -42,6 +42,7 @@ const STANDARD: PackGroup[] = [
     items: [
       { id: "daypack", text: "Daypack (25–35 L) with a rain cover" },
       { id: "liner", text: "Sleeping bag liner, for extra warmth" },
+      { id: "earplugs", text: "Earplugs — teahouse walls are thin" },
     ],
   },
   {

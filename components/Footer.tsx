@@ -71,7 +71,7 @@ export default function Footer() {
           <div>
             <div className="footer-heading">Contact &amp; Book</div>
             <ul className="footer-links" style={{ marginBottom: "1.5rem" }}>
-              <li><a href="mailto:namaste@peakpursuit.com">namaste@peakpursuit.com</a></li>
+              <li><a href="mailto:support@peakpursuitnepal.com">support@peakpursuitnepal.com</a></li>
               <li><a href="tel:+9779851173143">+977 985-1173143</a></li>
               <li><a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">Thamel, Kathmandu, Nepal</a></li>
             </ul>

@@ -749,3 +749,45 @@
 .tp-subnav .tp-subnav-book { transition: opacity 0.2s ease, visibility 0.2s; }
 .tp-subnav.watch-hero:not(.is-past-hero) .tp-subnav-book { opacity: 0; visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .tp-subnav .tp-subnav-book { transition: none; } }
+
+/* ══════════ Mobile audit (Dec 2026): hero legibility on a phone ══════════ */
+/* The audit pass above took the glass boxes off the hero facts, so on a phone the
+   tagline, facts and price sit straight on the photo — and the shade is at its
+   lightest (0.25–0.62) exactly where they fall. Over snow that is unreadable.
+   Darken the shade on small screens and lift the quieter greys, so every line of
+   white text clears 7:1 against the photo behind it. */
+@media (max-width: 640px) {
+  .tp-hero-shade {
+    background: linear-gradient(
+      to top,
+      rgba(7, 21, 38, 0.94) 0%,
+      rgba(7, 21, 38, 0.88) 42%,
+      rgba(9, 27, 46, 0.78) 72%,
+      rgba(9, 27, 46, 0.58) 100%
+    );
+  }
+  .tp-title { text-shadow: 0 2px 18px rgba(7, 21, 38, 0.55); }
+  .tp-crumbs { color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 10px rgba(7, 21, 38, 0.6); }
+  .tp-tagline { color: rgba(255, 255, 255, 0.95); }
+  .tp-facts { padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.24); }
+  .tp-facts dt { color: rgba(255, 255, 255, 0.88); }
+  .tp-facts > div { border-left-color: rgba(255, 255, 255, 0.24); }
+  .tp-price { color: rgba(255, 255, 255, 0.92); }
+  .tp-deposit { color: rgba(255, 255, 255, 0.88); }
+}
+
+/* Mobile audit (Dec 2026): the (i) tip is a 26 × 28 icon. Widen the hit area to a thumb
+   without moving anything, so the inline text around it keeps its spacing. */
+@media (max-width: 768px) {
+  .infotip-btn { position: relative; }
+  .infotip-btn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+  .infotip-has-text .infotip-btn::after { content: none; }
+}

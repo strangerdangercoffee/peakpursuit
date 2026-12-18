@@ -33,6 +33,8 @@ export default function RegionMap({ data, treks, poster }: { data: RegionMapData
   const mapEl = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const labels = useRef<Record<string, HTMLSpanElement>>({});
+  const listRef = useRef<HTMLUListElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [selected, setSelected] = useState<string | null>(null);
@@ -153,6 +155,13 @@ export default function RegionMap({ data, treks, poster }: { data: RegionMapData
             if (off) continue;
             el.classList.remove("rgm-hidden");
             const r = el.getBoundingClientRect();
+            // A label that runs past the edge of the map reads as a cut-off word ("Island P…"),
+            // which is worse than not showing it. Narrow screens hit this often.
+            const frame = map.getCanvas().getBoundingClientRect();
+            if (r.left < frame.left || r.right > frame.right) {
+              el.classList.add("rgm-hidden");
+              continue;
+            }
             if (kept.some((k) => r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top)) el.classList.add("rgm-hidden");
             else kept.push(r);
           }
@@ -220,6 +229,28 @@ export default function RegionMap({ data, treks, poster }: { data: RegionMapData
     fitTo(selected ? trekLine(data, selected) : overviewCoords, true);
   }, [selected, status, data, fitTo, overviewCoords]);
 
+  // On a phone the trek list is a row that scrolls sideways, so a trek picked by tapping its
+  // line on the map would otherwise be highlighted somewhere off-screen.
+  useEffect(() => {
+    if (!selected) return;
+    const list = listRef.current;
+    const chip = list?.querySelector<HTMLElement>(`[data-trek="${CSS.escape(selected)}"]`);
+    if (!list || !chip) return;
+    if (list.scrollWidth <= list.clientWidth) return;
+    chip.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "nearest" });
+  }, [selected]);
+
+  // Stacked (phone) layout only: the card is added below the list, so it can open just off the
+  // bottom of the screen. Nudge the page down by however much of it is hanging over, and no more,
+  // so the map stays where it is.
+  useEffect(() => {
+    if (!selected) return;
+    const card = cardRef.current;
+    if (!card || getComputedStyle(card).position !== "static") return;
+    const over = card.getBoundingClientRect().bottom - window.innerHeight + 12;
+    if (over > 0) window.scrollBy({ top: over, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [selected]);
+
   return (
     <div className="rgm" ref={wrapRef}>
       <div className="rgm-map-wrap">
@@ -235,12 +266,13 @@ export default function RegionMap({ data, treks, poster }: { data: RegionMapData
           <p className="rgm-panel-title" id="rgm-list-title">
             {treks.length} treks on the map
           </p>
-          <ul className="rgm-list" aria-labelledby="rgm-list-title">
+          <ul className="rgm-list" aria-labelledby="rgm-list-title" ref={listRef}>
             {treks.map((t) => (
               <li key={t.id}>
                 <button
                   type="button"
                   className={`rgm-item${selected === t.id ? " is-on" : ""}`}
+                  data-trek={t.id}
                   aria-pressed={selected === t.id}
                   onClick={() => setSelected(selected === t.id ? null : t.id)}
                   onMouseEnter={() => setHovered(t.id)}
@@ -260,13 +292,22 @@ export default function RegionMap({ data, treks, poster }: { data: RegionMapData
         </div>
 
         {selectedTrek && (
-          <div className="rgm-card" role="status">
+          <div className="rgm-card" role="status" ref={cardRef}>
+            {/* Two ways back to the whole region, one per layout. On a wide screen the card sits
+                on top of the map, so an X in its corner reads as "put this back"; stacked under
+                the map on a phone there is nothing to close, so the action is spelled out. CSS
+                shows exactly one of them. */}
+            <button type="button" className="rgm-card-close" onClick={() => setSelected(null)} aria-label="Show all treks">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
             <DifficultyBadge level={selectedTrek.difficulty} size="sm" />
             <p className="rgm-card-title">{selectedTrek.title}</p>
             <p className="rgm-card-meta">{selectedTrek.days} days</p>
             <div className="rgm-card-actions">
               <Link href={selectedTrek.href}>View this trek</Link>
-              <button type="button" onClick={() => setSelected(null)}>Show all treks</button>
+              <button type="button" className="rgm-card-showall" onClick={() => setSelected(null)}>Show all treks</button>
             </div>
           </div>
         )}
