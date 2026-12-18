@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { WHATSAPP_URL } from "@/lib/contact";
+import { EMAIL, WHATSAPP_URL } from "@/lib/contact";
 import LegalDoc from "@/components/LegalDoc";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export default function CancellationPage() {
 
       <h2>How to cancel</h2>
       <p>
-        Email <a href="mailto:namaste@peakpursuit.com">namaste@peakpursuit.com</a> or message us on{" "}
+        Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or message us on{" "}
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a>. Tell us the
         trek and the start date. The day we receive the message is the cancellation date. Days are
         counted back from the morning the trek starts.

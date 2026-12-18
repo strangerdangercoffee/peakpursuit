@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EMAIL } from "@/lib/contact";
 import LegalDoc from "@/components/LegalDoc";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export default function TermsPage() {
         These terms cover the Peak Pursuit website and treks you book with us. Booking a trek means
         you have read them, along with our <Link href="/cancellation">cancellation policy</Link>.
         We are based in Kathmandu, Nepal. Reach us at{" "}
-        <a href="mailto:namaste@peakpursuit.com">namaste@peakpursuit.com</a> or{" "}
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or{" "}
         <a href="tel:+9779851173143">+977 985-1173143</a>.
       </p>
 

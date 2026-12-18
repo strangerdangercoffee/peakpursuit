@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EMAIL } from "@/lib/contact";
 import LegalDoc from "@/components/LegalDoc";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export default function PrivacyPage() {
       <p>
         Peak Pursuit is a Nepali-owned trekking company in Kathmandu. This page says what we collect
         on this website, why we keep it, and who else sees it. Questions go to{" "}
-        <a href="mailto:namaste@peakpursuit.com">namaste@peakpursuit.com</a>.
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
 
       <h2>If you only browse</h2>
